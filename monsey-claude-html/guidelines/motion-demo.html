@@ -1,0 +1,120 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Monsey motion demo</title>
+<link rel="stylesheet" href="../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+<script src="../_dev/ds-loader.js"></script>
+<style>body{margin:0;background:var(--bg-primary);color:var(--text-primary);font:var(--type-body);overflow:hidden}</style>
+</head><body>
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+/* Looping demos for 04-Motion. ?d=<id> picks the demo, &rm=1 forces Reduce Motion, &theme=dark for LED. */
+const q = new URLSearchParams(location.search);
+const D = q.get("d") || "button";
+if (q.get("rm")) document.documentElement.setAttribute("data-reduce-motion", "");
+document.documentElement.setAttribute("data-theme", q.get("theme") || "light");
+const SHELL = ["shared", "header", "morph"].includes(D);
+const FILES = SHELL ? ["ui_kits/monsey-full/Shell.jsx"] : ["components/core/Button.jsx", "components/core/Chip.jsx", "components/core/Switch.jsx", "components/core/SegmentedControl.jsx", "components/navigation/TabBar.jsx", "components/money/TransactionList.jsx", "components/money/TransactionRow.jsx", "components/money/Amount.jsx", "components/overlays/BottomSheet.jsx", "components/overlays/Toast.jsx", "components/forms/TextField.jsx", "components/feedback/Skeleton.jsx", "components/feedback/PullRefresh.jsx", "components/ai/Mon.jsx", "components/core/motion.js"];
+const { useState, useEffect, useRef } = React;
+
+function useSeq(steps) { // steps: [ms, ms, …] → index
+  const [i, setI] = useState(0);
+  useEffect(() => { const id = setTimeout(() => setI((i + 1) % steps.length), steps[i]); return () => clearTimeout(id); }, [i]);
+  return i;
+}
+function HapticLine() {
+  const [h, setH] = useState(null);
+  useEffect(() => { let t; const on = (e) => { setH({ ...e.detail, n: Date.now() }); clearTimeout(t); t = setTimeout(() => setH(null), 900); }; window.addEventListener("mn-haptic", on); return () => window.removeEventListener("mn-haptic", on); }, []);
+  return <div style={{ position: "fixed", left: 12, bottom: 8, height: 18, font: "var(--type-mono-small)", color: "var(--text-secondary)", display: "flex", alignItems: "center", gap: 6 }}>{h && <><span style={{ width: 6, height: 6, background: "var(--text-primary)" }} />haptic · {h.kind} — {h.label}</>}</div>;
+}
+const Stage = ({ children, pad = 24 }) => <div style={{ height: "100vh", boxSizing: "border-box", padding: pad, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16 }}>{children}<HapticLine /></div>;
+const fire = (kind, label) => window.dispatchEvent(new CustomEvent("mn-haptic", { detail: { kind, label } }));
+const POINTS = {
+  snappy: [0, 0.043, 0.142, 0.266, 0.395, 0.517, 0.625, 0.716, 0.791, 0.851, 0.897, 0.931, 0.957, 0.975, 0.987, 0.995, 1, 1.003, 1.005, 1.005, 1],
+  smooth: [0, 0.043, 0.148, 0.283, 0.428, 0.567, 0.691, 0.795, 0.878, 0.942, 0.987, 1.017, 1.035, 1.044, 1.046, 1.044, 1.039, 1.032, 1.026, 1.019, 1.014, 1.009, 1.005, 1.002, 1],
+  bouncy: [0, 0.065, 0.226, 0.435, 0.652, 0.849, 1.007, 1.118, 1.182, 1.205, 1.196, 1.166, 1.124, 1.079, 1.038, 1.004, 0.979, 0.964, 0.958, 0.959, 0.965, 0.973, 0.982, 0.991, 0.998, 1.004, 1.007, 1.008, 1.009, 1.008, 1],
+  step: [0, 0, 1 / 6, 1 / 6, 2 / 6, 2 / 6, 3 / 6, 3 / 6, 4 / 6, 4 / 6, 5 / 6, 5 / 6, 1],
+};
+
+MonseyLoad(FILES).then((NS) => {
+  const { Button, Chip, Switch, SegmentedControl, TabBar, TransactionList, TransactionRow, Amount, BottomSheet, Toast, TextField, Skeleton, SkeletonSwap, PixelRing, Mon, Shell } = NS;
+
+  function Token({ k }) {
+    const i = useSeq([1300, 1300]);
+    const pts = POINTS[k];
+    const W = 220, H = 90, lo = -0.1, hi = 1.3;
+    const y = (v) => H - ((v - lo) / (hi - lo)) * H;
+    const poly = k === "step" ? pts.map((v, j) => (j === 0 ? 0 : (Math.ceil(j / 2) / 6) * W) + "," + y(v)).join(" ") : pts.map((v, j) => (j / (pts.length - 1)) * W + "," + y(v)).join(" ");
+    const ease = k === "step" ? "var(--step-digital) var(--step-6)" : "var(--spring-" + k + "-dur) var(--spring-" + k + ")";
+    return <Stage>
+      <svg width={W} height={H} style={{ overflow: "visible" }} aria-hidden="true"><line x1="0" x2={W} y1={y(1)} y2={y(1)} stroke="var(--border-default)" strokeDasharray="2 3" /><line x1="0" x2={W} y1={y(0)} y2={y(0)} stroke="var(--border-default)" /><polyline points={poly} fill="none" stroke="var(--text-primary)" strokeWidth="1.5" /></svg>
+      <div style={{ width: 260, height: 32, position: "relative", borderBottom: "1px solid var(--border-default)" }}>
+        <span style={{ position: "absolute", left: 0, top: 0, width: 32, height: 32, background: "var(--bg-inverse)", borderRadius: k === "step" ? 0 : 9999, transform: "translateX(" + (i ? 228 : 0) + "px)", transition: "transform " + ease }} />
+      </div>
+    </Stage>;
+  }
+  function DButton() { const i = useSeq([900, 280]); useEffect(() => { if (i) fire("light", "Button press"); }, [i]); return <Stage><Button forceState={i ? "pressed" : undefined} icon="check" style={{ transform: i ? "scale(var(--press-scale))" : "none", filter: i ? "var(--press-darken)" : "none" }}>Lưu giao dịch</Button></Stage>; }
+  function DChip() { const i = useSeq([1100, 1100, 1100]); useEffect(() => { fire("selection", "Chip"); }, [i]); return <Stage><div style={{ display: "flex", gap: 8 }}>{["Hôm nay", "7 ngày", "Tháng này"].map((l, j) => <Chip key={l} selected={i === j}>{l}</Chip>)}</div></Stage>; }
+  function DSwitch() { const i = useSeq([1100, 1100]); useEffect(() => { fire("selection", "Switch"); }, [i]); return <Stage><div style={{ display: "flex", alignItems: "center", gap: 16, transform: "scale(2)" }}><Switch checked={!!i} label="Demo" /></div></Stage>; }
+  function DSeg() { const i = useSeq([1000, 1000, 1000]); return <Stage><SegmentedControl options={["AI", "Hỏi trước", "Nhập tay"]} value={["AI", "Hỏi trước", "Nhập tay"][i]} style={{ width: 300 }} /></Stage>; }
+  function DTabs() { const i = useSeq([1100, 1100, 1100, 1100]); useEffect(() => { fire("selection", "Tab"); }, [i]); return <Stage pad={0}><div style={{ width: 390, paddingTop: 30 }}><TabBar value={["home", "analysis", "plan", "assets"][i]} onCenter={() => {}} /></div></Stage>; }
+  function DHold() { const i = useSeq([1000, 450, 1500]); const st = [undefined, "press", "voice"][i]; useEffect(() => { if (i === 1) fire("light", "⊕ press"); if (i === 2) fire("medium", "⊕ voice start"); }, [i]); return <Stage pad={0}><div style={{ width: 390, paddingTop: 40 }}><TabBar value="home" onCenter={() => {}} centerState={st} /></div></Stage>; }
+  const ROWS = [
+    { id: "a", category: "food", title: "Phở Thìn", note: "Bữa sáng", wallet: "Tiền mặt", time: "08:42", amount: 65000 },
+    { id: "b", category: "transport", title: "Grab", note: "Đi làm", wallet: "MoMo", time: "08:05", amount: 46000 },
+    { id: "c", category: "food", title: "Highlands", wallet: "MoMo", time: "07:30", amount: 59000 },
+  ];
+  function DList() { const i = useSeq([1800, 1800]); const [n, setN] = useState(0); useEffect(() => { if (i === 0) setN((x) => x + 1); else fire("success", "Saved row"); }, [i]); const items = i ? [{ id: "new", category: "food", title: "Cà phê với Lan", wallet: "Tiền mặt", time: "08:45", amount: 35000, fresh: true }, ...ROWS] : ROWS; return <Stage pad={0}><div style={{ width: 390, height: "100%", overflow: "hidden" }}><TransactionList key={n} groups={[{ label: "Hôm nay · 14/10", total: -items.reduce((s, x) => s + x.amount, 0), items }]} /></div></Stage>; }
+  function DSwipe() { const i = useSeq([900, 1000, 900, 700]); const dx = [0, -144, -232, 0][i]; useEffect(() => { if (i === 1) fire("light", "Swipe reveal"); if (i === 2) fire("medium", "Swipe delete armed"); }, [i]); return <Stage pad={0}><div style={{ width: 390, borderTop: "1px solid var(--border-default)", borderBottom: "1px solid var(--border-default)" }}><TransactionRow {...ROWS[0]} swipeable demoDx={dx} /></div></Stage>; }
+  function DSheet() {
+    const i = useSeq([900, 1000, 700, 900, 400]);
+    const open = i >= 1 && i <= 3;
+    useEffect(() => { if (i === 2) fire("selection", "Sheet drag"); if (i === 4) fire("light", "Sheet dismiss"); }, [i]);
+    return <Stage pad={0}><div data-mn-frame="" style={{ position: "relative", width: 330, height: 330, overflow: "hidden", background: "var(--gray-900)", border: "1px solid var(--border-strong)" }}>
+      <div data-mn-content="" style={{ position: "absolute", inset: 0, background: "var(--bg-primary)", padding: 16, display: "flex", flexDirection: "column", gap: 12 }}>
+        <span style={{ font: "var(--type-display-s)" }}>Sổ giao dịch</span>
+        {[70, 52, 64, 40].map((w, j) => <div key={j} style={{ display: "flex", gap: 12, alignItems: "center" }}><span style={{ width: 32, height: 32, border: "1px solid var(--border-default)", borderRadius: 8 }} /><span style={{ height: 10, width: w + "%", background: "var(--bg-tertiary)" }} /></div>)}
+      </div>
+      <div data-mn-overlay="" style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 50 }} />
+      {open && <BottomSheet title="Ví" onClose={() => {}} demoDy={i === 2 ? 90 : 0}><div style={{ display: "flex", gap: 8, flexWrap: "wrap", paddingBottom: 16 }}>{["Tiền mặt", "Vietcombank", "MoMo"].map((x, j) => <Chip key={x} selected={j === 0}>{x}</Chip>)}</div></BottomSheet>}
+    </div></Stage>;
+  }
+  function DToast() {
+    const i = useSeq([700, 1900, 1200]);
+    useEffect(() => { if (i === 1) fire("success", "Toast"); if (i === 2) fire("medium", "Hoàn tác"); }, [i]);
+    const items = i === 0 ? ROWS.slice(0, 2) : [{ id: "new", category: "food", title: "Cà phê với Lan", wallet: "Tiền mặt", time: "08:45", amount: 35000, fresh: i === 1, leaving: i === 2 }, ...ROWS.slice(0, 2)];
+    return <Stage pad={0}><div style={{ width: 390, height: "100%", position: "relative", overflow: "hidden" }}>
+      <TransactionList stagger={false} groups={[{ label: "Hôm nay · 14/10", items }]} />
+      {i === 1 && <div style={{ position: "absolute", left: 16, right: 16, bottom: 28 }}><Toast icon="check" message="Đã lưu −35.000 ₫" action="Hoàn tác" duration={1900} /></div>}
+    </div></Stage>;
+  }
+  function DPull() { const [p, setP] = useState(0); const [spin, setSpin] = useState(false); useEffect(() => { let t = 0, raf; const tick = () => { t = (t + 16) % 3600; if (t < 1200) { setSpin(false); setP(t / 1200); } else if (t < 2800) { if (!spin) setSpin(true); } else { setSpin(false); setP(0); } raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick); return () => cancelAnimationFrame(raf); }, []); useEffect(() => { if (p >= 1) fire("light", "Pull threshold"); }, [p >= 1]); useEffect(() => { if (!spin && p === 0) fire("success", "Refreshed"); }, [spin]); return <Stage><div style={{ transform: "scale(2)" }}><PixelRing progress={p} spinning={spin} /></div></Stage>; }
+  function DInput() { const i = useSeq([1000, 1100, 1100, 1400]); return <Stage><div style={{ width: 300 }}><TextField label="Tên ví" value={i >= 2 ? "Vietcombank" : ""} forceState={i === 1 || i === 2 ? "focused" : undefined} error={i === 3 ? "Tên ví đã tồn tại" : undefined} onChange={() => {}} /></div></Stage>; }
+  function DSkel() { const i = useSeq([1400, 1800]); return <Stage pad={0}><div style={{ width: 390 }}><SkeletonSwap ready={!!i} skeleton={<div>{[0, 1, 2].map((j) => <Skeleton key={j} variant="row" />)}</div>}><TransactionList key={i} groups={[{ label: "Hôm nay · 14/10", items: ROWS }]} /></SkeletonSwap></div></Stage>; }
+  function DOdo() { const V = [12864000, 12909000, 12864000, 12619000]; const i = useSeq([1600, 1600, 1600, 1600]); return <Stage><span style={{ font: "var(--type-mono-small)", color: "var(--text-secondary)" }}>{i === 1 ? "▲ tăng · cuộn lên" : i === 3 || i === 2 ? "▼ giảm · cuộn xuống" : "Số dư"}</span><Amount value={V[i]} size="xl" animate /></Stage>; }
+  function DDecode() { const i = useSeq([2400]); const [n, setN] = useState(0); useEffect(() => { const id = setInterval(() => setN((x) => x + 1), 2400); return () => clearInterval(id); }, []); return <Stage><span style={{ font: "var(--type-mono-small)", color: "var(--text-secondary)" }}>Lần mở đầu tiên trong ngày</span><Amount key={n} value={34548160} size="xl" decode="always" /></Stage>; }
+  function DMon() { const S = ["idle", "listening", "thinking", "happy", "idle", "worried"]; const i = useSeq([2200, 1800, 1800, 1600, 1600, 1800]); return <Stage><Mon state={S[i]} size={112} /><span style={{ font: "var(--type-mono-small)", color: "var(--text-secondary)", textTransform: "uppercase", letterSpacing: "0.06em" }}>{S[i]}</span></Stage>; }
+  function DShell({ start, loop }) {
+    const api = useRef(null);
+    useEffect(() => { let alive = true; const go = async () => { await new Promise((r) => setTimeout(r, 1400)); while (alive) await loop(document, api.current); }; go(); return () => { alive = false; }; }, []);
+    return <Stage pad={0}><div style={{ width: 234, height: 506, overflow: "hidden" }}><div style={{ transform: "scale(.6)", transformOrigin: "0 0", width: 390, height: 844 }}><Shell start={start} onReady={(a) => { api.current = a; }} /></div></div></Stage>;
+  }
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const loops = {
+    shared: async (d) => { const row = d.querySelectorAll("[data-tx-row] [role=button]")[1]; row && row.click(); await wait(1800); const bs = d.querySelectorAll('button[aria-label="Quay lại"]'); bs.length && bs[bs.length - 1].click(); await wait(1800); },
+    header: async (d) => { const s = [...d.querySelectorAll("div")].find((x) => getComputedStyle(x).overflowY === "auto" && x.scrollHeight > x.clientHeight + 100); if (!s) return wait(500); for (const [to, ms] of [[260, 1100], [0, 1100]]) { const from = s.scrollTop, t0 = performance.now(); await new Promise((r) => { const f = () => { const k = Math.min(1, (performance.now() - t0) / ms); s.scrollTop = from + (to - from) * (0.5 - Math.cos(Math.PI * k) / 2); k < 1 ? requestAnimationFrame(f) : r(); }; f(); }); await wait(700); } },
+    morph: async (d) => { const b = d.querySelector("[data-mn-plus]"); if (b) { const btn = b.closest("button"); btn.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true })); await wait(90); btn.dispatchEvent(new PointerEvent("pointerup", { bubbles: true })); } await wait(2000); const cs = d.querySelectorAll('button[aria-label="Đóng"]'); cs.length && cs[cs.length - 1].click(); await wait(1600); },
+  };
+  const DEMOS = {
+    "t-snappy": () => <Token k="snappy" />, "t-smooth": () => <Token k="smooth" />, "t-bouncy": () => <Token k="bouncy" />, "t-step": () => <Token k="step" />,
+    button: DButton, chip: DChip, switch: DSwitch, seg: DSeg, tabs: DTabs, hold: DHold, list: DList, swipe: DSwipe, sheet: DSheet, toast: DToast, pull: DPull, input: DInput, skeleton: DSkel,
+    odometer: DOdo, decode: DDecode, mon: DMon,
+    shared: () => <DShell start="ledger" loop={loops.shared} />, header: () => <DShell start="home" loop={loops.header} />, morph: () => <DShell start="home" loop={loops.morph} />,
+  };
+  if (SHELL) window.__mnHomeLoaded = true;
+  const C = DEMOS[D] || DButton;
+  ReactDOM.createRoot(document.getElementById("root")).render(<C />);
+});
+</script>
+</body></html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./styles.css">
+<style>body{margin:0;background:var(--bg-primary);color:var(--text-primary)} a{color:var(--text-primary);text-underline-offset:3px} a:hover{text-decoration-thickness:2px}</style>
+</helmet>
+<div style="background:var(--bg-primary);color:var(--text-primary);min-height:100vh;font:var(--type-body)">
+<div style="max-width:1280px;margin:0 auto;padding:0 24px 96px;display:flex;flex-direction:column;gap:72px">
+
+<header data-screen-label="00 Compact" style="display:flex;flex-direction:column;gap:24px;padding-top:48px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--border-strong);padding-bottom:12px">
+    <a href="00-Design System.dc.html" style="display:flex;align-items:center;gap:8px;text-decoration:none"><span style="font:400 24px/28px var(--font-pixel)">monsey</span></a>
+    <span style="font:var(--type-mono-small);color:var(--text-secondary)">COMPACT · v1.4 · 10/2026</span>
+  </div>
+  <h1 style="margin:0;font:var(--type-display-xl);letter-spacing:var(--ls-display-xl);text-wrap:balance">Ít thứ hơn,<br>không nhỏ hơn.</h1>
+  <p style="margin:0;max-width:680px;font:var(--type-body);color:var(--text-secondary);text-wrap:pretty">Ngôn ngữ của màn Nhập tay áp cho toàn app: một số hero giải thích màn hình, thuộc tính là chữ bấm được, sheet nổi cho mọi lựa chọn, khoảng trắng thay cho hộp, một nút chính tròn đen.</p>
+</header>
+
+<section id="principles" data-screen-label="01 Principles" style="display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;align-items:baseline;gap:16px;border-top:2px solid var(--border-strong);padding-top:12px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">01</span><h2 style="margin:0;font:var(--type-display-m)">Nguyên tắc</h2></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px 32px">
+    <sc-for list="{{ principles }}" as="p" hint-placeholder-count="8">
+      <div style="display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--border-default)"><span style="font:var(--type-mono-small);color:var(--text-tertiary);width:20px;flex:none">{{ p.n }}</span><div style="display:flex;flex-direction:column;gap:4px"><span style="font:600 16px/22px var(--font-sans)">{{ p.t }}</span><span style="font:var(--type-body-small);color:var(--text-secondary);text-wrap:pretty">{{ p.d }}</span></div></div>
+    </sc-for>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px">
+    <sc-for list="{{ sizing }}" as="s" hint-placeholder-count="5"><span style="display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:9999px;background:var(--bg-secondary);font:500 14px/20px var(--font-sans)"><span style="font:var(--type-mono-small)">{{ s.v }}</span>{{ s.l }}</span></sc-for>
+  </div>
+</section>
+
+<section id="counts" data-screen-label="02 Element count" style="display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:2px solid var(--border-strong);padding-top:12px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">02</span><h2 style="margin:0;font:var(--type-display-m)">Số phần tử nhìn thấy</h2><span style="font:var(--type-body-small);color:var(--text-secondary)">Đếm trong khung đầu tiên: nút, ô nhập, icon và mỗi đoạn chữ</span></div>
+  <div style="display:flex;flex-direction:column;border-top:1px solid var(--border-strong)">
+    <div style="display:grid;grid-template-columns:160px 64px 64px minmax(0,1fr) minmax(0,1.4fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--border-default);font:var(--type-mono-small);color:var(--text-tertiary)"><span>MÀN</span><span>TRƯỚC</span><span>SAU</span><span></span><span>GHI CHÚ</span></div>
+    <sc-for list="{{ screens }}" as="c" hint-placeholder-count="10">
+      <div style="display:grid;grid-template-columns:160px 64px 64px minmax(0,1fr) minmax(0,1.4fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--border-subtle);align-items:center">
+        <a href="#{{ c.id }}" style="font:var(--type-label);text-decoration:none">{{ c.name }}</a>
+        <span style="font:var(--type-mono-amount);color:var(--text-secondary)">{{ c.before }}</span>
+        <span style="font:var(--type-mono-amount);font-weight:600">{{ c.after }}</span>
+        <span style="display:flex;flex-direction:column;gap:3px"><span style="display:block;height:4px;border-radius:2px;background:var(--border-control);width:{{ c.bw }}"></span><span style="display:block;height:4px;border-radius:2px;background:var(--text-primary);width:{{ c.aw }}"></span></span>
+        <span style="font:var(--type-body-small);color:var(--text-secondary);text-wrap:pretty">{{ c.note }}</span>
+      </div>
+    </sc-for>
+  </div>
+  <p style="margin:0;max-width:760px;font:var(--type-body-small);color:var(--text-secondary);text-wrap:pretty">Tổng quan và Chi cố định có nhiều phần tử hơn vì khung đầu giờ chứa nhiều nội dung hơn: phần chrome (tiêu đề lớn, chọn kỳ, thẻ, viền) đã thu gọn nên thêm được vài dòng giao dịch. Mỗi dòng giờ chỉ còn 4 phần tử (icon · tên · ghi chú · số tiền), trước là 5–6.</p>
+</section>
+
+<section id="before-after" data-screen-label="03 Before / after" style="display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;align-items:baseline;gap:16px;border-top:2px solid var(--border-strong);padding-top:12px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">03</span><h2 style="margin:0;font:var(--type-display-m)">Trước / sau</h2></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(560px,1fr));gap:48px 40px">
+    <sc-for list="{{ screens }}" as="c" hint-placeholder-count="10">
+      <div id="{{ c.id }}" style="display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap"><span style="font:var(--type-title)">{{ c.name }}</span><span style="font:var(--type-mono-small);color:var(--text-secondary)">{{ c.before }} → <b style="color:var(--text-primary)">{{ c.after }}</b> phần tử · <a href="{{ c.live }}" target="_blank">mở bản sống</a></span></div>
+        <div style="display:flex;gap:16px;align-items:flex-start">
+          <div style="display:flex;flex-direction:column;gap:6px;flex:none"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">TRƯỚC</span><img src="{{ c.imgB }}" alt="{{ c.altB }}" width="252" height="540" style="display:block;width:252px;height:540px;border:1px solid var(--border-default);border-radius:20px"></div>
+          <div style="display:flex;flex-direction:column;gap:6px;flex:none"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">SAU</span><img src="{{ c.imgA }}" alt="{{ c.altA }}" width="252" height="540" style="display:block;width:252px;height:540px;border:1px solid var(--border-strong);border-radius:20px"></div>
+        </div>
+        <span style="font:var(--type-body-small);text-wrap:pretty;max-width:520px">{{ c.change }}</span>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<footer style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--border-default);padding-top:16px;font:var(--type-mono-small);color:var(--text-tertiary)">
+  <span>ui_kits/monsey-full/compact.jsx · Manual.jsx · navigation/TabBar.jsx</span>
+  <a href="00-Design System.dc.html">← Design System</a>
+</footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const principles = [
+      ["Một số hero", "Mỗi màn một con số Geist Pixel 56–64px; nó giải thích màn hình nên màn gốc của tab không có tiêu đề."],
+      ["Chữ là điều khiển", "Thuộc tính hiện thành chữ bấm được “Tiền mặt / Ăn uống” — không hàng nhãn/giá trị, không mũi tên."],
+      ["Hàng viên ở trên", "Màn gốc: viên phạm vi bên trái (Tất cả ví ▾, Tháng 10 ▾), icon hành động bên phải (✦ · ⋯ · avatar). Màn đẩy vào: tiêu đề nhỏ ở giữa."],
+      ["Sheet nổi", "Mọi lựa chọn mở sheet nổi cách mép 16px, bo 28, nền sau mờ. Segmented control chỉ nằm trong sheet."],
+      ["Khoảng trắng thay hộp", "32px giữa các nhóm, 8–12px trong nhóm. Ít thẻ, ít viền; đường mảnh chỉ trong danh sách dài."],
+      ["Tiết lộ dần", "Hành động phụ nằm trong ⋯, nhấn giữ hoặc vuốt."],
+      ["Một nút chính", "Tối đa một nút chính mỗi màn — tròn đen → hoặc ✓."],
+      ["Hoàn tác thay xác nhận", "Toast hoàn tác thay hộp thoại; màn sửa tự lưu khi rời đi, không có nút Lưu."],
+    ].map(([t, d], i) => ({ n: String(i + 1).padStart(2, "0"), t, d }));
+    const sizing = [["20px", "lề hai bên"], ["56px", "dòng danh sách"], ["24px", "icon"], ["56–64px", "số hero"], ["36px", "viên"]].map(([v, l]) => ({ v, l }));
+    const B = { home: 33, ledger: 62, analysis: 35, tx: 24, plan: 21, fixed: 57, assets: 23, profile: 19, onboarding: 9, camera: 9 };
+    const A = { home: 45, ledger: 48, analysis: 25, tx: 20, plan: 17, fixed: 58, assets: 25, profile: 20, onboarding: 4, camera: 8 };
+    const max = 62;
+    const live = (r, p) => "ui_kits/monsey-full/screen.html?r=" + r + (p ? "&p=" + encodeURIComponent(JSON.stringify(p)) : "");
+    const S = [
+      ["home", "Tổng quan", live("home"), "Nhiều dòng giao dịch hơn trong cùng khung", "Bỏ tiêu đề lớn, chọn kỳ, Thu/Chi, thẻ Được tiêu riêng, ô “Hỏi Monsey”. Còn: viên Tất cả ví · ✦ · avatar, hero “Hôm nay được tiêu”, một chồng thẻ vuốt (để ý · có đáng không · sắp trừ tiền), danh sách theo ngày — chạm tiêu đề ngày mở Sổ giao dịch."],
+      ["ledger", "Sổ giao dịch", live("ledger"), "Bộ lọc gom vào sheet", "Sáu chip lọc + ô tìm kiếm có khung → viên Tháng 10 ▾ · Bộ lọc · 🔍. Bộ lọc đang bật gộp thành một viên “2 bộ lọc ✕”. Thêm hero “Đã chi”. Dòng bỏ giờ."],
+      ["analysis", "Phân tích", live("analysis"), "Bỏ tab con, một trang cuộn", "Bỏ 4 tab và chọn kỳ. Hero “Đã chi 9,8tr” + so với T9 + một câu AI; biểu đồ ngày kéo để đọc; danh mục có thanh tỉ lệ mảnh; “Có đáng không?” và “Xu hướng” thu gọn."],
+      ["tx", "Chi tiết giao dịch", live("tx", { id: "t1" }), "Dùng lại bố cục Nhập tay", "Bảng nhãn/giá trị → bố cục Nhập tay ở chế độ sửa. ← tự lưu, Nhân bản/Xoá trong ⋯ (xoá có hoàn tác, không hộp thoại), ảnh hiện dạng thumbnail dưới ghi chú."],
+      ["plan", "Kế hoạch", live("plan"), "Thẻ → dòng", "Lưới 5 thẻ → 5 dòng, mỗi dòng một con số (Ngân sách có thanh mảnh). Hero “Tháng này còn tiêu được”."],
+      ["fixed", "Chi cố định", live("fixedList"), "Bỏ tab, một danh sách", "Bỏ 3 tab và thẻ gợi ý cắt giảm. Hero /tháng + ≈ /năm, dải 30 ngày, một danh sách chia nhóm Thiết yếu / Subscription / Trả góp, một băng “Có thể tiết kiệm … →”."],
+      ["assets", "Tài sản", live("assets"), "Tháp ở trung tâm", "Bỏ khung quanh tháp, gợi ý phân bổ, mục nợ và biểu đồ lịch sử (vào ⋯). Chạm tầng mở sheet nổi; Thêm tài sản trong ⋯."],
+      ["profile", "Cài đặt", live("profile"), "Danh sách nhóm, không mô tả", "Hồ sơ + Cài đặt gộp một màn: danh sách nhóm bo góc, icon đơn sắc, không mô tả. Pro là một dòng nổi bật ở đầu; đăng xuất/xoá dùng toast hoàn tác."],
+      ["onboarding", "Onboarding", live("onboarding"), "3 slide → 1 màn", "Một màn: hero “monsey”, một câu, “Bắt đầu”, “Đã có tài khoản”. Bắt đầu vào thẳng Ghi thử bằng giọng; chỉ đăng nhập khi cần đồng bộ."],
+      ["camera", "Camera", live("capture", { mode: "camera" }), "Bỏ nhãn dưới khung", "Bỏ dòng “Đưa hoá đơn vào khung”; giữ chữ chế độ Hoá đơn · Bill/QR · Món đồ."],
+    ];
+    const screens = S.map(([id, name, l, note, change]) => ({ id: "s-" + id, name, live: l, note, change, before: B[id], after: A[id], bw: Math.round((B[id] / max) * 100) + "%", aw: Math.round((A[id] / max) * 100) + "%", imgB: "assets/compact-before/" + id + ".png", imgA: "assets/compact-after/" + id + ".png", altB: name + " trước", altA: name + " sau" }));
+    return { principles, sizing, screens };
+  }
+}
+</script>
+</body>
+</html>

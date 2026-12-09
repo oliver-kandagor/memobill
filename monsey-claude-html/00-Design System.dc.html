@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./styles.css">
+<style>body{margin:0;background:var(--bg-primary);color:var(--text-primary)} a{color:var(--info-text)} a:hover{text-decoration-thickness:2px}</style>
+</helmet>
+<div data-theme="{{ theme }}" style="background:var(--bg-primary);color:var(--text-primary);min-height:100vh;font:var(--type-body)">
+<div style="max-width:1200px;margin:0 auto;padding:0 24px 96px;display:flex;flex-direction:column;gap:72px">
+
+<header data-screen-label="00 Cover" style="display:flex;flex-direction:column;gap:24px;padding-top:48px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--border-strong);padding-bottom:12px">
+    <span style="display:flex;align-items:center;gap:8px"><span style="width:23px;height:16px;flex:none;background:var(--text-primary);mask:url(assets/brand/monsey-mark.svg) center/contain no-repeat;-webkit-mask:url(assets/brand/monsey-mark.svg) center/contain no-repeat"></span><span style="font:400 24px/28px var(--font-pixel)">monsey</span></span>
+    <span style="font:var(--type-mono-small);color:var(--text-secondary)">DESIGN SYSTEM · v1.1 · 10/2026</span>
+  </div>
+  <h1 style="margin:0;font:var(--type-display-xl);letter-spacing:var(--ls-display-xl);text-wrap:balance">Ghi bằng lời.<br>Xây tài sản từng tầng.</h1>
+  <p style="margin:0;max-width:640px;font:var(--type-body);color:var(--text-secondary);text-wrap:pretty">Hệ thống thiết kế cho Monsey — app quản lý tài chính cá nhân AI-first cho người Việt. Nền đơn sắc đen trắng, chính xác như một thiết bị đo; Geist Pixel biến con số thành màn hình hiển thị số; bốn màu tín hiệu chỉ dùng cho trạng thái.</p>
+  <nav style="display:flex;flex-wrap:wrap;gap:8px">
+    <sc-for list="{{ sections }}" as="s" hint-placeholder-count="8">
+      <a href="{{ s.href }}" style="display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--border-control);border-radius:9999px;color:var(--text-primary);text-decoration:none;font:var(--type-label)"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">{{ s.n }}</span>{{ s.label }}</a>
+    </sc-for>
+  </nav>
+</header>
+
+<section id="logo" data-screen-label="00b Logo" style="display:flex;flex-direction:column;gap:20px">
+  <div style="display:flex;align-items:baseline;gap:16px;border-top:2px solid var(--border-strong);padding-top:12px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">00</span><h2 style="margin:0;font:var(--type-display-m)">Logo</h2></div>
+  <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-end">
+    <div style="display:flex;flex-direction:column;gap:8px"><img src="uploads/pasted-1792125919437-0.png" width="120" height="120" alt="Logo cũ" style="display:block;opacity:.9"><span style="font:var(--type-caption);color:var(--text-secondary)">Trước · nét tròn, đổ bóng</span></div>
+    <div style="display:flex;flex-direction:column;gap:8px"><img src="assets/brand/monsey-icon-dark.svg" width="120" height="120" alt="Monsey app icon, LED" style="display:block"><span style="font:var(--type-caption);color:var(--text-secondary)">App icon · LED</span></div>
+    <div style="display:flex;flex-direction:column;gap:8px"><img src="assets/brand/monsey-icon-light.svg" width="120" height="120" alt="Monsey app icon, Paper" style="display:block;border-radius:28px;box-shadow:var(--shadow-float)"><span style="font:var(--type-caption);color:var(--text-secondary)">App icon · Paper</span></div>
+    <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start"><div style="display:flex;gap:12px;align-items:center;height:120px"><img src="assets/brand/monsey-icon-dark.svg" width="56" height="56" alt=""><img src="assets/brand/monsey-icon-dark.svg" width="28" height="28" alt=""><span style="width:20px;height:20px;border-radius:9999px;background:var(--bg-inverse);display:flex;align-items:center;justify-content:center"><span style="width:13px;height:9px;background:var(--text-inverse);mask:url(assets/brand/monsey-mark.svg) center/contain no-repeat;-webkit-mask:url(assets/brand/monsey-mark.svg) center/contain no-repeat"></span></span></div><span style="font:var(--type-caption);color:var(--text-secondary)">56 · 28 · huy hiệu 20</span></div>
+    <div style="display:flex;flex-direction:column;gap:8px"><div style="height:120px;display:flex;align-items:center;gap:12px;padding:0 24px;border:1px solid var(--border-default);border-radius:16px"><span style="width:46px;height:32px;flex:none;background:var(--text-primary);mask:url(assets/brand/monsey-mark.svg) center/contain no-repeat;-webkit-mask:url(assets/brand/monsey-mark.svg) center/contain no-repeat"></span><span style="font:400 48px/48px var(--font-pixel)">monsey</span></div><span style="font:var(--type-caption);color:var(--text-secondary)">Lockup · dấu + chữ</span></div>
+  </div>
+  <p style="margin:0;max-width:720px;font:var(--type-body-small);color:var(--text-secondary);text-wrap:pretty">Giữ hai đỉnh chữ M và vòng tròn của logo cũ. Vỏ mềm: khung squircle và vòng tròn nét 2,5. Lõi pixel: chữ M dựng lại trên lưới 17×12, nét 2 ô, không đổ bóng, không gradient. Dưới 24px chỉ dùng dấu M trong vòng tròn, bỏ vòng.</p>
+</section>
+
+<section id="principles" data-screen-label="01 Principles" style="display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;align-items:baseline;gap:16px;border-top:2px solid var(--border-strong);padding-top:12px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">01</span><h2 style="margin:0;font:var(--type-display-m)">Nguyên tắc</h2></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;border:1px solid var(--border-default)">
+    <sc-for list="{{ principles }}" as="p" hint-placeholder-count="4">
+      <div style="padding:20px;display:flex;flex-direction:column;gap:8px;border-right:1px solid var(--border-default);border-bottom:1px solid var(--border-default)">
+        <span style="font:var(--type-mono-small);color:var(--text-tertiary)">{{ p.n }}</span>
+        <span style="font:var(--type-headline)">{{ p.title }}</span>
+        <span style="font:var(--type-body-small);color:var(--text-secondary);text-wrap:pretty">{{ p.body }}</span>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section id="color" data-screen-label="02 Color" style="display:flex;flex-direction:column;gap:32px">
+  <div style="display:flex;align-items:baseline;gap:16px;border-top:2px solid var(--border-strong);padding-top:12px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">02</span><h2 style="margin:0;font:var(--type-display-m)">Màu sắc</h2></div>
+  <p style="margin:0;max-width:720px;font:var(--type-body);color:var(--text-secondary);text-wrap:pretty">95% bề mặt là đơn sắc. Chế độ sáng gọi là <b style="color:var(--text-primary)">Paper</b>, chế độ tối là <b style="color:var(--text-primary)">LED</b> — các màu xám đảo ngược hoàn toàn, màu tín hiệu sáng lên như đèn báo.</p>
+
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <span style="font:var(--type-headline)">Thang xám</span>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));border:1px solid var(--border-default)">
+      <sc-for list="{{ neutrals }}" as="g" hint-placeholder-count="12">
+        <div style="display:flex;flex-direction:column">
+          <div style="height:72px;background:{{ g.hex }};border-bottom:1px solid var(--border-default)"></div>
+          <div style="padding:8px;display:flex;flex-direction:column;gap:2px;font:var(--type-mono-small)"><b style="font-weight:600">{{ g.name }}</b><span style="color:var(--text-secondary)">{{ g.hex }}</span><span style="color:var(--text-tertiary)">{{ g.note }}</span></div>
+        </div>
+      </sc-for>
+    </div>
+    <span style="font:var(--type-caption);color:var(--text-secondary)">gray-500 #767676 là “xám trục”: đạt AA trên cả trắng (4.54:1) lẫn đen (4.62:1). border/default chỉ dùng làm đường chia; viền tương tác dùng border/control (≥3:1).</span>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <span style="font:var(--type-headline)">Token ngữ nghĩa</span>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px">
+      <sc-for list="{{ modes }}" as="m" hint-placeholder-count="2">
+        <div data-theme="{{ m.theme }}" style="background:var(--bg-primary);color:var(--text-primary);border:1px solid var(--border-strong);padding:16px;display:flex;flex-direction:column;gap:8px">
+          <span style="font:var(--type-mono-small);color:var(--text-secondary)">{{ m.label }}</span>
+          <sc-for list="{{ semantic }}" as="t" hint-placeholder-count="10">
+            <div style="display:flex;align-items:center;gap:12px;min-height:32px;border-top:1px solid var(--border-subtle)">
+              <span style="width:24px;height:24px;flex:none;background:var(--{{ t }});border:1px solid var(--border-default)"></span>
+              <span style="font:var(--type-mono-small)">--{{ t }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <span style="font:var(--type-headline)">Màu tín hiệu — chỉ cho trạng thái, tối đa ~10% màn hình</span>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px">
+      <sc-for list="{{ modes }}" as="m" hint-placeholder-count="2">
+        <div data-theme="{{ m.theme }}" style="background:var(--bg-primary);color:var(--text-primary);border:1px solid var(--border-strong);padding:16px;display:flex;flex-direction:column;gap:12px">
+          <span style="font:var(--type-mono-small);color:var(--text-secondary)">{{ m.label }}</span>
+          <sc-for list="{{ signals }}" as="s" hint-placeholder-count="4">
+            <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start;border-top:1px solid var(--border-default);padding-top:12px">
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <span style="display:flex;align-items:center;gap:8px;font:var(--type-label)"><span style="width:6px;height:6px;background:var(--{{ s.key }}-signal);box-shadow:0 0 var(--led-glow) var(--{{ s.key }}-signal)"></span>{{ s.name }}</span>
+                <div style="display:flex;gap:4px"><span style="width:28px;height:28px;background:var(--{{ s.key }}-fill)"></span><span style="width:28px;height:28px;background:var(--{{ s.key }}-bg);border:1px solid var(--border-default);box-sizing:border-box"></span></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+                <span style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font:var(--type-mono-amount);font-weight:600;padding:2px 6px;background:var(--{{ s.key }}-fill);color:var(--{{ s.key }}-on)">{{ s.example }}</span>
+                <span style="font:var(--type-caption);color:var(--text-secondary);text-wrap:pretty">{{ s.use }}</span>
+                <span style="font:var(--type-mono-small);color:var(--text-tertiary)">--{{ s.key }}-text · -signal · -fill · -on · -bg</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+      <div style="border:1px solid var(--border-default);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px"><span style="font:var(--type-label)">Không bao giờ chỉ dùng màu</span><span style="font:var(--type-caption);color:var(--text-secondary)">Luôn kèm dấu (+/−), icon (✓ ✕ ▲) hoặc Geist Pixel Triangle cho con số cảnh báo.</span></div>
+      <div style="border:1px solid var(--border-default);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px"><span style="font:var(--type-label)">Chi tiêu vẫn màu đen</span><span style="font:var(--type-caption);color:var(--text-secondary)">−45.000 ₫ giữ màu đen. Đỏ chỉ xuất hiện khi thật sự có vấn đề.</span></div>
+      <div style="border:1px solid var(--border-default);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px"><span style="font:var(--type-label)">Vàng trên Paper = nền</span><span style="font:var(--type-caption);color:var(--text-secondary)">Trên nền sáng, vàng chỉ là mảng màu với nội dung đen — không dùng cho chữ hay icon mảnh.</span></div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <span style="font:var(--type-headline)">Mẫu 1-bit cho biểu đồ — danh mục & chuỗi dữ liệu không bao giờ có màu</span>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px">
+      <sc-for list="{{ patterns }}" as="p" hint-placeholder-count="6">
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="height:72px;background:var(--{{ p.token }});border:1px solid var(--chart-ink)"></div><span style="font:var(--type-mono-small);color:var(--text-secondary)">{{ p.label }}</span></div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="type" data-screen-label="03 Type" style="display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;align-items:baseline;gap:16px;border-top:2px solid var(--border-strong);padding-top:12px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">03</span><h2 style="margin:0;font:var(--type-display-m)">Chữ</h2></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
+    <div style="border:1px solid var(--border-strong);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px"><span style="font:var(--type-display-l)">Aa 0123</span><span style="font:var(--type-label)">Geist Pixel Square</span><span style="font:var(--type-caption);color:var(--text-secondary)">CHỈ hiển thị, ≥24px: số dư, số tiền nhập, 1 tiêu đề/màn hình, empty state, logo. Biến thể Triangle cho con số cảnh báo.</span></div>
+    <div style="border:1px solid var(--border-default);padding:16px;display:flex;flex-direction:column;gap:8px"><span style="font:600 40px/44px var(--font-sans)">Aa 0123</span><span style="font:var(--type-label)">Geist</span><span style="font:var(--type-caption);color:var(--text-secondary)">Mọi chữ giao diện: nội dung, nhãn, nút, ô nhập, điều hướng, chat AI.</span></div>
+    <div style="border:1px solid var(--border-default);padding:16px;display:flex;flex-direction:column;gap:8px"><span style="font:500 40px/44px var(--font-mono)">Aa 0123</span><span style="font:var(--type-label)">Geist Mono</span><span style="font:var(--type-caption);color:var(--text-secondary)">tabular-nums slashed-zero: số tiền trong danh sách, ngày, giờ, phần trăm.</span></div>
+  </div>
+  <div style="display:flex;flex-direction:column">
+    <sc-for list="{{ typeScale }}" as="t" hint-placeholder-count="13">
+      <div style="display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:baseline;padding:10px 0;border-top:1px solid var(--border-default)">
+        <span style="font:var(--type-mono-small);color:var(--text-secondary)">{{ t.name }}<br><span style="color:var(--text-tertiary)">{{ t.spec }}</span></span>
+        <span style="font:var(--type-{{ t.name }});letter-spacing:var(--ls-{{ t.ls }});overflow-wrap:anywhere">{{ t.sample }}</span>
+      </div>
+    </sc-for>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;font:var(--type-body-small)">
+    <div style="border:1px solid var(--border-default);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px"><span class="m" style="font:var(--type-mono-small);color:var(--text-secondary)">VND</span><span style="font:var(--type-mono-amount)">12.864.000 ₫</span></div>
+    <div style="border:1px solid var(--border-default);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px"><span style="font:var(--type-mono-small);color:var(--text-secondary)">RÚT GỌN (biểu đồ)</span><span style="font:var(--type-mono-amount)">12,9tr · 350k · 1,2 tỷ</span></div>
+    <div style="border:1px solid var(--border-default);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px"><span style="font:var(--type-mono-small);color:var(--text-secondary)">DẤU</span><span style="font:var(--type-mono-amount)"><b style="font-weight:600;color:var(--positive-text)">+18.500.000 ₫</b> · −65.000 ₫</span></div>
+    <div style="border:1px solid var(--border-default);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px"><span style="font:var(--type-mono-small);color:var(--text-secondary)">NGÀY / GIỜ</span><span style="font:var(--type-mono-amount)">14/10/2026 · 08:42</span></div>
+  </div>
+</section>
+
+<section id="space" data-screen-label="04 Space" style="display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;align-items:baseline;gap:16px;border-top:2px solid var(--border-strong);padding-top:12px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">04</span><h2 style="margin:0;font:var(--type-display-m)">Khoảng cách, hình khối, chuyển động</h2></div>
+  <div style="display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap">
+    <sc-for list="{{ spaces }}" as="s" hint-placeholder-count="8">
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start"><div style="width:{{ s.px }};height:{{ s.px }};background:var(--pattern-dither-50);outline:1px solid var(--chart-ink)"></div><span style="font:var(--type-mono-small);color:var(--text-secondary)">{{ s.n }}</span></div>
+    </sc-for>
+  </div>
+  <div style="display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap">
+    <sc-for list="{{ radii }}" as="r" hint-placeholder-count="7">
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start;width:96px"><div style="width:72px;height:56px;background:var(--bg-secondary);border:1px solid var(--border-control);border-radius:{{ r.px }}"></div><span style="font:var(--type-mono-small);color:var(--text-primary)">{{ r.n }}</span><span style="font:var(--type-caption);color:var(--text-secondary);text-wrap:pretty">{{ r.use }}</span></div>
+    </sc-for>
+  </div>
+  <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center">
+    <div style="display:flex;align-items:center;gap:12px;height:56px;padding:0 8px 0 16px;border-radius:16px;background:var(--bg-inverse);color:var(--text-inverse);box-shadow:var(--shadow-float);border:var(--float-border);font:var(--type-body-small)">Toast nổi · bóng mềm<span style="height:40px;padding:0 16px;border-radius:9999px;display:inline-flex;align-items:center;font:var(--type-label);text-decoration:underline">Hoàn tác</span></div>
+    <div style="width:56px;height:56px;border-radius:9999px;background:var(--bg-inverse);box-shadow:var(--shadow-float);display:flex;align-items:center;justify-content:center"><span style="width:24px;height:24px;background:var(--text-inverse);mask:url(assets/icons-line/plus.svg) center/24px 24px no-repeat"></span></div>
+    <div style="display:flex;gap:2px;align-items:flex-end;height:56px"><span style="width:12px;height:24px;background:var(--text-primary)"></span><span style="width:12px;height:40px;background:var(--text-primary)"></span><span style="width:12px;height:56px;background:var(--pattern-dither-50);outline:1px solid var(--chart-ink);outline-offset:-1px"></span><span style="width:12px;height:32px;background:var(--text-primary)"></span></div>
+    <span style="font:var(--type-caption);color:var(--text-secondary);max-width:200px">Thanh biểu đồ, ô heatmap, khối tháp tài sản: góc 0.</span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
+    <div style="border:1px solid var(--border-default);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px"><span style="font:var(--type-headline)">Lưới mobile</span><span style="font:var(--type-body-small);color:var(--text-secondary)">375–430pt · lề 16 · 4 cột · gutter 12 · chạm ≥44 · control 36/48/56 · tab bar 64 · app bar 56</span></div>
+    <div style="border:1px solid var(--border-default);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px"><span style="font:var(--type-headline)">Vỏ mềm, lõi pixel</span><span style="font:var(--type-body-small);color:var(--text-secondary)">Khung chứa và thứ chạm được thì bo mềm; dữ liệu và khoảnh khắc thương hiệu giữ góc vuông, pixel. Góc lồng = góc ngoài − padding.</span></div>
+    <div style="border:1px solid var(--border-default);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px"><span style="font:var(--type-headline)">Độ nổi</span><span style="font:var(--type-body-small);color:var(--text-secondary)">Paper: một bóng mềm <span style="font:var(--type-mono-small)">0 8 24 rgba(0,0,0,.08)</span> cho sheet, toast, tab bar nổi, nút ⊕. LED: viền 1px thay bóng. Viền 2px = focus · chọn · lỗi.</span></div>
+    <a href="04-Motion.dc.html" style="border:1px solid var(--border-strong);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;color:var(--text-primary);text-decoration:none"><span style="font:var(--type-headline)">Chuyển động: vỏ lò xo, lõi bậc →</span><span style="font:var(--type-body-small);color:var(--text-secondary)">spring/snappy 250 · smooth 350 · bouncy 450 · step/digital steps(6–10). Odometer, phần tử chung, ⊕ → camera, Mon. Mỗi tương tác kèm rung. Reduce Motion → mờ 150ms.</span></a>
+  </div>
+</section>
+
+<section id="icons" data-screen-label="05 Icons" style="display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;align-items:baseline;gap:16px;border-top:2px solid var(--border-strong);padding-top:12px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">05</span><h2 style="margin:0;font:var(--type-display-m)">Icon</h2></div>
+  <p style="margin:0;max-width:720px;font:var(--type-body);color:var(--text-secondary);text-wrap:pretty">Icon giao diện: nét 1,5px, đầu và góc nối tròn, lưới 24px (kiểu Geist). Icon pixel (pixelarticons, MIT) chỉ dành cho danh mục chi tiêu và khoảnh khắc thương hiệu. Không emoji.</p>
+  <span style="font:var(--type-headline)">12 danh mục · pixel</span>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:16px 8px">
+    <sc-for list="{{ categories }}" as="c" hint-placeholder-count="12">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;font:var(--type-caption)"><span style="width:48px;height:48px;border:1px solid var(--border-default);border-radius:12px;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><img src="{{ c.src }}" width="24" height="24" alt="" style="image-rendering:pixelated;filter:{{ iconFilter }}"></span>{{ c.label }}</div>
+    </sc-for>
+  </div>
+  <span style="font:var(--type-headline)">Giao diện · nét 1,5px</span>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:12px 8px">
+    <sc-for list="{{ icons }}" as="i" hint-placeholder-count="30">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;font:var(--type-mono-small);color:var(--text-tertiary);text-align:center"><img src="{{ i.src }}" width="24" height="24" alt="" style="filter:{{ iconFilter }}"><span style="overflow-wrap:anywhere">{{ i.name }}</span></div>
+    </sc-for>
+  </div>
+</section>
+
+<section id="components" data-screen-label="06 Components" style="display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;align-items:baseline;gap:16px;border-top:2px solid var(--border-strong);padding-top:12px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">06</span><h2 style="margin:0;font:var(--type-display-m)">Thành phần</h2></div>
+  <p style="margin:0;max-width:720px;font:var(--type-body);color:var(--text-secondary);text-wrap:pretty">Mỗi nhóm hiển thị trực tiếp ở cả Paper và LED, đủ trạng thái. Nguồn: <span style="font:var(--type-mono-small)">components/</span>.</p>
+  <sc-if value="{{ showComponents }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;flex-direction:column;gap:40px">
+      <sc-for list="{{ components }}" as="c" hint-placeholder-count="12">
+        <div id="{{ c.id }}" style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap">
+            <span style="font:var(--type-title)">{{ c.name }}</span>
+            <a href="{{ c.src }}" target="_blank" style="font:var(--type-mono-small)">{{ c.src }}</a>
+          </div>
+          <span style="font:var(--type-body-small);color:var(--text-secondary)">{{ c.desc }}</span>
+          <iframe src="{{ c.src }}" title="{{ c.name }}" loading="lazy" style="width:100%;height:{{ c.h }};border:1px solid var(--border-strong);background:#fff;display:block"></iframe>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+</section>
+
+<section id="kits" data-screen-label="07 UI kits" style="display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;align-items:baseline;gap:16px;border-top:2px solid var(--border-strong);padding-top:12px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">07</span><h2 style="margin:0;font:var(--type-display-m)">Prototype</h2></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">
+    <a href="ui_kits/monsey-full/index.html" target="_blank" style="display:flex;flex-direction:column;gap:6px;padding:16px;background:var(--bg-inverse);color:var(--text-inverse);text-decoration:none"><span style="font:var(--type-mono-small)">UI_KITS/MONSEY-FULL</span><span style="font:var(--type-display-s)">Toàn bộ sitemap</span><span style="font:var(--type-body-small)">Khởi đầu → ⊕ Ghi → 4 tab → Avatar · trạng thái mất mạng, lỗi AI, Pro →</span></a>
+    <a href="ui_kits/monsey-app/index.html" target="_blank" style="display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid var(--border-strong);color:var(--text-primary);text-decoration:none"><span style="font:var(--type-mono-small);color:var(--text-secondary)">UI_KITS/MONSEY-APP</span><span style="font:var(--type-display-s)">3 màn chứng minh</span><span style="font:var(--type-body-small);color:var(--text-secondary)">Home, nhập bằng AI, báo cáo tháng →</span></a>
+  </div>
+  <sc-if value="{{ showComponents }}" hint-placeholder-val="{{ true }}">
+    <iframe src="ui_kits/monsey-full/index.html" title="Monsey full prototype" loading="lazy" style="width:100%;height:920px;border:1px solid var(--border-strong);background:var(--gray-100);display:block"></iframe>
+  </sc-if>
+</section>
+
+<footer style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--border-default);padding-top:16px;font:var(--type-mono-small);color:var(--text-tertiary)">
+  <span>Geist / Geist Mono / Geist Pixel — SIL OFL 1.1 · pixelarticons — MIT (danh mục) · icon nét — vẽ riêng cho Monsey</span>
+  <span>styles.css · tokens/monsey.tokens.json · readme.md</span>
+</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;light&quot;,&quot;tsType&quot;:&quot;\&quot;light\&quot; | \&quot;dark\&quot;&quot;,&quot;section&quot;:&quot;Display&quot;},&quot;showComponents&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Display&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const theme = this.props.theme ?? "light";
+    const ic = (n) => "assets/icons/" + n + ".svg";
+    return {
+      theme,
+      showComponents: this.props.showComponents ?? true,
+      iconFilter: theme === "dark" ? "invert(1)" : "none",
+      sections: [
+        ["01", "Nguyên tắc", "#principles"], ["02", "Màu sắc", "#color"], ["03", "Chữ", "#type"], ["04", "Khoảng cách", "#space"],
+        ["05", "Icon", "#icons"], ["06", "Thành phần", "#components"], ["07", "Prototype", "#kits"], ["→", "Motion", "04-Motion.dc.html"], ["→", "Điều hướng", "05-Navigation.dc.html"], ["→", "Compact", "06-Compact.dc.html"], ["→", "Onboarding", "07-Onboarding.dc.html"], ["→", "Cash flow", "08-Cash Flow.dc.html"], ["→", "Free & Pro", "09-Free & Pro.dc.html"], ["→", "Paywall & offers", "10-Paywall & Offers.dc.html"], ["→", "Notifications", "11-Notifications.dc.html"], ["→", "Dark mode", "12-Dark Mode.dc.html"],
+      ].map(([n, label, href]) => ({ n, label, href })),
+      principles: [
+        ["01", "Bình tĩnh như thiết bị đo", "Ngắn, chính xác, không cảm thán, không làm người dùng thấy tội lỗi khi chi tiêu."],
+        ["02", "Con số là nhân vật chính", "Geist Pixel biến số dư thành màn hình hiển thị số. Mọi thứ khác lùi lại."],
+        ["03", "AI hỏi trước khi đoán", "Luôn cho xem lại trước khi lưu. Khi không chắc, hỏi một câu đóng kèm lựa chọn."],
+        ["04", "Màu = trạng thái", "Đơn sắc làm nền. Xanh, đỏ, vàng, lam chỉ xuất hiện khi có điều cần biết."],
+      ].map(([n, title, body]) => ({ n, title, body })),
+      neutrals: [
+        ["white", "#FFFFFF", "bg Paper"], ["50", "#F5F5F5", ""], ["100", "#EBEBEB", "pressed"], ["200", "#D9D9D9", "divider"], ["300", "#BDBDBD", ""], ["400", "#999999", "disabled"],
+        ["500", "#767676", "pivot · AA ×2"], ["600", "#525252", "secondary"], ["700", "#3D3D3D", ""], ["800", "#262626", ""], ["900", "#141414", ""], ["black", "#000000", "ink · bg LED"],
+      ].map(([name, hex, note]) => ({ name, hex, note })),
+      modes: [{ theme: "light", label: "PAPER (sáng)" }, { theme: "dark", label: "LED (tối)" }],
+      semantic: ["bg-primary", "bg-secondary", "bg-inverse", "text-primary", "text-secondary", "text-tertiary", "text-disabled", "border-default", "border-control", "border-strong"],
+      signals: [
+        { key: "positive", name: "Xanh lá", example: "✓ +18.500.000 ₫", use: "Tiền vào (+), thành công, dưới ngân sách, đạt mục tiêu/tầng tháp, tiền tiết kiệm từ huỷ gói, “Đáng”." },
+        { key: "negative", name: "Đỏ", example: "✕ Vượt 120.000 ₫", use: "Vượt ngân sách, số dư âm, không đủ tiền, lỗi, hành động không thể hoàn tác, “Phí”." },
+        { key: "warning", name: "Vàng", example: "▲ Còn 2 ngày", use: "Ngân sách ≥80%, sắp bị trừ tiền, sắp hết dùng thử, tăng giá, AI không chắc chắn." },
+        { key: "info", name: "Lam", example: "⇄ 2.000.000 ₫", use: "Liên kết, chuyển giữa các ví, vòng focus, insight trung tính, AI đang xử lý." },
+      ],
+      patterns: [["chart-ink", "1 · solid"], ["pattern-dither-50", "2 · dither-50"], ["pattern-hatch-v", "3 · hatch"], ["pattern-dither-25", "4 · dither-25"], ["pattern-dither-12", "5 · dither-12"], ["chart-track", "track"]].map(([token, label]) => ({ token, label })),
+      typeScale: [
+        ["display-xl", "Pixel 56/56 −1%", "12.864.000 ₫", "display-xl"], ["display-l", "Pixel 40/44", "−45.000 ₫", "display-l"], ["display-m", "Pixel 32/36", "Báo cáo tháng", "display-m"], ["display-s", "Pixel 24/28 · tối thiểu", "Chưa có giao dịch", "display-s"],
+        ["title", "Geist 20/28 600", "Chọn danh mục", "title"], ["headline", "Geist 16/24 600", "Ăn uống tuần này cao hơn 32%", "headline"], ["body", "Geist 16/24 400", "Nói hoặc gõ “cà phê 45k” để bắt đầu.", "body"],
+        ["body-small", "Geist 14/20 400", "Bữa sáng · Tiền mặt", "body-small"], ["label", "Geist 14/20 500", "Lưu giao dịch", "label"], ["caption", "Geist 12/16 400", "Tổng quan · Phân tích · Kế hoạch · Tài sản", "caption"],
+        ["mono-l", "Mono 20/28 500", "187.000 ₫", "mono"], ["mono-amount", "Mono 16/24 500", "−65.000 ₫ · 14/10/2026", "mono"], ["mono-small", "Mono 12/16 400", "08:42 · 64%", "mono"],
+      ].map(([name, spec, sample, ls]) => ({ name, spec, sample, ls })),
+      spaces: [4, 8, 12, 16, 24, 32, 48, 64].map((n) => ({ n: "--space-" + n, px: n + "px" })),
+      categories: [["coffee", "Ăn uống"], ["shopping-bag", "Mua sắm"], ["home", "Nhà ở"], ["car", "Di chuyển"], ["gamepad", "Giải trí"], ["heart", "Sức khoẻ"], ["book-open", "Giáo dục"], ["reciept", "Hoá đơn"], ["coin", "Thu nhập"], ["arrows-horizontal", "Chuyển khoản"], ["bullseye-arrow", "Tiết kiệm"], ["more-horizontal", "Khác"]].map(([n, label]) => ({ src: ic(n), label })),
+      icons: "plus minus mic camera image keyboard search calendar calendar-month check close alert info-box trash edit copy wallet credit-card device-phone dashboard chart-bar buildings user sliders settings lock shield eye eye-closed notification reload zap message mail notes download upload cloud-upload flag chevron-left chevron-right chevron-up chevron-down arrow-left arrow-right cellular-signal-off".split(" ").map((name) => ({ name, src: "assets/icons-line/" + name + ".svg" })),
+      radii: [["none", "0", "Dữ liệu, biểu đồ, Mon"], ["xs", "4px", "Tag, badge nhỏ"], ["sm", "8px", "Input, ảnh thu nhỏ"], ["md", "12px", "Ô, phím số, thẻ dày"], ["lg", "16px", "Thẻ, toast, widget"], ["xl", "24px", "Sheet, modal, tab bar"], ["full", "9999px", "Nút, chip, ⊕, avatar"]].map(([k, px, use]) => ({ n: "--radius-" + k, px, use })),
+      components: [
+        ["core", "Core controls", "Button, IconButton, FAB, Chip, SegmentedControl, Tabs, Avatar, Switch, ListRow, PageDots, SignalDot", "components/core/core.card.html", 980],
+        ["money", "Money", "Amount, TransactionRow, TransactionList, BalanceHeader, StatCard", "components/money/money.card.html", 780],
+        ["ai", "AI", "AIInputBar (idle · focus · listening · processing · error), AIConfirmCard (single · multi · uncertain), ChatBubble, InsightCard, RecapCard", "components/ai/ai.card.html", 1200],
+        ["forms", "Forms", "TextField, AmountField + Keypad, OTPField, SearchField, DatePicker, PickerSheet", "components/forms/forms.card.html", 1340],
+        ["navigation", "Navigation", "TabBar với ô ⊕ Ghi, AppHeader, TopAppBar", "components/navigation/navigation.card.html", 440],
+        ["overlays", "Overlays", "BottomSheet, Dialog (cả destructive), Toast, ConsentSheet", "components/overlays/overlays.card.html", 1020],
+        ["dataviz", "Data viz", "BarChart, LineChart, ProgressRing, BudgetBar", "components/dataviz/dataviz.card.html", 720],
+        ["planning", "Planning", "Có đáng không?, Hôm nay được tiêu, Hỏi trước khi mua, Chi cố định, Sổ vay nợ", "components/planning/planning.card.html", 1100],
+        ["wealth", "Wealth", "Tháp tài sản, AssetRow với giá trực tiếp", "components/wealth/wealth.card.html", 660],
+        ["share", "Share", "Hoá đơn pixel", "components/share/share.card.html", 640],
+        ["feedback", "Feedback", "Skeleton, EmptyState, ErrorState, OfflineBanner", "components/feedback/feedback.card.html", 660],
+        ["premium", "Premium", "PaywallCard", "components/premium/premium.card.html", 720],
+      ].map(([id, name, desc, src, h]) => ({ id: "c-" + id, name, desc, src, h: h + "px" })),
+    };
+  }
+}
+</script>
+</body>
+</html>

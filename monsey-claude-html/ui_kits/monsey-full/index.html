@@ -1,0 +1,48 @@
+<!-- @dsCard group="Monsey App" viewport="1200x900" name="Monsey — full prototype" subtitle="Whole sitemap click-through: Khởi đầu, ⊕ Ghi, 4 tabs, Avatar, global states" -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Monsey — full prototype</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+<script src="../../_dev/ds-loader.js"></script>
+</head><body style="background:var(--gray-100);margin:0">
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+const MAP = [
+  ["0 · KHỞI ĐẦU", [["splash", "Splash"], ["onboarding", "Onboarding"], ["login", "Đăng nhập"], ["otp", "OTP"], ["setup", "Thiết lập lần đầu"]]],
+  ["⊕ GHI", [["capture", "AI · gõ / nói / ảnh", { mode: "ai" }], ["capture", "Hỏi trước khi mua", { mode: "buy" }], ["capture", "Nhập thủ công", { mode: "manual" }]]],
+  ["1 · TỔNG QUAN", [["home", "Tổng quan"], ["chat", "Hỏi Monsey"], ["ledger", "Sổ giao dịch"], ["tx", "Chi tiết giao dịch", { id: "t7" }], ["recap", "Recap"], ["receipt", "Hoá đơn pixel", { period: "Tuần" }]]],
+  ["2 · PHÂN TÍCH", [["analysis", "Phân tích"], ["category", "Chi tiết danh mục", { category: "food" }], ["wrap", "Tổng kết năm"]]],
+  ["3 · KẾ HOẠCH", [["plan", "Ngân sách", { seg: "budget" }], ["plan", "Mục tiêu", { seg: "goals" }], ["plan", "Chờ mua", { seg: "wait" }], ["wait", "Chi tiết món chờ", { id: "w2" }], ["plan", "Chi cố định", { seg: "recurring" }], ["fixed", "Chi tiết khoản (Netflix)", { id: "r4" }], ["fixedCut", "Gợi ý cắt giảm"], ["fixedRemind", "Lịch nhắc thanh toán"], ["fixedAdd", "Thêm khoản cố định"], ["plan", "Sổ vay nợ", { seg: "debts" }], ["plan", "Backlog P2", { seg: "soon" }]]],
+  ["4 · TÀI SẢN", [["assets", "Tháp tài sản"], ["tier", "Tầng Tích luỹ", { i: 1 }], ["wallets", "Ví & tài khoản"], ["assetNew", "Thêm tài sản"], ["asset", "Vàng (giá trực tiếp)", { id: "a2" }], ["networth", "Lịch sử tài sản ròng"], ["fullTier", "Đầy tầng"]]],
+  ["AVATAR & TOÀN CỤC", [["profile", "Tài khoản"], ["settings", "Cài đặt"], ["pro", "Paywall"], ["notifications", "Thông báo"]]],
+];
+MonseyLoad(["ui_kits/monsey-full/Shell.jsx"]).then(({ Shell }) => {
+  function Page() {
+    const [api, setApi] = React.useState(null);
+    const [flags, setFlags] = React.useState({ offline: false, aiError: false, pro: false });
+    const flip = (k) => { const v = !flags[k]; setFlags({ ...flags, [k]: v }); api && api.set(k, v); };
+    return (
+      <div style={{ display: "flex", gap: 32, padding: 24, justifyContent: "center", alignItems: "flex-start" }}>
+        <nav style={{ width: 260, display: "flex", flexDirection: "column", gap: 16, font: "var(--type-body-small)" }}>
+          <span style={{ font: "var(--type-display-s)" }}>monsey</span>
+          {MAP.map(([g, items]) => (
+            <div key={g} style={{ display: "flex", flexDirection: "column" }}>
+              <span style={{ font: "var(--type-mono-small)", color: "var(--gray-600)", marginBottom: 4 }}>{g}</span>
+              {items.map(([id, l, p], i) => <button key={i} type="button" onClick={() => api && api.go(id, p)} style={{ textAlign: "left", background: "none", border: "none", padding: "4px 0", font: "var(--type-body-small)", cursor: "pointer", color: "var(--black)", textDecoration: "underline", textUnderlineOffset: 3 }}>{l}</button>)}
+            </div>
+          ))}
+          <div style={{ display: "flex", flexDirection: "column", gap: 6, borderTop: "1px solid var(--gray-300)", paddingTop: 12 }}>
+            <span style={{ font: "var(--type-mono-small)", color: "var(--gray-600)" }}>TRẠNG THÁI HỆ THỐNG</span>
+            {[["offline", "Mất mạng"], ["aiError", "Lỗi AI"], ["pro", "Đã có Pro"]].map(([k, l]) => <label key={k} style={{ display: "flex", gap: 8, alignItems: "center", cursor: "pointer" }}><input type="checkbox" checked={flags[k]} onChange={() => flip(k)} />{l}</label>)}
+          </div>
+        </nav>
+        <Shell start="splash" onReady={setApi} />
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(<Page />);
+});
+</script>
+</body></html>

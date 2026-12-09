@@ -1,0 +1,21 @@
+<!-- @dsCard group="Monsey App" viewport="1300x900" name="Monsey app — UI kit" subtitle="Home, AI entry with confirmation, Monthly report — click-through" -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Monsey — UI kit</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+<script src="../../_dev/ds-loader.js"></script>
+</head><body style="background:var(--gray-100);margin:0">
+<div id="root" style="display:flex;gap:32px;padding:24px;justify-content:center;align-items:flex-start;flex-wrap:wrap"></div>
+<script type="text/babel" data-presets="react">
+MonseyLoad(["ui_kits/monsey-app/App.jsx"]).then(({ App }) => {
+  const L = ({ t, children }) => <div style={{ display: "flex", flexDirection: "column", gap: 8 }}><span style={{ font: "var(--type-mono-small)", color: "var(--gray-600)" }}>{t}</span>{children}</div>;
+  ReactDOM.createRoot(document.getElementById("root")).render(<>
+    <L t="01 · HOME — tap mic, camera, or type + Enter"><App initialTab="home" /></L>
+    <L t="02 · REPORT — tap bars"><App initialTab="report" /></L>
+    <L t="03 · DARK — account, paywall, destructive"><App initialTab="me" theme="dark" /></L>
+  </>);
+});
+</script>
+</body></html>

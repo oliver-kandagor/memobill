@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./styles.css">
+<style>body{margin:0;background:#000;color:#F2F2F2} a{color:#F2F2F2;text-underline-offset:3px} a:hover{text-decoration-thickness:2px}</style>
+</helmet>
+<div data-theme="dark" style="background:var(--bg-base);color:var(--text-primary);min-height:100vh;font:var(--type-body)">
+<div style="max-width:1360px;margin:0 auto;padding:0 24px 96px;display:flex;flex-direction:column;gap:72px">
+
+<header data-screen-label="00 Dark mode" style="display:flex;flex-direction:column;gap:24px;padding-top:48px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--border-strong);padding-bottom:12px">
+    <a href="00-Design System.dc.html" style="text-decoration:none;font:400 24px/28px var(--font-pixel)">monsey</a>
+    <span style="font:var(--type-mono-small);color:var(--text-secondary)">DARK MODE · v2.0 · 10/2026</span>
+  </div>
+  <h1 style="margin:0;font:var(--type-display-xl);letter-spacing:var(--ls-display-xl);color:var(--text-hero);text-wrap:balance">Lights off.<br>Numbers on.</h1>
+  <p style="margin:0;max-width:720px;color:var(--text-secondary);text-wrap:pretty">Dark is free and follows the system (Settings → Appearance: System · Light · Dark). True-black OLED base, elevation by lightness instead of shadows, the primary pill inverts to white. LED — dot-matrix glow, ghost pixels, indicator lights, alternate icons — is a Pro layer on top of Dark, never the default.</p>
+</header>
+
+<section id="tokens" data-screen-label="01 Tokens" style="display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;align-items:baseline;gap:16px;border-top:2px solid var(--border-strong);padding-top:12px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">01</span><h2 style="margin:0;font:var(--type-display-m)">Tokens</h2><span style="font:var(--type-body-small);color:var(--text-secondary)">tokens/colors.css · every light token mirrored</span></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">
+    <sc-for list="{{ swatches }}" as="s" hint-placeholder-count="16">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <span style="height:64px;border-radius:14px;background:{{ s.hex }};box-shadow:inset 0 0 0 1px #26262A"></span>
+        <span style="display:flex;justify-content:space-between;gap:8px"><span style="font:500 14px/18px var(--font-sans)">{{ s.name }}</span><span style="font:var(--type-mono-small);color:var(--text-secondary)">{{ s.hex }}</span></span>
+        <span style="font:var(--type-body-small);color:var(--text-tertiary);text-wrap:pretty">{{ s.use }}</span>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section id="screens" data-screen-label="02 Light vs Dark" style="display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:2px solid var(--border-strong);padding-top:12px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">02</span><h2 style="margin:0;font:var(--type-display-m)">Batch 1 · Light vs Dark</h2><span style="font:var(--type-body-small);color:var(--text-secondary)">Live prototype captures · same state in both</span></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:44px 36px">
+    <sc-for list="{{ pairs }}" as="p" hint-placeholder-count="17">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <span style="display:flex;align-items:baseline;gap:10px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">{{ p.n }}</span><span style="font:600 16px/22px var(--font-sans)">{{ p.name }}</span></span>
+        <div style="display:flex;gap:12px">
+          <img src="{{ p.light }}" alt="{{ p.altL }}" width="200" height="430" style="display:block;width:200px;height:430px;border-radius:18px;box-shadow:0 0 0 1px #3A3A3F">
+          <img src="{{ p.dark }}" alt="{{ p.altD }}" width="200" height="430" style="display:block;width:200px;height:430px;border-radius:18px;box-shadow:0 0 0 1px #3A3A3F">
+        </div>
+        <span style="font:var(--type-body-small);color:var(--text-secondary);text-wrap:pretty;max-width:420px">{{ p.note }}</span>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section id="led" data-screen-label="03 LED" style="display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:2px solid var(--border-strong);padding-top:12px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">03</span><h2 style="margin:0;font:var(--type-display-m)">LED · Pro variant</h2><span style="font:var(--type-body-small);color:var(--text-secondary)">tokens/led.css · applied with [data-led] on top of Dark</span></div>
+  <div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start">
+    <sc-for list="{{ led }}" as="f" hint-placeholder-count="3">
+      <div style="display:flex;flex-direction:column;gap:8px;width:252px"><span style="font:600 15px/20px var(--font-sans)">{{ f.name }}</span><img src="{{ f.img }}" alt="{{ f.name }}" width="252" height="542" style="display:block;width:252px;height:542px;border-radius:20px;box-shadow:0 0 0 1px #3A3A3F"><span style="font:var(--type-body-small);color:var(--text-secondary);text-wrap:pretty">{{ f.note }}</span></div>
+    </sc-for>
+    <div style="display:flex;flex-direction:column;gap:12px;width:300px">
+      <span style="font:600 15px/20px var(--font-sans)">Alternate app icons (Pro)</span>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px">
+        <sc-for list="{{ icons }}" as="i" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;align-items:center;gap:8px"><img src="{{ i.src }}" alt="{{ i.name }} app icon" width="96" height="96" style="width:96px;height:96px;border-radius:22px;box-shadow:0 0 0 1px #3A3A3F"><span style="font:400 13px/18px var(--font-sans);color:var(--text-secondary)">{{ i.name }}</span></div></sc-for>
+      </div>
+      <span style="font:var(--type-body-small);color:var(--text-secondary);text-wrap:pretty">LED behaviours: hero digits lit as a 4px dot-matrix with a soft glow and unlit “8” ghost pixels at 6% white; signal dots become 6px indicator lights with glow (warnings blink in 2 steps); tower blocks glow and a full tier pulses green. Reduce Motion stops blinking and pulsing.</span>
+    </div>
+  </div>
+</section>
+
+<section id="contrast" data-screen-label="04 Contrast audit" style="display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:2px solid var(--border-strong);padding-top:12px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">04</span><h2 style="margin:0;font:var(--type-display-m)">Contrast audit</h2><span style="font:var(--type-body-small);color:var(--text-secondary)">WCAG 2.2 · text ≥ 4.5 · large / icons / UI ≥ 3 · surfaces must be distinguishable</span></div>
+  <div style="display:flex;flex-direction:column;border-top:1px solid var(--border-strong)">
+    <div style="display:grid;grid-template-columns:minmax(200px,1.4fr) 120px 72px 64px 56px minmax(0,1.4fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--border-default);font:var(--type-mono-small);color:var(--text-tertiary)"><span>PAIR</span><span>SAMPLE</span><span>RATIO</span><span>NEED</span><span>PASS</span><span>NOTE</span></div>
+    <sc-for list="{{ audit }}" as="a" hint-placeholder-count="28">
+      <div style="display:grid;grid-template-columns:minmax(200px,1.4fr) 120px 72px 64px 56px minmax(0,1.4fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--border-subtle);align-items:center">
+        <span style="font:var(--type-body-small)">{{ a.name }}</span>
+        <span style="display:inline-flex;align-items:center;justify-content:center;height:32px;border-radius:8px;background:{{ a.bg }};color:{{ a.fg }};box-shadow:inset 0 0 0 1px #26262A;font:600 14px/1 var(--font-sans)">{{ a.sample }}</span>
+        <span style="font:var(--type-mono-small)">{{ a.r }}:1</span>
+        <span style="font:var(--type-mono-small);color:var(--text-secondary)">{{ a.need }}</span>
+        <span style="font:600 14px/18px var(--font-sans);color:var(--positive-text)">✓</span>
+        <span style="font:var(--type-body-small);color:var(--text-secondary);text-wrap:pretty">{{ a.note }}</span>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<footer style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--border-default);padding-top:16px;font:var(--type-mono-small);color:var(--text-tertiary)">
+  <span>tokens/colors.css [data-theme="dark"] · tokens/led.css · Settings → Appearance</span>
+  <a href="00-Design System.dc.html">← Design System</a>
+</footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { audit: [] };
+  componentDidMount() { fetch("assets/dark/contrast.json").then((r) => r.json()).then((rows) => this.setState({ audit: rows.map((x) => ({ ...x, need: x.kind === "surface" ? "distinct" : x.need + ":1", sample: x.kind === "surface" ? "" : x.kind === "ui" ? "●" : "Aa", note: x.note || "" })) })).catch(() => {}); }
+  renderVals() {
+    const swatches = [
+      ["bg/base", "#000000", "True black OLED page"], ["bg/raised", "#0E0E0F", "Cards, list groups"], ["bg/elevated", "#18181A", "Sheets, menus, tab bar, toasts"], ["bg/overlay", "#232326", "Pressed, segmented track, inputs"],
+      ["ad card", "#1C1C1E", "Native ads + 1px #3A3A3F outline"], ["border/subtle", "#26262A", "Hairlines, floating outlines"], ["border/strong", "#3A3A3F", "Outlined buttons, strong dividers"], ["scrim", "rgba(0,0,0,.6)", "Behind sheets · 20px blur"],
+      ["text/primary", "#F2F2F2", "Body, primary pill fill"], ["text/hero", "#FFFFFF", "Geist Pixel hero numbers"], ["text/secondary", "#A1A1A6", "Captions, meta"], ["text/tertiary", "#8E8E93", "Timestamps (raised from #6E6E73)"],
+      ["green", "#3DDC84", "Income “+”, saved"], ["red", "#FF5A4F", "Overspent, short, destructive"], ["blue", "#5B8CFF", "Transfer “⇄”"], ["yellow", "#FFD60A", "80%, uncertain fields — allowed as text"],
+    ].map(([name, hex, use]) => ({ name, hex, use }));
+    const N = [
+      ["home-free", "Home · Free with native ad", "Ad card on #1C1C1E with an outline, distinct from the raised smart cards; outlined CTA, never the white pill."],
+      ["home-pro", "Home · Pro", "PRO chip + ring on the avatar; hero digits pure white."],
+      ["home-neg", "Home · overspent month", "“−1.1M overspent” in #FF5A4F."],
+      ["home-empty", "Home · no income", "“Log your income…” nudge with the white round mic."],
+      ["wallets", "Wallets sheet", "Inset sheet on bg/elevated over a 60% scrim + 20px blur; groups on bg/overlay; credit-card debt red."],
+      ["wallet-new", "Add wallet", "Borderless white digits; round white ✓ with a black icon."],
+      ["camera", "Log · Camera", "Already black in Light; mode text yellow for the active mode."],
+      ["voice", "Log · Voice", "Pixel waveform in white; Mon inverted (white body, black face)."],
+      ["ai-type", "Log · Type", "Input fill bg/overlay; quota blocks in white / gray steps."],
+      ["ai-error", "Log · AI error", "Error line in red; Mon worried."],
+      ["offline", "Log · Offline pending", "Offline banner keeps its signal yellow."],
+      ["manual-exp", "Manual · expense", "Expense stays text/primary, no sign colour."],
+      ["manual-inc", "Manual · income", "Income “+” in #3DDC84."],
+      ["manual-tr", "Manual · transfer", "Transfer “⇄” in #5B8CFF."],
+      ["tx", "Transaction detail (edit, autosave)", "Same layout as manual entry; ← autosaves."],
+      ["ledger", "Transactions", "Hairlines #26262A only in the long list."],
+      ["ledger-f", "Transactions · 2 filters", "Active filters collapse into one white “2 filters ✕” pill."],
+      ["settings-app", "Settings → Appearance", "System · Light · Dark; LED effects and app icons marked Pro."],
+    ];
+    const pairs = N.map(([id, name, note], i) => ({ n: String(i + 1).padStart(2, "0"), name, note, light: "assets/dark/" + id + "-light.png", dark: "assets/dark/" + id + "-dark.png", altL: name + " · Light", altD: name + " · Dark" }));
+    const led = [["LED · Home", "assets/dark/led-home-dark.png", "Dot-matrix hero with glow and ghost “8”s; the +3.2M signal reads as an indicator."], ["LED · Wealth", "assets/dark/led-assets-dark.png", "Tower blocks glow; the full Safety tier pulses green."]].map(([name, img, note]) => ({ name, img, note }));
+    const icons = [["Paper", "assets/brand/icon-paper.png"], ["Dark", "assets/brand/icon-dark.png"], ["LED", "assets/brand/icon-led.png"], ["Receipt", "assets/brand/icon-receipt.png"]].map(([name, src]) => ({ name, src }));
+    return { swatches, pairs, led, icons, audit: this.state.audit };
+  }
+}
+</script>
+</body>
+</html>

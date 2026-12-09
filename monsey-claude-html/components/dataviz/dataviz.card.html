@@ -1,0 +1,35 @@
+<!-- @dsCard group="Components" viewport="700x700" name="Data viz" subtitle="Bar, line, goal ring, budget bars — monochrome with 1-bit patterns" -->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<script src="../../_dev/ds-loader.js"></script>
+</head><body style="background:var(--bg-primary)">
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+MonseyReady(["components/dataviz/BarChart.jsx","components/dataviz/LineChart.jsx","components/dataviz/ProgressRing.jsx","components/dataviz/BudgetBar.jsx"]).then((NS) => {
+  const { BarChart, LineChart, ProgressRing, BudgetBar } = NS;
+  const Cap = ({ children }) => <div style={{ font: "var(--type-mono-small)", color: "var(--text-tertiary)", marginTop: 4 }}>{children}</div>;
+  const Pane = ({ theme, children }) => <div data-theme={theme} style={{ background: "var(--bg-primary)", color: "var(--text-primary)", padding: 16, display: "flex", flexDirection: "column", gap: 12, flex: 1, minWidth: 0, border: "1px solid var(--border-default)" }}>{children}</div>;
+  const Both = ({ render }) => <div style={{ display: "flex" }}><Pane theme="light">{render("light")}</Pane><Pane theme="dark">{render("dark")}</Pane></div>;
+
+  const months = [["T5",9.2e6],["T6",11.4e6],["T7",8.7e6],["T8",10.1e6],["T9",12.9e6],["T10",5.6e6]].map(([label,value])=>({label,value}));
+  const stacked = [["T7",[4e6,3.1e6,1.6e6]],["T8",[4e6,4.2e6,1.9e6]],["T9",[4.2e6,6.1e6,2.6e6]],["T10",[4.2e6,1e6,.4e6]]].map(([label,values])=>({label,values}));
+  const a=[0,.3,.9,1.4,2.1,2.6,3.4,4.1,4.6,5.6].map(x=>x*1e6), b=[0,.5,1.2,2.2,3.0,4.1,5.0,6.2,7.4,8.1].map(x=>x*1e6);
+  ReactDOM.createRoot(document.getElementById("root")).render(<Both render={(t) => <>
+    <BarChart data={months} highlight={5} height={120} />
+    <BarChart data={stacked} series={["Cố định", "Linh hoạt", "Khác"]} height={120} />
+    <LineChart series={[a, b]} names={["Tháng 10", "Tháng 9"]} labels={["01", "08", "15", "22", "31"]} height={110} width={300} />
+    <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
+      <ProgressRing value={0.64} sublabel="Du lịch" size={120} />
+      <ProgressRing value={0.25} size={72} />
+    </div>
+    <BudgetBar label="Ăn uống" spent={2340000} limit={3000000} projected={2900000} />
+    <BudgetBar label="Mua sắm" spent={1620000} limit={1500000} />
+  </>} />);
+});
+</script>
+</body></html>

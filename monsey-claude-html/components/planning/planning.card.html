@@ -1,0 +1,39 @@
+<!-- @dsCard group="Components" viewport="700x1080" name="Planning" subtitle="Có đáng không?, Hôm nay được tiêu, Hỏi trước khi mua, Định kỳ & hoá đơn, Sổ vay nợ" -->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<script src="../../_dev/ds-loader.js"></script>
+</head><body style="background:var(--bg-primary)">
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+MonseyReady(["components/planning/WorthRating.jsx","components/planning/WorthCard.jsx","components/planning/SafeToSpend.jsx","components/planning/WaitItem.jsx","components/planning/RecurringRow.jsx","components/planning/DebtRow.jsx"]).then((NS) => {
+  const { WorthRating, WorthCard, SafeToSpend, WaitItem, RecurringRow, DebtRow } = NS;
+  const Cap = ({ children }) => <div style={{ font: "var(--type-mono-small)", color: "var(--text-tertiary)", marginTop: 4 }}>{children}</div>;
+  const Pane = ({ theme, children }) => <div data-theme={theme} style={{ background: "var(--bg-primary)", color: "var(--text-primary)", padding: 16, display: "flex", flexDirection: "column", gap: 12, flex: 1, minWidth: 0, border: "1px solid var(--border-default)" }}>{children}</div>;
+  const Both = ({ render }) => <div style={{ display: "flex" }}><Pane theme="light">{render("light")}</Pane><Pane theme="dark">{render("dark")}</Pane></div>;
+
+  const R = () => { const [v, setV] = React.useState("ok"); return <WorthRating value={v} onChange={setV} />; };
+  ReactDOM.createRoot(document.getElementById("root")).render(<Both render={(t) => <>
+    <SafeToSpend amount={235000} spentToday={65000} daysLeft={17} pool={5100000} />
+    <SafeToSpend amount={-120000} spentToday={420000} daysLeft={17} />
+    <WorthCard tx={{ title: "Highlands Coffee", note: "Trà sen vàng · 12/10", amount: 65000, category: "food" }} onSkip={() => {}} />
+    <R />
+    <Cap>Hỏi trước khi mua</Cap>
+    <WaitItem name="Tai nghe Sony WH-1000XM5" price={6490000} source="Shopee" endsAt={Date.now() + 18 * 3.6e6 + 42e4} totalHours={48} />
+    <WaitItem name="Giày chạy Nike Pegasus" price={3290000} source="Tiki" endsAt={Date.now() - 1000} totalHours={24} />
+    <Cap>Định kỳ & hoá đơn</Cap>
+    <RecurringRow name="Tiền nhà T11" category="housing" amount={6500000} cadence="Hằng tháng · ngày 1" dueIn={2} />
+    <RecurringRow detected name="Phí gửi xe" category="transport" amount={150000} cadence="Hằng tháng · ngày 5" />
+    <Cap>Sổ vay nợ</Cap>
+    <div style={{ margin: "0 -16px" }}>
+      <DebtRow person="Trần Huy" direction="lend" total={3000000} paid={1000000} due="30/11" note="Tiền vé concert" />
+      <DebtRow person="Mẹ" direction="borrow" total={20000000} paid={12000000} note="Mua xe" />
+    </div>
+  </>} />);
+});
+</script>
+</body></html>

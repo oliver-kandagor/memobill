@@ -1,0 +1,16 @@
+<!-- @dsCard group="Brand" viewport="700x280" name="Motion" subtitle="Legacy stepped primitives — full spring + step system in 04-Motion.dc.html" -->
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css">
+<style>body{padding:16px;margin:0;font:var(--type-body)} .m{font:var(--type-mono-small);color:var(--text-secondary)} .g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.b{border:1px solid var(--border-default);padding:12px;display:flex;flex-direction:column;gap:8px;min-height:150px}@keyframes dis{0%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 0)}}</style></head><body>
+<div class="g">
+<div class="b"><span class="m">COUNTER TICK · 8 steps / 240ms</span><span id="n" style="font:var(--type-display-m)">0 ₫</span><span class="m">balance & entry amounts</span></div>
+<div class="b"><span class="m">BLOCK CURSOR · 1000ms steps(1)</span><span style="font:var(--type-body)">Đang nghe<span style="display:inline-block;width:8px;height:20px;background:currentColor;vertical-align:text-bottom;animation:mn-blink 1s steps(1,end) infinite"></span></span><span class="m">AI listening / typing</span></div>
+<div class="b"><span class="m">PIXEL DISSOLVE · 4 steps / 200ms</span><div id="d" style="display:grid;grid-template-columns:repeat(12,1fr);width:120px;height:60px"></div><span class="m">sheet / screen transitions</span></div>
+</div>
+<p class="m">--dur-100 press · --dur-150 toasts, swipe snap · --dur-200 sheets, dissolve · --dur-250 counters · easing steps(4|8) · reduce-motion: cubic-bezier(.2,0,0,1) fade</p>
+<script>
+const n=document.getElementById('n');let v=0;const fmt=x=>String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' ₫';
+setInterval(()=>{const from=v,to=v?0:12864000;let i=0;const id=setInterval(()=>{i++;n.textContent=fmt(Math.round(from+(to-from)*i/8));if(i>=8){clearInterval(id);v=to}},30)},2000);
+const d=document.getElementById('d');const cells=[];for(let i=0;i<72;i++){const c=document.createElement('span');c.style.background='var(--chart-ink)';d.appendChild(c);cells.push(c)}
+const order=cells.map((_,i)=>i).sort(()=>Math.random()-.5);let on=true;
+setInterval(()=>{on=!on;for(let s=0;s<4;s++)setTimeout(()=>order.slice(s*18,(s+1)*18).forEach(i=>cells[i].style.opacity=on?1:0),s*50)},1600);
+</script></body></html>

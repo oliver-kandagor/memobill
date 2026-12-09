@@ -1,0 +1,42 @@
+<!-- @dsCard group="Components" viewport="700x1180" name="AI" subtitle="Input bar states, confirmation cards (single · multi · uncertain), chat, insight, recap" -->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<script src="../../_dev/ds-loader.js"></script>
+</head><body style="background:var(--bg-primary)">
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+MonseyReady(["components/ai/AIInputBar.jsx","components/ai/AIConfirmCard.jsx","components/ai/ChatBubble.jsx","components/ai/InsightCard.jsx","components/ai/RecapCard.jsx"]).then((NS) => {
+  const { AIInputBar, AIConfirmCard, ChatBubble, InsightCard, RecapCard } = NS;
+  const Cap = ({ children }) => <div style={{ font: "var(--type-mono-small)", color: "var(--text-tertiary)", marginTop: 4 }}>{children}</div>;
+  const Pane = ({ theme, children }) => <div data-theme={theme} style={{ background: "var(--bg-primary)", color: "var(--text-primary)", padding: 16, display: "flex", flexDirection: "column", gap: 12, flex: 1, minWidth: 0, border: "1px solid var(--border-default)" }}>{children}</div>;
+  const Both = ({ render }) => <div style={{ display: "flex" }}><Pane theme="light">{render("light")}</Pane><Pane theme="dark">{render("dark")}</Pane></div>;
+
+  const days = [["T2",120000],["T3",310000],["T4",90000],["T5",240000],["T6",420000],["T7",80000],["CN",50000]].map(([label,value])=>({label,value}));
+  ReactDOM.createRoot(document.getElementById("root")).render(<Both render={(t) => <>
+    <Cap>idle · focused · listening · processing · error</Cap>
+    <AIInputBar />
+    <AIInputBar state="focused" value="cà phê 45k" />
+    <AIInputBar state="listening" />
+    <AIInputBar state="processing" transcript="cà phê 45k với Lan sáng nay" />
+    <AIInputBar state="error" onRetry={() => {}} />
+    <Cap>confirmation · single</Cap>
+    <AIConfirmCard source="voice" transactions={[{ amount: 45000, category: "food", wallet: "Tiền mặt", date: "14/10/2026", note: "Cà phê với Lan" }]} />
+    <Cap>multi</Cap>
+    <AIConfirmCard source="receipt" transactions={[{ title: "Sữa tươi", amount: 32000, category: "food", wallet: "VCB", date: "14/10" }, { title: "Bột giặt", amount: 129000, category: "shopping", wallet: "VCB", date: "14/10" }, { title: "Pin AA", amount: 45000, category: "other", wallet: "VCB", date: "14/10" }]} />
+    <Cap>uncertain</Cap>
+    <AIConfirmCard source="text" question="“Grab 85k” là đi xe hay đặt đồ ăn?" options={["Di chuyển", "Ăn uống"]} transactions={[{ amount: 85000, category: "other", wallet: "MoMo", date: "14/10/2026" }]} />
+    <Cap>chat</Cap>
+    <ChatBubble from="user" time="08:42">cà phê 45k với Lan</ChatBubble>
+    <ChatBubble>Đã ghi −45.000 ₫ vào Ăn uống, ví Tiền mặt.</ChatBubble>
+    <ChatBubble typing />
+    <InsightCard title="Ăn uống tuần này cao hơn 32%" action="Xem chi tiết" onDismiss={() => {}}>Chủ yếu từ 6 lần đặt đồ ăn sau 21:00.</InsightCard>
+    <RecapCard total={1310000} days={days} top={[{ category: "food", value: 540000, pct: 41 }, { category: "transport", value: 310000, pct: 24 }, { category: "shopping", value: 220000, pct: 17 }]} />
+  </>} />);
+});
+</script>
+</body></html>

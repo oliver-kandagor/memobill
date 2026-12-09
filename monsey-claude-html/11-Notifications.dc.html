@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./styles.css">
+<style>body{margin:0;background:var(--bg-primary);color:var(--text-primary)} a{color:var(--text-primary);text-underline-offset:3px} a:hover{text-decoration-thickness:2px}</style>
+</helmet>
+<div style="background:var(--bg-primary);color:var(--text-primary);min-height:100vh;font:var(--type-body)">
+<div style="max-width:1360px;margin:0 auto;padding:0 24px 96px;display:flex;flex-direction:column;gap:72px">
+
+<header data-screen-label="00 Notifications" style="display:flex;flex-direction:column;gap:24px;padding-top:48px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--border-strong);padding-bottom:12px">
+    <a href="00-Design System.dc.html" style="text-decoration:none;font:400 24px/28px var(--font-pixel)">monsey</a>
+    <span style="font:var(--type-mono-small);color:var(--text-secondary)">NOTIFICATIONS · v1.9 · 10/2026</span>
+  </div>
+  <h1 style="margin:0;font:var(--type-display-xl);letter-spacing:var(--ls-display-xl);text-wrap:balance">Mon taps your shoulder.<br>Never your wallet.</h1>
+  <p style="margin:0;max-width:720px;font:var(--type-body);color:var(--text-secondary);text-wrap:pretty">Every notification does one useful thing you can finish from the notification itself. Amounts are hidden on the lock screen by default. Mon is the sender avatar where the platform allows; signal colours only mark state (yellow at 80%, red when over or short).</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+    <div style="display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:16px;background:var(--bg-secondary)"><span style="font:600 15px/20px var(--font-sans)">Global caps</span><span style="font:var(--type-body-small);color:var(--text-secondary);text-wrap:pretty">Max 3 pushes a day, 1 an hour. Quiet hours hold everything except Time Sensitive. Smart timing moves reminders to when you usually log.</span></div>
+    <div style="display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:16px;background:var(--bg-secondary)"><span style="font:600 15px/20px var(--font-sans)">Priority</span><span style="font:var(--type-body-small);color:var(--text-secondary);text-wrap:pretty">iOS interruption level → Android channel importance. Passive = silent · Active = default · Time Sensitive = breaks Focus, for money you're about to lose.</span></div>
+    <div style="display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:16px;background:var(--bg-secondary)"><span style="font:600 15px/20px var(--font-sans)">Fatigue</span><span style="font:var(--type-body-small);color:var(--text-secondary);text-wrap:pretty">2 ignored in a row → that type halves its frequency. “Fewer like this” halves it; “Turn off” mutes the category.</span></div>
+  </div>
+</header>
+
+<section id="lock" data-screen-label="01 Lock screen" style="display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:2px solid var(--border-strong);padding-top:12px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">01</span><h2 style="margin:0;font:var(--type-display-m)">Lock screen</h2><span style="font:var(--type-body-small);color:var(--text-secondary)">Hide amounts on lock screen is on by default</span></div>
+  <div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start">
+    <sc-for list="{{ locks }}" as="lk" hint-placeholder-count="3">
+      <div style="display:flex;flex-direction:column;gap:10px;width:300px">
+        <span style="display:flex;align-items:center;gap:8px"><span style="font:var(--type-mono-small);font-weight:600;background:var(--bg-inverse);color:var(--text-inverse);padding:2px 6px">{{ lk.os }}</span><span style="font:600 15px/20px var(--font-sans)">{{ lk.name }}</span></span>
+        <div style="position:relative;width:300px;height:640px;border-radius:40px;overflow:hidden;background:#141414;box-shadow:0 0 0 1px #000;display:flex;flex-direction:column;align-items:stretch;color:#fff">
+          <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);background-size:6px 6px"></div>
+          <div style="position:relative;display:flex;justify-content:space-between;padding:14px 26px 0;font:600 13px/16px var(--font-sans)"><span>9:41</span><span>•••</span></div>
+          <div style="position:relative;display:flex;flex-direction:column;align-items:center;padding-top:26px;gap:2px">
+            <span style="font:500 15px/20px var(--font-sans);opacity:.85">{{ lk.date }}</span>
+            <span style="font:300 76px/1 var(--font-sans);letter-spacing:-0.02em">9:41</span>
+          </div>
+          <div style="position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:0 10px 46px">
+            <sc-for list="{{ lk.items }}" as="it" hint-placeholder-count="4">
+              <div style="display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:{{ lk.radius }};background:{{ lk.card }};color:#111;backdrop-filter:blur(20px)">
+                <img src="assets/brand/mon-avatar.png" alt="" width="34" height="34" style="width:34px;height:34px;border-radius:{{ lk.icon }};flex:none">
+                <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px">
+                  <sc-if value="{{ it.ts }}" hint-placeholder-val="{{ false }}"><span style="font:600 10px/14px var(--font-sans);letter-spacing:.04em;color:#6b6b6b">◷ TIME SENSITIVE</span></sc-if>
+                  <div style="display:flex;align-items:baseline;gap:6px">
+                    <sc-if value="{{ it.warn }}" hint-placeholder-val="{{ false }}"><span style="width:7px;height:7px;flex:none;background:var(--warning-signal);align-self:center"></span></sc-if>
+                    <sc-if value="{{ it.neg }}" hint-placeholder-val="{{ false }}"><span style="width:7px;height:7px;flex:none;background:var(--negative-signal);align-self:center"></span></sc-if>
+                    <span style="flex:1;min-width:0;font:600 14px/18px var(--font-sans);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ it.title }}</span>
+                    <span style="font:400 12px/16px var(--font-sans);color:#6b6b6b;flex:none">{{ it.time }}</span>
+                  </div>
+                  <span style="font:400 13.5px/18px var(--font-sans);color:#222;text-wrap:pretty">{{ it.body }}</span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="position:absolute;left:50%;bottom:10px;width:110px;height:4px;margin-left:-55px;border-radius:2px;background:#fff;opacity:.8"></div>
+        </div>
+        <span style="font:var(--type-body-small);color:var(--text-secondary);text-wrap:pretty">{{ lk.note }}</span>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section id="banners" data-screen-label="02 Banners" style="display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:2px solid var(--border-strong);padding-top:12px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">02</span><h2 style="margin:0;font:var(--type-display-m)">Banners</h2><span style="font:var(--type-body-small);color:var(--text-secondary)">While another app is open · amounts shown (device unlocked)</span></div>
+  <div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start">
+    <div style="display:flex;flex-direction:column;gap:10px;width:300px">
+      <span style="display:flex;align-items:center;gap:8px"><span style="font:var(--type-mono-small);font-weight:600;background:var(--bg-inverse);color:var(--text-inverse);padding:2px 6px">iOS</span><span style="font:600 15px/20px var(--font-sans)">Banner · bank auto-log</span></span>
+      <div style="position:relative;width:300px;height:420px;border-radius:40px;overflow:hidden;box-shadow:0 0 0 1px #000;background:#e9e7e2">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;padding:64px 20px 0;filter:blur(1.5px);opacity:.7"><span style="height:18px;width:60%;background:#cfccc4;border-radius:4px"></span><span style="height:110px;background:#d9d6cf;border-radius:14px"></span><span style="height:14px;width:80%;background:#cfccc4;border-radius:4px"></span><span style="height:14px;width:70%;background:#cfccc4;border-radius:4px"></span><span style="height:110px;background:#d9d6cf;border-radius:14px"></span></div>
+        <div style="position:absolute;left:8px;right:8px;top:10px;display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:22px;background:rgba(250,250,250,.94);box-shadow:0 8px 28px rgba(0,0,0,.18);color:#111">
+          <img src="assets/brand/mon-avatar.png" alt="" width="34" height="34" style="width:34px;height:34px;border-radius:8px;flex:none">
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><div style="display:flex;gap:6px;align-items:baseline"><span style="flex:1;font:600 14px/18px var(--font-sans)">Logged −120,000 ₫</span><span style="font:400 12px/16px var(--font-sans);color:#6b6b6b">now</span></div><span style="font:400 13.5px/18px var(--font-sans);color:#222">Grab · Transport · from your Vietcombank alert</span></div>
+        </div>
+        <span style="position:absolute;left:50%;top:100px;transform:translateX(-50%);font:var(--type-mono-small);color:#6b6b6b;white-space:nowrap">pull down → Correct · Change</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;width:300px">
+      <span style="display:flex;align-items:center;gap:8px"><span style="font:var(--type-mono-small);font-weight:600;background:var(--bg-inverse);color:var(--text-inverse);padding:2px 6px">ANDROID</span><span style="font:600 15px/20px var(--font-sans)">Heads-up · smart reminder</span></span>
+      <div style="position:relative;width:300px;height:420px;border-radius:32px;overflow:hidden;box-shadow:0 0 0 1px #000;background:#e9e7e2">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;padding:64px 20px 0;filter:blur(1.5px);opacity:.7"><span style="height:18px;width:60%;background:#cfccc4;border-radius:4px"></span><span style="height:110px;background:#d9d6cf;border-radius:14px"></span><span style="height:14px;width:80%;background:#cfccc4;border-radius:4px"></span><span style="height:14px;width:70%;background:#cfccc4;border-radius:4px"></span></div>
+        <div style="position:absolute;left:8px;right:8px;top:10px;display:flex;flex-direction:column;gap:6px;padding:12px 14px 6px;border-radius:24px;background:#f7f5f0;box-shadow:0 8px 28px rgba(0,0,0,.18);color:#111">
+          <div style="display:flex;align-items:center;gap:6px;font:500 12px/16px var(--font-sans);color:#444"><span style="width:18px;height:18px;border-radius:9px;background:#000;display:inline-flex;align-items:center;justify-content:center"><img src="assets/brand/mon-glyph.png" alt="" width="12" height="12" style="width:12px;height:12px"></span>Monsey · now ⌄</div>
+          <div style="display:flex;gap:10px;align-items:flex-start"><div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:600 14px/18px var(--font-sans)">Lunch today?</span><span style="font:400 13.5px/18px var(--font-sans);color:#333">Just tell Mon.</span></div><img src="assets/brand/mon-avatar-round.png" alt="" width="38" height="38" style="width:38px;height:38px;border-radius:19px"></div>
+          <div style="display:flex;gap:4px"><span style="padding:10px 8px;font:600 13.5px/16px var(--font-sans)">🎤 Log by voice</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="catalog" data-screen-label="03 Catalog" style="display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:2px solid var(--border-strong);padding-top:12px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">03</span><h2 style="margin:0;font:var(--type-display-m)">Catalog</h2><span style="font:var(--type-body-small);color:var(--text-secondary)">Expanded with actions · iOS long-press · Android expanded</span></div>
+  <div style="display:flex;flex-direction:column">
+    <sc-for list="{{ notifs }}" as="n" hint-placeholder-count="8">
+      <div id="{{ n.id }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px 32px;align-items:start;padding:28px 0;border-top:1px solid var(--border-default)">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span style="display:flex;align-items:baseline;gap:10px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">{{ n.n }}</span><span style="font:var(--type-title)">{{ n.name }}</span></span>
+          <div style="display:grid;grid-template-columns:96px 1fr;gap:8px 12px;font:var(--type-body-small)">
+            <span style="font:var(--type-mono-small);color:var(--text-tertiary)">TRIGGER</span><span style="text-wrap:pretty">{{ n.trigger }}</span>
+            <span style="font:var(--type-mono-small);color:var(--text-tertiary)">VARIABLES</span><span style="font:var(--type-mono-small);line-height:18px;overflow-wrap:anywhere">{{ n.vars }}</span>
+            <span style="font:var(--type-mono-small);color:var(--text-tertiary)">PRIORITY</span><span style="text-wrap:pretty">{{ n.priority }}</span>
+            <span style="font:var(--type-mono-small);color:var(--text-tertiary)">CAP</span><span style="text-wrap:pretty">{{ n.cap }}</span>
+            <span style="font:var(--type-mono-small);color:var(--text-tertiary)">CATEGORY</span><span>{{ n.cat }}</span>
+            <span style="font:var(--type-mono-small);color:var(--text-tertiary)">LOCK (HIDDEN)</span><span style="color:var(--text-secondary);text-wrap:pretty">“{{ n.privTitle }}” · {{ n.privBody }}</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:24px;background:#1b1b1b">
+          <span style="font:var(--type-mono-small);color:#9a9a9a">iOS · LONG-PRESS</span>
+          <div style="display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:18px;background:rgba(244,244,244,.96);color:#111">
+            <img src="assets/brand/mon-avatar.png" alt="" width="34" height="34" style="width:34px;height:34px;border-radius:8px;flex:none">
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px">
+              <sc-if value="{{ n.ts }}" hint-placeholder-val="{{ false }}"><span style="font:600 10px/14px var(--font-sans);letter-spacing:.04em;color:#6b6b6b">◷ TIME SENSITIVE</span></sc-if>
+              <div style="display:flex;align-items:baseline;gap:6px">
+                <sc-if value="{{ n.warn }}" hint-placeholder-val="{{ false }}"><span style="width:7px;height:7px;flex:none;background:var(--warning-signal);align-self:center"></span></sc-if>
+                <sc-if value="{{ n.neg }}" hint-placeholder-val="{{ false }}"><span style="width:7px;height:7px;flex:none;background:var(--negative-signal);align-self:center"></span></sc-if>
+                <span style="flex:1;font:600 14px/18px var(--font-sans);text-wrap:pretty">{{ n.title }}</span><span style="font:400 12px/16px var(--font-sans);color:#6b6b6b">now</span>
+              </div>
+              <span style="font:400 13.5px/18px var(--font-sans);color:#222;text-wrap:pretty">{{ n.body }}</span>
+            </div>
+          </div>
+          <sc-if value="{{ n.hasActions }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:rgba(244,244,244,.96);color:#111;margin-top:2px">
+              <sc-for list="{{ n.actions }}" as="a" hint-placeholder-count="2"><span style="display:flex;align-items:center;min-height:42px;padding:0 14px;font:400 15px/20px var(--font-sans);border-top:0.5px solid rgba(0,0,0,.12)">{{ a.l }}</span></sc-for>
+            </div>
+          </sc-if>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:24px;background:#ece9e2">
+          <span style="font:var(--type-mono-small);color:#6b6b6b">ANDROID · EXPANDED</span>
+          <div style="display:flex;flex-direction:column;gap:6px;padding:12px 14px 4px;border-radius:22px;background:#f9f7f2;color:#111">
+            <div style="display:flex;align-items:center;gap:6px;font:500 12px/16px var(--font-sans);color:#444"><span style="width:18px;height:18px;border-radius:9px;background:#000;display:inline-flex;align-items:center;justify-content:center;flex:none"><img src="assets/brand/mon-glyph.png" alt="" width="12" height="12" style="width:12px;height:12px"></span>Monsey · {{ n.channel }} · now</div>
+            <div style="display:flex;gap:10px;align-items:flex-start">
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+                <div style="display:flex;align-items:baseline;gap:6px">
+                  <sc-if value="{{ n.warn }}" hint-placeholder-val="{{ false }}"><span style="width:7px;height:7px;flex:none;background:var(--warning-signal);align-self:center"></span></sc-if>
+                  <sc-if value="{{ n.neg }}" hint-placeholder-val="{{ false }}"><span style="width:7px;height:7px;flex:none;background:var(--negative-signal);align-self:center"></span></sc-if>
+                  <span style="font:600 14px/18px var(--font-sans);text-wrap:pretty">{{ n.title }}</span>
+                </div>
+                <span style="font:400 13.5px/18px var(--font-sans);color:#333;text-wrap:pretty">{{ n.body }}</span>
+              </div>
+              <img src="assets/brand/mon-avatar-round.png" alt="" width="38" height="38" style="width:38px;height:38px;border-radius:19px;flex:none">
+            </div>
+            <sc-if value="{{ n.hasActions }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-wrap:wrap;gap:2px 4px"><sc-for list="{{ n.actions }}" as="a" hint-placeholder-count="2"><span style="padding:10px 8px;font:600 13.5px/16px var(--font-sans)">{{ a.l }}</span></sc-for></div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section id="in-app" data-screen-label="04 In-app" style="display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:2px solid var(--border-strong);padding-top:12px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">04</span><h2 style="margin:0;font:var(--type-display-m)">Notification Center &amp; settings</h2><span style="font:var(--type-body-small);color:var(--text-secondary)">Live prototype screens</span></div>
+  <div style="display:flex;gap:20px;flex-wrap:wrap">
+    <sc-for list="{{ inapp }}" as="f" hint-placeholder-count="4">
+      <div style="display:flex;flex-direction:column;gap:8px;width:252px"><span style="font:600 15px/20px var(--font-sans)">{{ f.name }}</span><img src="{{ f.img }}" alt="{{ f.name }}" width="252" height="540" style="display:block;width:252px;height:540px;border:1px solid var(--border-strong);border-radius:20px"><span style="font:var(--type-body-small);color:var(--text-secondary);text-wrap:pretty">{{ f.note }}</span></div>
+    </sc-for>
+  </div>
+</section>
+
+<section id="permission" data-screen-label="05 Permission" style="display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:2px solid var(--border-strong);padding-top:12px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">05</span><h2 style="margin:0;font:var(--type-display-m)">Permission, in context</h2><span style="font:var(--type-body-small);color:var(--text-secondary)">Never on launch · always after a moment that shows the value</span></div>
+  <div style="display:flex;gap:20px;flex-wrap:wrap">
+    <sc-for list="{{ perm }}" as="f" hint-placeholder-count="3">
+      <div style="display:flex;flex-direction:column;gap:8px;width:252px"><span style="display:flex;align-items:center;gap:8px"><span style="font:var(--type-mono-small);font-weight:600;background:var(--bg-inverse);color:var(--text-inverse);padding:2px 6px">{{ f.n }}</span><span style="font:600 15px/20px var(--font-sans)">{{ f.name }}</span></span><img src="{{ f.img }}" alt="{{ f.name }}" width="252" height="540" style="display:block;width:252px;height:540px;border:1px solid var(--border-strong);border-radius:20px"><span style="font:var(--type-body-small);color:var(--text-secondary);text-wrap:pretty">{{ f.note }}</span></div>
+    </sc-for>
+  </div>
+</section>
+
+<footer style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--border-default);padding-top:16px;font:var(--type-mono-small);color:var(--text-tertiary)">
+  <span>ui_kits/monsey-full/Notify.jsx · Shell.jsx (askNotify) · assets/brand/mon-avatar*.png</span>
+  <a href="00-Design System.dc.html">← Design System</a>
+</footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const A = (a) => a.map((l) => ({ l }));
+    const raw = [
+      ["bank", "Bank auto-log", "Logged −120,000 ₫", "Grab · Transport · from your Vietcombank alert", "Mon logged a new expense", "Tap to review", ["Correct", "Change"], "", false, "Bank SMS / notification parsed (Android) or bank sync; category confidence ≥ 0.8", "{amount} {merchant} {category} {wallet}", "Passive · silent, lock screen + Notification Center", "Batched: >3 in 10 min → one summary “Logged 4 expenses”", "Money alerts", "Auto-log"],
+      ["remind", "Smart reminder", "Lunch today?", "Just tell Mon.", "Lunch today?", "Just tell Mon.", ["🎤 Log by voice"], "", false, "No log since 10:00 on a day you usually log lunch; smart timing picks your typical log time (default 12:30 / 21:00)", "{meal} {tone} {usual_time}", "Active · default", "1 / day, skipped if you logged in the last 3 h", "Logging reminders", "Reminders"],
+      ["budget", "Budget 80%", "Food budget at 80%", "9 days left. About 85k/day keeps you on track.", "Budget update", "Food is getting close to its limit", ["See budget"], "warn", false, "Category spend crosses 80% of limit (also 100%)", "{category} {pct} {days_left} {per_day}", "Active · default", "Once per threshold per category per month", "Money alerts", "Budgets"],
+      ["short", "Insufficient funds", "Vietcombank is 150k short", "for Rent on Nov 1.", "Heads-up about Rent", "A bill may not go through", ["Move money", "Remind me tomorrow"], "neg", true, "Projected wallet balance < next scheduled bill within 3 days", "{wallet} {shortfall} {bill} {due_date}", "Time Sensitive · breaks Focus & quiet hours", "1 per bill per cycle, + 1 the day before if still short", "Bills & subscriptions", "Bills · urgent"],
+      ["worth", "Worth it?", "How do you feel about the sneakers (1.2M)?", "One tap helps Mon learn what matters to you.", "Quick check-in from Mon", "One tap, no app needed", ["Worth it", "Okay", "Regret"], "", false, "48–72 h after a discretionary purchase ≥ 300k (or tagged “want”)", "{item} {amount} {days_since}", "Passive · silent", "Max 2 / week; never the same day as a recap", "Worth it? check-ins", "Check-ins"],
+      ["wish", "Wishlist", "48h passed", "Still want the sneakers? That's 8 hours of work.", "Your wait is over", "Time to decide on a Wishlist item", ["Buy", "Skip & save"], "", false, "Wishlist cooling-off timer ends (24h / 48h / 7d)", "{item} {hours_of_work} {timer}", "Active · default", "1 per item; one follow-up 3 days later", "Goals & tower", "Goals"],
+      ["payday", "Payday", "Payday! 20M landed.", "Set aside 2M for Safety tier?", "Payday landed", "Mon has a suggestion", ["Set aside", "Later"], "", false, "Confirmed salary deposit detected (amount within ±10% of salary)", "{amount} {suggest_amount} {tier}", "Active · default", "1 per pay cycle", "Goals & tower", "Goals"],
+      ["recap", "Weekly recap", "Your week", "In 5M · Out 3.4M · +1.6M. Your pixel receipt is ready.", "Your weekly receipt is ready", "Tap to see your week", [], "", false, "Sunday at your usual evening log time (default 19:00)", "{in} {out} {net} {receipt_link}", "Passive · silent", "1 / week (monthly recap replaces the last one of the month)", "Weekly & monthly recaps", "Recaps"],
+    ];
+    const notifs = raw.map(([id, name, title, body, privTitle, privBody, actions, state, ts, trigger, vars, priority, cap, cat, channel], i) => ({
+      id: "n-" + id, n: String(i + 1).padStart(2, "0"), name, title, body, privTitle, privBody, actions: A(actions), hasActions: actions.length > 0,
+      warn: state === "warn", neg: state === "neg", ts, trigger, vars, priority, cap, cat, channel,
+    }));
+    const pick = (ids, priv) => ids.map((id) => { const x = notifs.find((n) => n.id === "n-" + id); return { title: priv ? x.privTitle : x.title, body: priv ? x.privBody : x.body, ts: x.ts, warn: !priv && x.warn, neg: !priv && x.neg, time: x.ts ? "now" : id === "recap" ? "Sun" : "9:12" }; });
+    const ios = { radius: "18px", icon: "8px", card: "rgba(242,242,242,.86)" };
+    const android = { radius: "22px", icon: "17px", card: "rgba(246,244,239,.94)" };
+    const locks = [
+      { os: "iOS", name: "Default · amounts hidden", date: "Tuesday, October 20", items: pick(["short", "bank", "budget", "recap"], true), note: "Hide amounts on lock screen is on: generic copy, no ₫, no merchant. Time Sensitive still shows its label so the urgency survives.", ...ios },
+      { os: "iOS", name: "Amounts shown", date: "Tuesday, October 20", items: pick(["short", "bank", "budget", "recap"], false), note: "With the setting off (or once unlocked) the full line appears; signal squares mark state only.", ...ios },
+      { os: "ANDROID", name: "Default · amounts hidden", date: "Tue, Oct 20", items: pick(["payday", "worth", "remind"], true), note: "Android uses VISIBILITY_PRIVATE with the same public version. Mon avatar as the large icon; monochrome Mon glyph as the small icon.", ...android },
+    ];
+    const inapp = [
+      ["Notification Center", "assets/notify/center.png", "Today / Earlier, unread dot, inline actions answer in place (✓ Correct). Swipe left to dismiss, with Undo."],
+      ["Long-press menu", "assets/notify/center-menu.png", "Fewer like this · Turn off “category” · Notification settings."],
+      ["Settings → Notifications", "assets/notify/settings.png", "Smart timing · Quiet hours · Hide amounts on lock screen (on) · Mon's tone with a live preview line · category toggles; Offers & tips off by default."],
+      ["Mon's tone", "assets/notify/settings-tone.png", "Friendly · Straight · Roast, with the preview line updating as you switch."],
+    ].map(([name, img, note]) => ({ name, img, note }));
+    const perm = [
+      ["1", "After the first log", "assets/firstrun/4-remind.png", "“Remind me to log at 9 PM?” — right after the first transaction, then the OS prompt."],
+      ["2", "When creating a budget", "assets/notify/budget-primer.png", "“Want a heads-up before you go over?” with a sample of the 80% alert; only if notifications are still off."],
+      ["3", "OS prompt", "assets/notify/budget-system.png", "The system alert only appears after the user taps Turn on alerts; Not now leaves it unasked for next time."],
+    ].map(([n, name, img, note]) => ({ n, name, img, note }));
+    return { notifs, locks, inapp, perm };
+  }
+}
+</script>
+</body>
+</html>

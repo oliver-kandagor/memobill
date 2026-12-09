@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./styles.css">
+<style>body{margin:0;background:var(--bg-primary);color:var(--text-primary)} a{color:var(--text-primary);text-underline-offset:3px} a:hover{text-decoration-thickness:2px}</style>
+</helmet>
+<div style="background:var(--bg-primary);color:var(--text-primary);min-height:100vh;font:var(--type-body)">
+<div style="max-width:1320px;margin:0 auto;padding:0 24px 96px;display:flex;flex-direction:column;gap:72px">
+
+<header data-screen-label="00 Cash flow" style="display:flex;flex-direction:column;gap:24px;padding-top:48px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--border-strong);padding-bottom:12px">
+    <a href="00-Design System.dc.html" style="text-decoration:none;font:400 24px/28px var(--font-pixel)">monsey</a>
+    <span style="font:var(--type-mono-small);color:var(--text-secondary)">WALLETS · INCOME · CASH FLOW · v1.6 · 10/2026</span>
+  </div>
+  <h1 style="margin:0;font:var(--type-display-xl);letter-spacing:var(--ls-display-xl);text-wrap:balance">Money in, money out.</h1>
+  <p style="margin:0;max-width:700px;font:var(--type-body);color:var(--text-secondary);text-wrap:pretty">After the compact pass, wallets, income and cash flow were too hidden. They're back without breaking the compact language: wallets one tap away in an inset sheet, income has its own group, and the month's net is one line on Home and the hero of Insights.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+    <sc-for list="{{ defs }}" as="d" hint-placeholder-count="5">
+      <div style="display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:16px;background:var(--bg-secondary)"><span style="font:600 15px/20px var(--font-sans)">{{ d.k }}</span><span style="font:var(--type-body-small);color:var(--text-secondary);text-wrap:pretty">{{ d.v }}</span></div>
+    </sc-for>
+  </div>
+</header>
+
+<section id="before-after" data-screen-label="01 Before / after" style="display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;align-items:baseline;gap:16px;border-top:2px solid var(--border-strong);padding-top:12px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">01</span><h2 style="margin:0;font:var(--type-display-m)">Before / after</h2></div>
+  <div style="display:flex;flex-direction:column;gap:48px">
+    <sc-for list="{{ pairs }}" as="p" hint-placeholder-count="3">
+      <div style="display:grid;grid-template-columns:minmax(240px,1fr) auto auto;gap:24px 32px;align-items:start">
+        <div style="display:flex;flex-direction:column;gap:10px;max-width:400px">
+          <span style="font:var(--type-title)">{{ p.name }}</span>
+          <sc-for list="{{ p.notes }}" as="n" hint-placeholder-count="3"><span style="display:flex;gap:10px;font:var(--type-body-small);text-wrap:pretty"><span style="width:6px;height:6px;margin-top:7px;flex:none;background:var(--text-primary)"></span>{{ n.t }}</span></sc-for>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">BEFORE</span><img src="{{ p.b }}" alt="{{ p.altB }}" width="252" height="540" style="display:block;width:252px;height:540px;border:1px solid var(--border-default);border-radius:20px"></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">AFTER</span><img src="{{ p.a }}" alt="{{ p.altA }}" width="252" height="540" style="display:block;width:252px;height:540px;border:1px solid var(--border-strong);border-radius:20px"></div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section id="negative" data-screen-label="02 Negative month" style="display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:2px solid var(--border-strong);padding-top:12px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">02</span><h2 style="margin:0;font:var(--type-display-m)">Negative month</h2><span style="font:var(--type-body-small);color:var(--text-secondary)">Net −1.1M · red, with the word “overspent”</span></div>
+  <div style="display:flex;gap:20px;flex-wrap:wrap">
+    <sc-for list="{{ neg }}" as="f" hint-placeholder-count="3">
+      <div style="display:flex;flex-direction:column;gap:8px;width:252px"><span style="font:600 15px/20px var(--font-sans)">{{ f.name }}</span><img src="{{ f.img }}" alt="{{ f.name }}" width="252" height="540" style="display:block;width:252px;height:540px;border:1px solid var(--border-strong);border-radius:20px"><span style="font:var(--type-body-small);color:var(--text-secondary);text-wrap:pretty">{{ f.note }}</span></div>
+    </sc-for>
+  </div>
+</section>
+
+<section id="wallets" data-screen-label="03 Wallets and income" style="display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:2px solid var(--border-strong);padding-top:12px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">03</span><h2 style="margin:0;font:var(--type-display-m)">Wallets &amp; income states</h2></div>
+  <div style="display:flex;gap:20px;flex-wrap:wrap">
+    <sc-for list="{{ states }}" as="f" hint-placeholder-count="3">
+      <div style="display:flex;flex-direction:column;gap:8px;width:252px"><span style="font:600 15px/20px var(--font-sans)">{{ f.name }}</span><img src="{{ f.img }}" alt="{{ f.name }}" width="252" height="540" style="display:block;width:252px;height:540px;border:1px solid var(--border-strong);border-radius:20px"><span style="font:var(--type-body-small);color:var(--text-secondary);text-wrap:pretty">{{ f.note }}</span></div>
+    </sc-for>
+  </div>
+</section>
+
+<footer style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--border-default);padding-top:16px;font:var(--type-mono-small);color:var(--text-tertiary)">
+  <span>ui_kits/monsey-full/cashflow.jsx · Wallet.jsx · data.js CASHFLOW</span>
+  <a href="00-Design System.dc.html">← Design System</a>
+</footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const P = "assets/cashflow/";
+    const defs = [
+      ["In", "Income in the period."],
+      ["Out", "Expenses. Transfers between your own wallets are excluded."],
+      ["Net", "In − Out. Green “+” when positive; red “−” plus the word “overspent” when negative."],
+      ["Savings rate", "Net ÷ In — “saved 21% of income”."],
+      ["Set aside", "Transfers into Goals and the Tower. Shown on its own, never counted as Out."],
+    ].map(([k, v]) => ({ k, v }));
+    const N = (a) => a.map((t) => ({ t }));
+    const pairs = [
+      { name: "Home", b: P + "before-home.png", a: P + "after-home.png", notes: N(["One line under the hero: “This month  In 15M · Out 11.8M · +3.2M”, net in signal colour. Tap → Insights.", "“All wallets ▾” opens an inset sheet: every wallet with its balance (credit-card debt red “−”), then “＋ Add wallet” and “Manage →”.", "AI salary card leads the smart stack: “Is this your salary? 12,500,000 ₫ from ACME · monthly” → Yes / No. Yes sets payday; Safe to spend then counts to payday."]) },
+      { name: "Insights", b: P + "before-analysis.png", a: P + "after-analysis.png", notes: N(["Hero is now net cash flow “+3,200,000 ₫” · “saved 21% of income · ↑ vs Sep”.", "In / Out bars on one scale, one AI forecast line, one scrubbable net-by-week chart.", "Then Where it went · Where it came from (Salary, Freelance, Other) · Set aside (Goals 2.0M · Tower 1.0M)."]) },
+      { name: "Wealth", b: P + "before-assets.png", a: P + "after-assets.png", notes: N(["Hero sub shows “+3.1M this month” in signal colour.", "Under the tower: an “Accounts” group with every wallet’s balance, credit card in red, ending with “＋ Add account”.", "Credit-card debt now counts against net worth, not the Safety tier."]) },
+    ].map((p) => ({ ...p, altB: p.name + " before", altA: p.name + " after" }));
+    const neg = [
+      ["Home", "neg-home.png", "“In 10.7M · Out 11.8M · −1.1M overspent” in red."],
+      ["Insights", "neg-analysis.png", "Hero −1,100,000 ₫ red · “overspent · ↓ vs Sep”; forecast warns ~1.4M over by Oct 31; red bar for the selected week."],
+      ["Wealth", "neg-assets.png", "Month delta −1.3M in red under net worth."],
+    ].map(([name, img, note]) => ({ name, img: P + img, note }));
+    const states = [
+      ["Wallet sheet", "wallet-sheet.png", "From the Home pill. Balances in Geist Mono; the footer group holds Add wallet and Manage."],
+      ["Add wallet", "wallet-new.png", "Compact entry pattern: hero = starting balance, inline “Bank / Techcombank / VND”, keypad, round ✓. Also reachable from the Log wallet picker and Wealth → Add account."],
+      ["No income yet", "no-income.png", "Home replaces the cash line with “Log your income to see what you save” + mic."],
+    ].map(([name, img, note]) => ({ name, img: P + img, note }));
+    return { defs, pairs, neg, states };
+  }
+}
+</script>
+</body>
+</html>

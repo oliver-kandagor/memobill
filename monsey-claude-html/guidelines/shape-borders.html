@@ -1,0 +1,11 @@
+<!-- @dsCard group="Spacing" viewport="700x230" name="Radius & borders" subtitle="Sharp by default; radius-sm 4px only on chips. No elevation — borders and inversion layer surfaces" -->
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css">
+<style>body{padding:16px;margin:0;font:var(--type-body)} .m{font:var(--type-mono-small);color:var(--text-secondary)} .g{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.t{height:72px;display:flex;align-items:center;justify-content:center;font:var(--type-mono-small)}</style></head><body>
+<div class="g">
+<div><div class="t" style="border:1px solid var(--border-default)">1px default</div><p class="m">dividers, cards</p></div>
+<div><div class="t" style="border:1px solid var(--border-control)">1px control</div><p class="m">inputs ≥3:1</p></div>
+<div><div class="t" style="border:2px solid var(--border-strong)">2px strong</div><p class="m">focus · selected · error</p></div>
+<div><div class="t" style="background:var(--bg-inverse);color:var(--text-inverse)">inverse</div><p class="m">top layer / emphasis</p></div>
+<div><div class="t"><span style="border:1px solid var(--border-control);border-radius:4px;padding:6px 12px;font:var(--type-label)">Ăn uống</span></div><p class="m">radius-sm 4px: chips only</p></div>
+</div>
+<p class="m" style="margin-top:8px">Why 4px on chips: at 32px tall, sharp chips read as table cells. One 4px step (= one base unit, one "pixel") signals tap-and-dismiss without breaking the grid.</p></body></html>

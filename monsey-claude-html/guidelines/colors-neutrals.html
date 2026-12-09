@@ -1,0 +1,12 @@
+<!-- @dsCard group="Colors" viewport="700x250" name="Neutral scale" subtitle="Black, white + 10 grays with live contrast on white and on black" -->
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css">
+<style>body{padding:16px;margin:0;font:var(--type-body)} .m{font:var(--type-mono-small);color:var(--text-secondary)} .row{display:grid;grid-template-columns:repeat(12,1fr);gap:0}.sw{height:72px;border:1px solid var(--gray-200)}.c{font:var(--type-mono-small);padding:4px 2px;display:flex;flex-direction:column;gap:2px}</style></head><body>
+<div class="row" id="r"></div>
+<p class="m" style="margin:12px 0 0">W = ratio on #FFF · B = ratio on #000 · ✓ ≥4.5 body · L ≥3 large/UI only · — decorative. gray-500 is the pivot: AA on both.</p>
+<script>
+const g=[['white','#FFFFFF'],['50','#F5F5F5'],['100','#EBEBEB'],['200','#D9D9D9'],['300','#BDBDBD'],['400','#999999'],['500','#767676'],['600','#525252'],['700','#3D3D3D'],['800','#262626'],['900','#141414'],['black','#000000']];
+const L=h=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const cr=(a,b)=>{const x=L(a),y=L(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const tag=r=>r>=4.5?'✓':r>=3?'L':'—';
+document.getElementById('r').innerHTML=g.map(([n,h])=>{const w=cr(h,'#FFFFFF'),b=cr(h,'#000000');return '<div><div class="sw" style="background:'+h+'"></div><div class="c"><b style="font-weight:600;color:var(--text-primary)">'+n+'</b><span>'+h+'</span><span>W '+w.toFixed(1)+' '+tag(w)+'</span><span>B '+b.toFixed(1)+' '+tag(b)+'</span></div></div>'}).join('');
+</script></body></html>

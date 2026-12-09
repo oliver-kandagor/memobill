@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./styles.css">
+<style>body{margin:0;background:var(--bg-primary);color:var(--text-primary)} a{color:var(--text-primary);text-underline-offset:3px} a:hover{text-decoration-thickness:2px}</style>
+</helmet>
+<div style="background:var(--bg-primary);color:var(--text-primary);min-height:100vh;font:var(--type-body)">
+<div style="max-width:1360px;margin:0 auto;padding:0 24px 96px;display:flex;flex-direction:column;gap:72px">
+
+<header data-screen-label="00 Free and Pro" style="display:flex;flex-direction:column;gap:24px;padding-top:48px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--border-strong);padding-bottom:12px">
+    <a href="00-Design System.dc.html" style="text-decoration:none;font:400 24px/28px var(--font-pixel)">monsey</a>
+    <span style="font:var(--type-mono-small);color:var(--text-secondary)">FREE · PRO · ADS · v1.7 · 10/2026</span>
+  </div>
+  <h1 style="margin:0;font:var(--type-display-xl);letter-spacing:var(--ls-display-xl);text-wrap:balance">Free that's fair.<br>Pro that's worth it.</h1>
+  <p style="margin:0;max-width:720px;font:var(--type-body);color:var(--text-secondary);text-wrap:pretty">Locked features are never hidden. They show as a dithered preview with a pixel lock and one value line, and tapping opens an inset Pro sheet, never a full-screen wall. Ads only appear in browsing moments, never while you're logging money or celebrating.</p>
+</header>
+
+<section id="tiers" data-screen-label="01 Tiers" style="display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;align-items:baseline;gap:16px;border-top:2px solid var(--border-strong);padding-top:12px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">01</span><h2 style="margin:0;font:var(--type-display-m)">What's in each</h2></div>
+  <div style="display:flex;flex-direction:column;border-top:1px solid var(--border-strong)">
+    <div style="display:grid;grid-template-columns:minmax(140px,0.8fr) minmax(0,1.2fr) minmax(0,1.2fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--border-default);font:var(--type-mono-small);color:var(--text-tertiary)"><span>AREA</span><span>FREE</span><span style="display:flex;align-items:center;gap:6px">PRO <span style="display:inline-flex;align-items:center;height:16px;padding:0 4px;background:var(--bg-inverse);color:var(--text-inverse);font:400 11px/1 var(--font-pixel)">PRO</span></span></div>
+    <sc-for list="{{ tiers }}" as="t" hint-placeholder-count="10">
+      <div style="display:grid;grid-template-columns:minmax(140px,0.8fr) minmax(0,1.2fr) minmax(0,1.2fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--border-subtle);align-items:baseline">
+        <span style="font:var(--type-label)">{{ t.area }}</span>
+        <span style="font:var(--type-body-small);color:var(--text-secondary);text-wrap:pretty">{{ t.free }}</span>
+        <span style="font:var(--type-body-small);text-wrap:pretty">{{ t.pro }}</span>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section id="compare" data-screen-label="02 Free vs Pro" style="display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;align-items:baseline;gap:16px;border-top:2px solid var(--border-strong);padding-top:12px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">02</span><h2 style="margin:0;font:var(--type-display-m)">Free vs Pro</h2></div>
+  <div style="display:flex;flex-direction:column;gap:48px">
+    <sc-for list="{{ compare }}" as="c" hint-placeholder-count="3">
+      <div style="display:grid;grid-template-columns:minmax(240px,1fr) auto auto;gap:24px 32px;align-items:start">
+        <div style="display:flex;flex-direction:column;gap:10px;max-width:400px">
+          <span style="font:var(--type-title)">{{ c.name }}</span>
+          <sc-for list="{{ c.notes }}" as="n" hint-placeholder-count="2"><span style="display:flex;gap:10px;font:var(--type-body-small);text-wrap:pretty"><span style="width:6px;height:6px;margin-top:7px;flex:none;background:var(--text-primary)"></span>{{ n.t }}</span></sc-for>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">FREE</span><img src="{{ c.free }}" alt="{{ c.altF }}" width="252" height="540" style="display:block;width:252px;height:540px;border:1px solid var(--border-default);border-radius:20px"></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">PRO</span><img src="{{ c.pro }}" alt="{{ c.altP }}" width="252" height="540" style="display:block;width:252px;height:540px;border:1px solid var(--border-strong);border-radius:20px"></div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section id="identity" data-screen-label="03 Pro moments" style="display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;align-items:baseline;gap:16px;border-top:2px solid var(--border-strong);padding-top:12px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">03</span><h2 style="margin:0;font:var(--type-display-m)">Paywall, locks &amp; quota</h2></div>
+  <div style="display:flex;gap:20px;flex-wrap:wrap">
+    <sc-for list="{{ moments }}" as="f" hint-placeholder-count="5">
+      <div style="display:flex;flex-direction:column;gap:8px;width:252px"><span style="font:600 15px/20px var(--font-sans)">{{ f.name }}</span><img src="{{ f.img }}" alt="{{ f.name }}" width="252" height="540" style="display:block;width:252px;height:540px;border:1px solid var(--border-strong);border-radius:20px"><span style="font:var(--type-body-small);color:var(--text-secondary);text-wrap:pretty">{{ f.note }}</span></div>
+    </sc-for>
+  </div>
+</section>
+
+<section id="ad-map" data-screen-label="04 Ad map" style="display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:2px solid var(--border-strong);padding-top:12px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">04</span><h2 style="margin:0;font:var(--type-display-m)">Ad map</h2><span style="font:var(--type-body-small);color:var(--text-secondary)">Free only · every slot in the app</span></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
+    <div style="display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:16px;background:var(--bg-secondary)"><span style="font:600 15px/20px var(--font-sans)">Native card</span><span style="font:var(--type-body-small);color:var(--text-secondary);text-wrap:pretty">Light-gray fill (dark gray in LED), 16px radius, “Ad” badge top-left, AdChoices top-right, outlined CTA. No Geist Pixel, no signal colours, never the black app button. No fill → Pro house ad, or the slot collapses.</span></div>
+    <div style="display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:16px;background:var(--bg-secondary)"><span style="font:600 15px/20px var(--font-sans)">App-open</span><span style="font:var(--type-body-small);color:var(--text-secondary);text-wrap:pretty">Only on a cold start from the app icon after ≥4h away: splash → ad (skip after 5s) → content. Skipped for widget, Siri, share, notification and deep-link launches, and never in the first 3 days or 5 sessions.</span></div>
+    <div style="display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:16px;background:var(--bg-secondary)"><span style="font:600 15px/20px var(--font-sans)">Never here</span><span style="font:var(--type-body-small);color:var(--text-secondary);text-wrap:pretty">Log (camera, voice, confirmation), manual entry, any sheet, onboarding, paywall, errors, Wealth Tower / Accounts, celebrations.</span></div>
+  </div>
+  <div style="display:flex;flex-direction:column;border-top:1px solid var(--border-strong)">
+    <div style="display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr) 90px;gap:16px;padding:10px 0;border-bottom:1px solid var(--border-default);font:var(--type-mono-small);color:var(--text-tertiary)"><span>SCREEN</span><span>SLOT</span><span>RULE</span><span>MAX</span></div>
+    <sc-for list="{{ slots }}" as="s" hint-placeholder-count="9">
+      <div style="display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr) 90px;gap:16px;padding:12px 0;border-bottom:1px solid var(--border-subtle);align-items:baseline">
+        <span style="display:flex;align-items:center;gap:8px;font:var(--type-label)"><span style="width:8px;height:8px;flex:none;background:{{ s.dot }}"></span>{{ s.screen }}</span>
+        <span style="font:var(--type-body-small)">{{ s.slot }}</span>
+        <span style="font:var(--type-body-small);color:var(--text-secondary);text-wrap:pretty">{{ s.rule }}</span>
+        <span style="font:var(--type-mono-small)">{{ s.max }}</span>
+      </div>
+    </sc-for>
+  </div>
+  <div style="display:flex;gap:20px;overflow-x:auto;padding-bottom:6px">
+    <sc-for list="{{ adShots }}" as="f" hint-placeholder-count="7">
+      <div style="display:flex;flex-direction:column;gap:8px;width:220px;flex:none"><span style="font:600 14px/18px var(--font-sans)">{{ f.name }}</span><img src="{{ f.img }}" alt="{{ f.name }}" width="220" height="471" style="display:block;width:220px;height:471px;border:1px solid var(--border-strong);border-radius:18px"></div>
+    </sc-for>
+  </div>
+</section>
+
+<section id="rewarded" data-screen-label="05 Rewarded flow" style="display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:2px solid var(--border-strong);padding-top:12px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">05</span><h2 style="margin:0;font:var(--type-display-m)">Rewarded · out of AI logs</h2><span style="font:var(--type-body-small);color:var(--text-secondary)">The action and reward are stated before any ad plays</span></div>
+  <div style="display:flex;gap:16px;overflow-x:auto;padding-bottom:6px;align-items:flex-start">
+    <sc-for list="{{ flow }}" as="f" hint-placeholder-count="5">
+      <div style="display:flex;flex-direction:column;gap:8px;width:220px;flex:none">
+        <span style="display:flex;align-items:center;gap:8px"><span style="font:var(--type-mono-small);font-weight:600;background:var(--bg-inverse);color:var(--text-inverse);padding:2px 6px">{{ f.n }}</span><span style="font:600 14px/18px var(--font-sans)">{{ f.name }}</span></span>
+        <img src="{{ f.img }}" alt="{{ f.name }}" width="220" height="471" style="display:block;width:220px;height:471px;border:1px solid var(--border-strong);border-radius:18px">
+        <span style="font:var(--type-body-small);color:var(--text-secondary);text-wrap:pretty">{{ f.note }}</span>
+      </div>
+    </sc-for>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:6px;max-width:760px">
+    <span style="font:500 13px/18px var(--font-sans);color:var(--text-secondary)">Other rewarded opt-ins (same sheet)</span>
+    <span style="font:var(--type-body-small);text-wrap:pretty">Unlock 1 Ways-to-save suggestion · this month's forecast · one CSV export · +3 Ask Monsey questions. Each says what you get, has an explicit “Watch ad” button, offers “Go Pro” as the alternative, and lets you leave with “Not now”.</span>
+  </div>
+</section>
+
+<footer style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--border-default);padding-top:16px;font:var(--type-mono-small);color:var(--text-tertiary)">
+  <span>ui_kits/monsey-full/pro.jsx · Shell.jsx (gate / ad) · components/ai/Mon.jsx (glasses)</span>
+  <a href="00-Design System.dc.html">← Design System</a>
+</footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const P = "assets/pro/";
+    const tiers = [
+      ["AI logging", "30 a month, +5 for each rewarded ad. Manual and bank-notification logging unlimited.", "Unlimited"],
+      ["Ask Monsey", "5 questions a month (+3 via rewarded ad)", "Unlimited"],
+      ["Wallets · Budgets · Goals", "3 wallets · 2 budgets · 1 goal", "Unlimited, plus shared wallets"],
+      ["Bills", "Detection and reminders", "+ Ways to save and price history"],
+      ["Insights", "This month and last month", "Full history, month-end forecast, custom ranges"],
+      ["Wealth Tower", "Safety and Savings tiers", "+ Growth tier, live gold prices, net-worth history"],
+      ["Wishlist", "3 items", "Unlimited"],
+      ["Pixel receipt", "“Made with Monsey” mark", "No mark + templates"],
+      ["Data & devices", "Cloud backup, app lock", "Multi-device sync, CSV / PDF export"],
+      ["Look", "Paper theme · ads", "LED theme, app icons · no ads"],
+    ].map(([area, free, pro]) => ({ area, free, pro }));
+    const N = (a) => a.map((t) => ({ t }));
+    const compare = [
+      { name: "Home", free: P + "ad-home.png", pro: P + "pro-home-ad.png", notes: N(["Free: one native card after the 2nd day group, at most one per Home.", "Pro: no ad; a small pixel PRO chip and a thin ring around the avatar."]) },
+      { name: "Insights", free: P + "free-insights.png", pro: P + "pro-insights.png", notes: N(["Free: the forecast line is a locked preview, “See where you'll end the month → Pro”, unlockable for the month with one rewarded ad.", "The period sheet locks Year and Custom (Free covers this month and last). Ad slot: between “Where it went” and “Where it came from”."]) },
+      { name: "Insights · ad slot", free: P + "ad-insights.png", pro: P + "pro-insights-ad.png", notes: N(["Same scroll position. The Pro layout simply closes the gap."]) },
+      { name: "Bills & subscriptions", free: P + "free-bills.png", pro: P + "pro-bills.png", notes: N(["Free: bill detection and reminders work fully; the “Could save 8.7M/year” banner is locked (one suggestion via rewarded ad).", "Pro: the banner opens all Ways to save, with price history."]) },
+    ].map((c) => ({ ...c, altF: c.name + " · Free", altP: c.name + " · Pro" }));
+    const moments = [
+      ["Paywall", "paywall.png", "Mon with pixel glasses, three benefits, monthly 49k / yearly 199k (7-day trial), Restore purchases · Terms · Privacy. No ads."],
+      ["Inset Pro sheet", "pro-sheet-wallets.png", "From a limit (4th wallet) or any locked preview. One reason line, “Try 7 days free”, “See plans”."],
+      ["Rewarded unlock", "rw-forecast.png", "Locked forecast → unlock with one ad, or Go Pro."],
+      ["Quota · Settings", "free-settings.png", "“AI logs this month 18/30” as pixel blocks under the Pro row; yellow at ≤5 left, red at 0."],
+      ["Quota · Log", "log-quota.png", "A subtle one-line meter next to Mon when idle."],
+    ].map(([name, img, note]) => ({ name, img: P + img, note }));
+    const slots = [
+      ["Home", "After the 2nd day group", "Native; Pro house ad when no fill", "1", "var(--text-primary)"],
+      ["Transactions", "Every 15–20 rows", "Native, between rows, never inside a day header", "3 / scroll", "var(--text-primary)"],
+      ["Insights", "Between Where it went and Where it came from", "Native", "1", "var(--text-primary)"],
+      ["Plan", "Bottom of the hub", "Native", "1", "var(--text-primary)"],
+      ["Settings", "Bottom of the list", "Native", "1", "var(--text-primary)"],
+      ["Cold start", "Splash → app-open → content", "≥4h away, app icon only; not in the first 3 days / 5 sessions", "1 / launch", "var(--warning-signal)"],
+      ["Opt-in", "Rewarded sheet → full-screen ad", "Only when the user taps “Watch ad”", "per action", "var(--positive-signal)"],
+      ["Never", "Log, manual entry, sheets, onboarding, paywall, errors, Tower / Accounts, celebrations", "—", "0", "var(--negative-signal)"],
+    ].map(([screen, slot, rule, max, dot]) => ({ screen, slot, rule, max, dot }));
+    const adShots = [
+      ["Home", "ad-home.png"], ["Transactions", "ad-ledger.png"], ["Insights", "ad-insights.png"], ["Plan", "ad-plan.png"], ["Settings", "ad-settings.png"], ["LED (dark)", "ad-led.png"], ["App-open", "app-open.png"],
+    ].map(([name, img]) => ({ name, img: P + img }));
+    const flow = [
+      ["Empty", "rw-0-empty.png", "Quota meter at 30/30 turns red."],
+      ["Opt-in", "rw-1-sheet.png", "Next AI log → sheet: “Out of AI logs this month”, reward stated (+5), Watch ad / Go Pro / Not now."],
+      ["Ad", "rw-2-ad.png", "Full-screen player; “Reward in 12s”; close disabled until done."],
+      ["Done", "rw-3-done.png", "“Reward earned” · success haptic · close appears."],
+      ["Granted", "rw-4-granted.png", "Toast “+5 AI logs”; meter now 30/35 and logging continues."],
+    ].map(([name, img, note], i) => ({ n: String(i + 1), name, img: P + img, note }));
+    return { tiers, compare, moments, slots, adShots, flow };
+  }
+}
+</script>
+</body>
+</html>

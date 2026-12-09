@@ -1,0 +1,32 @@
+<!-- @dsCard group="Components" viewport="700x640" name="Wealth" subtitle="Tháp tài sản (pixel pyramid) and asset rows with live prices" -->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<script src="../../_dev/ds-loader.js"></script>
+</head><body style="background:var(--bg-primary)">
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+MonseyReady(["components/wealth/WealthPyramid.jsx","components/wealth/AssetRow.jsx"]).then((NS) => {
+  const { WealthPyramid, AssetRow } = NS;
+  const Cap = ({ children }) => <div style={{ font: "var(--type-mono-small)", color: "var(--text-tertiary)", marginTop: 4 }}>{children}</div>;
+  const Pane = ({ theme, children }) => <div data-theme={theme} style={{ background: "var(--bg-primary)", color: "var(--text-primary)", padding: 16, display: "flex", flexDirection: "column", gap: 12, flex: 1, minWidth: 0, border: "1px solid var(--border-default)" }}>{children}</div>;
+  const Both = ({ render }) => <div style={{ display: "flex" }}><Pane theme="light">{render("light")}</Pane><Pane theme="dark">{render("dark")}</Pane></div>;
+
+  const tiers = [{ label: "Dự phòng", value: 42e6, target: 42e6 }, { label: "Tích luỹ", value: 68e6, target: 120e6 }, { label: "Tăng trưởng", value: 9e6, target: 60e6 }];
+  const P = () => { const [s, setS] = React.useState(null); return <WealthPyramid tiers={tiers} selected={s} onSelect={(i) => setS(s === i ? null : i)} />; };
+  ReactDOM.createRoot(document.getElementById("root")).render(<Both render={(t) => <>
+    <P />
+    <div style={{ margin: "0 -16px" }}>
+      <AssetRow kind="savings" name="Sổ tiết kiệm VCB" sub="5,8%/năm · đáo hạn 12/03/2027" value={50000000} change={1450000} changePct={2.9} />
+      <AssetRow kind="gold" name="Nhẫn 9999" sub="5 chỉ · mua 7,6tr/chỉ" value={42100000} change={4100000} changePct={10.8} live />
+      <AssetRow kind="stock" name="FPT" sub="100 cp · giá vốn 128.000" value={12350000} change={-450000} changePct={-3.5} />
+      <AssetRow kind="crypto" name="Bitcoin" sub="0,004 BTC" value={9680000} change={320000} changePct={3.4} live />
+    </div>
+  </>} />);
+});
+</script>
+</body></html>

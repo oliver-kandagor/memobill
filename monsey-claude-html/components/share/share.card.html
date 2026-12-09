@@ -1,0 +1,25 @@
+<!-- @dsCard group="Components" viewport="700x620" name="Share" subtitle="Hoá đơn pixel — monthly and yearly receipt share cards" -->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<script src="../../_dev/ds-loader.js"></script>
+</head><body style="background:var(--bg-primary)">
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+MonseyReady(["components/share/PixelReceipt.jsx"]).then((NS) => {
+  const { PixelReceipt } = NS;
+  const Cap = ({ children }) => <div style={{ font: "var(--type-mono-small)", color: "var(--text-tertiary)", marginTop: 4 }}>{children}</div>;
+  const Pane = ({ theme, children }) => <div data-theme={theme} style={{ background: "var(--bg-primary)", color: "var(--text-primary)", padding: 16, display: "flex", flexDirection: "column", gap: 12, flex: 1, minWidth: 0, border: "1px solid var(--border-default)" }}>{children}</div>;
+  const Both = ({ render }) => <div style={{ display: "flex" }}><Pane theme="light">{render("light")}</Pane><Pane theme="dark">{render("dark")}</Pane></div>;
+
+  ReactDOM.createRoot(document.getElementById("root")).render(<div style={{ display: "flex", gap: 24, padding: 16, background: "var(--gray-200)", justifyContent: "center", alignItems: "flex-start" }}>
+    <PixelReceipt total={9840000} items={[{ category: "housing", value: 3500000 }, { category: "food", value: 3120000 }, { category: "transport", value: 1040000 }, { category: "shopping", value: 1620000 }, { category: "other", value: 560000 }]} worth={{ worth: 58, ok: 30, waste: 12 }} />
+    <PixelReceipt title="MONSEY WRAP 2026" period="01/01–31/12/2026" total={128400000} width={260} items={[{ label: "1.284 giao dịch", value: 128400000 }, { label: "Tiết kiệm được", value: 41200000 }, { label: "Bỏ qua nhờ chờ mua", value: 9780000 }]} />
+  </div>);
+});
+</script>
+</body></html>

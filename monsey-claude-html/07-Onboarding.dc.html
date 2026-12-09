@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./styles.css">
+<style>body{margin:0;background:var(--bg-primary);color:var(--text-primary)} a{color:var(--text-primary);text-underline-offset:3px} a:hover{text-decoration-thickness:2px}</style>
+</helmet>
+<div style="background:var(--bg-primary);color:var(--text-primary);min-height:100vh;font:var(--type-body)">
+<div style="max-width:1320px;margin:0 auto;padding:0 24px 96px;display:flex;flex-direction:column;gap:72px">
+
+<header data-screen-label="00 Onboarding" style="display:flex;flex-direction:column;gap:24px;padding-top:48px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--border-strong);padding-bottom:12px">
+    <a href="00-Design System.dc.html" style="text-decoration:none;font:400 24px/28px var(--font-pixel)">monsey</a>
+    <span style="font:var(--type-mono-small);color:var(--text-secondary)">ONBOARDING · v1.5 · 10/2026</span>
+  </div>
+  <h1 style="margin:0;font:var(--type-display-xl);letter-spacing:var(--ls-display-xl);text-wrap:balance">Mon kể ba chuyện.</h1>
+  <p style="margin:0;max-width:700px;font:var(--type-body);color:var(--text-secondary);text-wrap:pretty">Một câu chuyện liền mạch, ba cảnh. Mon đứng yên ở giữa, chỉ đạo cụ thay đổi. Pixel, chữ số, dòng hoá đơn và khối tháp chuyển động theo bậc; thân Mon chuyển động bằng lò xo. Tự sang cảnh sau ~4s, chạm để sang, vuốt phải để lùi.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+    <div style="display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:16px;background:var(--bg-secondary)"><span style="font:500 13px/18px var(--font-sans);color:var(--text-secondary)">Bố cục chung</span><span style="font:var(--type-body-small);text-wrap:pretty">Wordmark → thanh tiến độ 3 đoạn → cảnh 420px → tiêu đề Geist Pixel 32 + 1 dòng. “Bắt đầu” + “Đã có tài khoản? Đăng nhập” cố định ở đáy; “Bắt đầu” cũng là bỏ qua.</span></div>
+    <div style="display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:16px;background:var(--bg-secondary)"><span style="font:500 13px/18px var(--font-sans);color:var(--text-secondary)">Rung</span><span style="font:var(--type-body-small);text-wrap:pretty">selection mỗi dòng hoá đơn và mỗi khối · success khi đầy tầng và khi +1,2tr · medium khi bấm Bắt đầu.</span></div>
+    <div style="display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:16px;background:var(--bg-secondary)"><span style="font:500 13px/18px var(--font-sans);color:var(--text-secondary)">Reduce Motion</span><span style="font:var(--type-body-small);text-wrap:pretty">Mỗi cảnh hiện khung cuối, tĩnh; chuyển cảnh bằng mờ dần 150ms; không rung theo nhịp.</span></div>
+  </div>
+</header>
+
+<sc-for list="{{ scenes }}" as="sc" hint-placeholder-count="3">
+  <section id="{{ sc.id }}" data-screen-label="{{ sc.label }}" style="display:flex;flex-direction:column;gap:24px">
+    <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:2px solid var(--border-strong);padding-top:12px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">{{ sc.n }}</span><h2 style="margin:0;font:var(--type-display-m)">{{ sc.title }}</h2><span style="font:400 24px/1.1 var(--font-pixel)">{{ sc.headline }}</span></div>
+    <div style="display:flex;gap:20px;overflow-x:auto;padding-bottom:6px">
+      <sc-for list="{{ sc.beats }}" as="b" hint-placeholder-count="3">
+        <div style="display:flex;flex-direction:column;gap:10px;flex:none;width:252px">
+          <div style="display:flex;align-items:center;gap:8px"><span style="font:var(--type-mono-small);font-weight:600;background:var(--bg-inverse);color:var(--text-inverse);padding:2px 6px">{{ b.t }}</span><span style="font:600 15px/20px var(--font-sans)">{{ b.name }}</span></div>
+          <img src="{{ b.img }}" alt="{{ b.alt }}" width="252" height="540" style="display:block;width:252px;height:540px;border:1px solid var(--border-strong);border-radius:20px">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <sc-for list="{{ b.notes }}" as="nt" hint-placeholder-count="3">
+              <div style="display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:baseline"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">{{ nt.k }}</span><span style="font:var(--type-body-small);text-wrap:pretty">{{ nt.v }}</span></div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+</sc-for>
+
+<section id="first-run" data-screen-label="04 After Get started" style="display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:2px solid var(--border-strong);padding-top:12px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">04</span><h2 style="margin:0;font:var(--type-display-m)">After “Get started”</h2><span style="font:var(--type-body-small);color:var(--text-secondary)">Guided first run, not the Log screen · no sign-in · first transaction in under 60 s</span></div>
+  <div style="display:flex;gap:16px;overflow-x:auto;padding-bottom:6px;align-items:flex-start">
+    <sc-for list="{{ flow }}" as="f" hint-placeholder-count="9">
+      <div style="display:flex;flex-direction:column;gap:8px;width:220px;flex:none">
+        <span style="display:flex;align-items:center;gap:8px"><span style="font:var(--type-mono-small);font-weight:600;background:var(--bg-inverse);color:var(--text-inverse);padding:2px 6px">{{ f.n }}</span><span style="font:600 14px/18px var(--font-sans)">{{ f.name }}</span></span>
+        <img src="{{ f.img }}" alt="{{ f.name }}" width="220" height="471" style="display:block;width:220px;height:471px;border:1px solid var(--border-strong);border-radius:18px">
+        <span style="font:var(--type-body-small);color:var(--text-secondary);text-wrap:pretty">{{ f.note }}</span>
+      </div>
+    </sc-for>
+  </div>
+  <div style="display:grid;grid-template-columns:minmax(260px,1fr) auto;gap:32px;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:8px;max-width:520px">
+      <span style="font:var(--type-title)">The real Log screen</span>
+      <span style="font:var(--type-body-small);text-wrap:pretty">Back to camera-first: full-screen camera with mode text Receipt · Bill/QR · Item, a gallery thumbnail, the shutter and a mic button, plus small “Type” and “Manual entry” links. The text box, suggestion chips, 4-tile grid and “Ask before you buy” row are gone; Ask before you buy lives in the Item mode. The mic never listens until it's pressed.</span>
+      <a href="ui_kits/monsey-full/screen.html?r=onboarding" target="_blank" style="font:500 15px/20px var(--font-sans);margin-top:8px">Open the live onboarding → first run →</a>
+    </div>
+    <img src="assets/firstrun/log-camera.png" alt="Log screen · camera-first" width="220" height="471" style="display:block;width:220px;height:471px;border:1px solid var(--border-strong);border-radius:18px">
+  </div>
+</section>
+
+<footer style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--border-default);padding-top:16px;font:var(--type-mono-small);color:var(--text-tertiary)">
+  <span>ui_kits/monsey-full/Onboarding.jsx · components/ai/Mon.jsx</span>
+  <a href="00-Design System.dc.html">← Design System</a>
+</footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const N = (pairs) => pairs.map(([k, v]) => ({ k, v }));
+    const img = (n) => "assets/onboarding/d-" + n + ".png";
+    const scenes = [
+      { id: "s1", label: "01 Ghi bằng lời", n: "01", title: "Ghi bằng lời", headline: "Nói là ghi.", beats: [
+        { t: "0.3–1.3s", name: "Bắt đầu", img: img("s1-start"), notes: N([["Mon", "listening · tai giật mỗi 700ms (lò xo)"], ["Sóng", "6 cột, cao theo bậc 7px, đổi mỗi 110ms"], ["Bóng chữ", "gõ “cà phê 35k” 1 ký tự / 100ms, con trỏ khối nhấp nháy"]]) },
+        { t: "1.5–2.2s", name: "Giữa", img: img("s1-mid"), notes: N([["Hoá đơn", "giấy in ra steps(6) trong 600ms"], ["Dòng 1", "1.8s −35.000 ₫ · rung selection"], ["Dòng 2", "2.2s Ăn uống · rung selection"]]) },
+        { t: "2.6s →", name: "Kết", img: img("s1-end"), notes: N([["Mon", "happy · nảy một nhịp (spring/bouncy)"], ["Sóng", "tắt về 4px"], ["Tiến độ", "đầy đoạn 1 ở 4.2s → sang cảnh 2"]]) },
+      ] },
+      { id: "s2", label: "02 Hỏi trước khi mua", n: "02", title: "Hỏi trước khi mua", headline: "Khoan, có nên mua?", beats: [
+        { t: "0–1.1s", name: "Bắt đầu", img: img("s2-start"), notes: N([["Mon", "thinking · nghiêng 8° về phía giày (lò xo)"], ["Giày", "pixel 14×7 · thẻ giá 1.200.000 ₫"], ["Mục tiêu", "mờ 35%, chờ"]]) },
+        { t: "1.1–2.8s", name: "Giữa", img: img("s2-mid"), notes: N([["Thẻ giá", "lật theo bậc (scaleY 6 bậc) → “= 8 giờ làm việc” · selection"], ["Đồng hồ cát", "1.7s hiện · đếm 48:00:00 xuống theo bậc"], ["Chấm vàng", "nhấp nháy 400ms"]]) },
+        { t: "2.8–3.7s", name: "Đẩy đi", img: img("s2-coin"), notes: N([["Mon", "worried · nghiêng ngược, đẩy 14px"], ["Giày", "trượt ra 140px theo 5 bậc, mờ dần"], ["Đồng xu", "khối 14px bay vòng cung tới mục tiêu, 8 bậc"]]) },
+        { t: "3.7s →", name: "Kết", img: img("s2-end"), notes: N([["Mục tiêu", "chuyển xanh · “+1,2tr” bật lên (spring/bouncy)"], ["Rung", "success"], ["Tiến độ", "sang cảnh 3 ở 4.2s"]]) },
+      ] },
+      { id: "s3", label: "03 Tháp tài sản", n: "03", title: "Tháp tài sản", headline: "Xây tháp, từng khối một.", beats: [
+        { t: "0–1.3s", name: "Bắt đầu", img: img("s3-start"), notes: N([["Khối", "rơi 280px trong 5 bậc, 1 khối / 200ms · rung selection mỗi khối"], ["Mon", "đứng trên mặt đất"]]) },
+        { t: "1.3–2.45s", name: "Giữa", img: img("s3-mid"), notes: N([["Mon", "leo lên 24px mỗi khi đủ một tầng (lò xo)"], ["Tầng", "6 · 4 · 2 khối, xen kẽ trắng / viền"]]) },
+        { t: "2.5s →", name: "Kết", img: img("s3-end"), notes: N([["Tầng đỉnh", "nháy xanh 2 lần theo bậc · rung success"], ["Confetti", "14 ô xanh 6px, bung 6 bậc rồi rơi"], ["Mon", "happy · nhảy 18px"]]) },
+      ] },
+    ];
+    scenes.forEach((s) => s.beats.forEach((b) => { b.alt = s.title + " · " + b.name; }));
+    const F = "assets/firstrun/";
+    const flow = [
+      ["1", "Quick setup", "1-setup.png", "“Where do you keep your money?” multi-select pills · VND preselected by region · balances later · Continue / Skip. Mon lands here from Get started."],
+      ["2", "AI & privacy", "2-privacy.png", "Inset sheet, no skip: what goes to AI, voice not stored, sensitive info masked → Agree."],
+      ["3", "Try it", "3-try.png", "Mon: “Tell me something you bought today.” Ghost “coffee 35k”, big round mic, Skip."],
+      ["3a", "Mic primer", "3a-primer.png", "First tap: “Monsey only listens while you hold the button.”"],
+      ["3b", "System prompt", "3b-system.png", "Then the OS permission alert."],
+      ["3c", "Listening", "3c-listening.png", "Hold to talk · Mon listening · stepped waveform · release to send."],
+      ["3d", "Done", "3d-done.png", "Receipt prints TRANSACTION #0001 · −35,000 ₫ · Food, a tick per line; Mon happy, green confetti, success haptic."],
+      ["3e", "Mic denied", "3e-denied.png", "Fallback: Snap a receipt or Type it."],
+      ["4", "Reminder", "4-remind.png", "“Remind me to log at 9 PM?” → Allow (OS prompt) / Not now → Home with the first row highlighted and a toast showing the time taken."],
+    ].map(([n, name, img, note]) => ({ n, name, img: F + img, note }));
+    return { scenes, flow };
+  }
+}
+</script>
+</body>
+</html>

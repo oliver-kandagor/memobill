@@ -1,0 +1,52 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Monsey nav specimens</title>
+<link rel="stylesheet" href="../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+<script src="../_dev/ds-loader.js"></script>
+<style>body{margin:0;background:var(--bg-primary);color:var(--text-primary);font:var(--type-body);overflow:hidden}</style>
+</head><body>
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+/* Live L0–L4 specimens for 05-Navigation. ?s=L0|L1|L2|L3|L4 · &theme=dark */
+const q = new URLSearchParams(location.search);
+const S = q.get("s") || "L0";
+document.documentElement.setAttribute("data-theme", q.get("theme") || "light");
+const { useState } = React;
+MonseyLoad(["components/navigation/TabBar.jsx", "components/navigation/AppHeader.jsx", "components/navigation/TopAppBar.jsx", "components/navigation/LargeTitle.jsx", "components/core/Tabs.jsx", "components/core/SegmentedControl.jsx", "components/core/Chip.jsx", "components/core/Switch.jsx", "components/money/Amount.jsx"]).then((NS) => {
+  const { TabBar, TopAppBar, LargeTitle, ScopeMenu, PeriodStepper, Tabs, SegmentedControl, Chip, Switch, Amount } = NS;
+  const Cap = ({ children }) => <span style={{ font: "var(--type-mono-small)", color: "var(--text-tertiary)", padding: "0 16px" }}>{children}</span>;
+  const Wrap = ({ children, center }) => <div style={{ height: "100vh", display: "flex", flexDirection: "column", justifyContent: center ? "center" : "flex-start", gap: 12, paddingTop: center ? 0 : 8, boxSizing: "border-box", position: "relative" }}>{children}</div>;
+  function L0() { const [v, setV] = useState("home"); return <Wrap center><TabBar value={v} onChange={setV} onCenter={() => {}} /><Cap>Chỉ nơi này điều hướng cấp cao nhất.</Cap></Wrap>; }
+  function L1() { const [c, setC] = useState(0); return <Wrap><TopAppBar title="Sổ giao dịch" onBack={() => {}} collapse={c} /><LargeTitle title="Sổ giao dịch" scope={<ScopeMenu label="Tất cả ví" onClick={() => {}} />} style={{ opacity: 1 - c }} /><div style={{ padding: "0 16px" }}><input type="range" min="0" max="1" step="0.01" value={c} onChange={(e) => setC(+e.target.value)} aria-label="Mô phỏng cuộn" style={{ width: "100%" }} /></div><Cap>Kéo thanh trượt để mô phỏng cuộn: tiêu đề lớn thu vào thanh.</Cap></Wrap>; }
+  function L2() { const [v, setV] = useState("o"); return <Wrap center><Tabs tabs={[{ value: "o", label: "Tổng quan" }, { value: "c", label: "Danh mục" }, { value: "t", label: "Xu hướng" }, { value: "w", label: "Có đáng không" }]} value={v} onChange={setV} /><Cap>Gạch chân 2px trượt · không khung · cuộn ngang khi &gt; 4.</Cap></Wrap>; }
+  function L3() {
+    const [m, setM] = useState(10); const [s, setS] = useState("Tuần"); const [f, setF] = useState("Chi");
+    return <Wrap center>
+      <div style={{ display: "flex", flexDirection: "column", gap: 4, padding: "0 16px" }}><Cap>a · period stepper</Cap><PeriodStepper label={"Tháng " + m} onPrev={() => setM(m - 1)} onNext={m < 10 ? () => setM(m + 1) : undefined} /></div>
+      <div style={{ display: "flex", flexDirection: "column", gap: 4, padding: "0 16px" }}><Cap>b · segmented 2–3 lựa chọn</Cap><SegmentedControl options={["Tuần", "Tháng"]} value={s} onChange={setS} style={{ width: 200 }} /></div>
+      <div style={{ display: "flex", flexDirection: "column", gap: 0 }}><Cap>c · chip lọc cuộn ngang</Cap><div style={{ display: "flex", gap: 8, padding: "0 16px", overflowX: "auto", scrollbarWidth: "none" }}>{["Chi", "Thu", "Chuyển"].map((x) => <Chip key={x} selected={f === x} onClick={() => setF(f === x ? null : x)}>{x}</Chip>)}<Chip>Ví ▾</Chip><Chip>Danh mục ▾</Chip></div></div>
+    </Wrap>;
+  }
+  function L4() {
+    const [k, setK] = useState("expense"); const [r, setR] = useState(true); const [t, setT] = useState(false);
+    return <Wrap center>
+      <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "0 16px" }}>
+        <button type="button" onClick={() => setK(k === "expense" ? "income" : "expense")} aria-label="Đổi chi / thu" style={{ display: "inline-flex", height: 36, padding: 2, borderRadius: 9999, border: "var(--border-1) solid var(--border-control)", background: "var(--bg-primary)", cursor: "pointer" }}>
+          {[["expense", "\u2212"], ["income", "+"]].map(([x, l]) => <span key={x} style={{ width: 32, height: 30, borderRadius: 9999, display: "inline-flex", alignItems: "center", justifyContent: "center", font: "600 18px/1 var(--font-mono)", background: k === x ? (x === "income" ? "var(--positive-fill)" : "var(--bg-inverse)") : "transparent", color: k === x ? (x === "income" ? "var(--positive-on)" : "var(--text-inverse)") : "var(--text-secondary)" }}>{l}</span>)}
+        </button>
+        <Amount value={45000} kind={k} size="m" />
+      </div>
+      <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "0 16px", flexWrap: "wrap" }}>
+        <Chip icon="arrows-horizontal" selected={t} onClick={() => setT(!t)}>Chuyển giữa ví</Chip>
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 8, font: "var(--type-body-small)" }}>Lặp lại <Switch checked={r} onChange={setR} label="Lặp lại" /></span>
+      </div>
+      <Cap>Điều khiển nằm ngay cạnh giá trị nó thay đổi.</Cap>
+    </Wrap>;
+  }
+  const C = { L0, L1, L2, L3, L4 }[S] || L0;
+  ReactDOM.createRoot(document.getElementById("root")).render(<C />);
+});
+</script>
+</body></html>

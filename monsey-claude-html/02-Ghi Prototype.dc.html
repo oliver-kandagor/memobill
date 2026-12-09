@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./styles.css">
+<style>
+body{margin:0;background:#EBEBEB} a{color:var(--info-text)} a:hover{text-decoration-thickness:2px}
+@keyframes g-print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes g-fade{from{opacity:0}to{opacity:1}}
+@keyframes g-blink{0%,49.9%{opacity:1}50%,100%{opacity:0}}
+@keyframes g-collapse{0%{transform:scale(1)}70%{transform:scale(0.03,0.015)}100%{transform:scale(0.03,0.015);opacity:0}}
+@keyframes g-fly{from{transform:translate(150px,-300px)}to{transform:translate(0,0)}}
+@keyframes g-sheet{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes g-flash{0%{opacity:.85}100%{opacity:0}}
+@keyframes g-confetti{0%{transform:translateY(-40px)}100%{transform:translateY(560px)}}
+@keyframes g-hl{0%,70%{background:var(--positive-bg)}100%{background:transparent}}
+</style>
+</helmet>
+<div style="min-height:{{ pageMinH }};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:{{ pagePad }};box-sizing:border-box;background:#EBEBEB">
+<div data-theme="{{ theme }}" data-screen-label="Ghi prototype" style="width:390px;height:844px;flex:none;position:relative;overflow:hidden;background:var(--bg-primary);color:var(--text-primary);border:2px solid #000;box-sizing:border-box;display:flex;flex-direction:column;font:var(--type-body);user-select:none;-webkit-user-select:none">
+
+  <div style="height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font:var(--type-mono-small);font-weight:600;background:{{ statusBg }};color:{{ statusInk }};position:relative;z-index:5">
+    <span>9:41</span>
+    <span style="display:flex;gap:3px;align-items:flex-end"><span style="width:3px;height:4px;background:currentColor"></span><span style="width:3px;height:6px;background:currentColor"></span><span style="width:3px;height:8px;background:{{ sig3 }}"></span><span style="width:3px;height:10px;background:{{ sig3 }}"></span><span style="width:22px;height:10px;border:1px solid currentColor;margin-left:6px;padding:1px;box-sizing:border-box"><span style="display:block;width:70%;height:100%;background:currentColor"></span></span></span>
+  </div>
+
+  <!-- ============ HOME ============ -->
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;position:relative">
+      <div style="flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding-bottom:24px">
+        <div style="display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 16px">
+          <span style="display:flex;align-items:center;gap:8px"><span style="width:23px;height:16px;flex:none;background:var(--text-primary);mask:url(assets/brand/monsey-mark.svg) center/contain no-repeat;-webkit-mask:url(assets/brand/monsey-mark.svg) center/contain no-repeat"></span><span style="font:400 24px/28px var(--font-pixel)">monsey</span></span>
+          <div style="display:flex;align-items:center;gap:8px;margin-right:72px">
+            <sc-if value="{{ offline }}" hint-placeholder-val="{{ false }}">
+              <span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border:1px solid var(--border-strong);border-radius:9999px;font:var(--type-caption);font-weight:500"><span style="width:16px;height:16px;background:currentColor;mask:url(assets/icons-line/cellular-signal-off.svg) center/16px 16px no-repeat"></span>Ngoại tuyến</span>
+            </sc-if>
+            <span style="width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:9999px;background:var(--bg-secondary);color:var(--text-primary);font:var(--type-label)">N</span>
+          </div>
+        </div>
+
+        <div style="padding:8px 16px 20px;display:flex;flex-direction:column;gap:6px">
+          <span style="font:var(--type-mono-small);letter-spacing:0.12em;color:var(--text-secondary)">HÔM NAY ĐƯỢC TIÊU</span>
+          <div style="display:flex;align-items:flex-start;font:var(--type-display-xl);letter-spacing:var(--ls-display-xl);height:56px;overflow:hidden">
+            <sc-for list="{{ heroDigits }}" as="d" hint-placeholder-count="9">
+              <sc-if value="{{ d.digit }}" hint-placeholder-val="{{ true }}">
+                <span style="display:inline-block;height:56px;overflow:hidden"><span style="display:flex;flex-direction:column;transform:translateY({{ d.y }});transition:{{ rollT }}"><sc-for list="{{ nums }}" as="n" hint-placeholder-count="10"><span style="height:56px;line-height:56px">{{ n }}</span></sc-for></span></span>
+              </sc-if>
+              <sc-if value="{{ d.plain }}" hint-placeholder-val="{{ false }}"><span style="white-space:pre;font-family:{{ d.ff }};font-size:{{ d.fs }};font-weight:{{ d.fw }};align-self:{{ d.al }}">{{ d.ch }}</span></sc-if>
+            </sc-for>
+          </div>
+          <span style="font:var(--type-body-small);color:var(--text-secondary)">{{ budgetLine }}</span>
+        </div>
+
+        <sc-if value="{{ showPending }}" hint-placeholder-val="{{ false }}">
+          <div style="margin:0 16px 16px;border:1px solid var(--border-strong);border-radius:16px;overflow:hidden;background:var(--bg-primary)">
+            <div style="display:flex;align-items:center;gap:10px;height:44px;padding:0 12px;border-bottom:1px solid var(--border-default)">
+              <span style="width:6px;height:6px;border-radius:9999px;background:var(--warning-fill);box-shadow:0 0 var(--led-glow) var(--warning-fill);outline:1px solid var(--warning-text);animation:g-blink 1s steps(1,end) infinite"></span>
+              <span style="font:var(--type-label);flex:1">{{ pendingTitle }}</span>
+              <span style="font:var(--type-caption);color:var(--text-secondary)">Chờ mạng</span>
+            </div>
+            <sc-for list="{{ pendingRows }}" as="p" hint-placeholder-count="1">
+              <div style="display:flex;align-items:center;gap:12px;min-height:52px;padding:0 12px">
+                <span style="width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:1px dashed var(--border-control);border-radius:8px"><span style="width:24px;height:24px;background:currentColor;mask:url({{ p.icon }}) center/24px 24px no-repeat"></span></span>
+                <span style="flex:1;display:flex;flex-direction:column"><span style="font:var(--type-body);font-weight:500">Chờ xử lý</span><span style="font:var(--type-caption);color:var(--text-secondary)">{{ p.label }}</span></span>
+                <span style="font:var(--type-mono-small);color:var(--text-tertiary)">{{ p.time }}</span>
+              </div>
+            </sc-for>
+            <div style="padding:8px 12px 12px;font:var(--type-caption);color:var(--text-secondary)">Mon sẽ đọc ngay khi có mạng. Bật lại mạng trong Demo để thử.</div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ showBills }}" hint-placeholder-val="{{ true }}">
+          <div style="margin:0 16px 20px;border:1px solid var(--border-strong);border-radius:16px;overflow:hidden;display:flex;flex-direction:column">
+            <div style="display:flex;gap:12px;padding:12px">
+              <div style="display:flex;gap:4px;flex:none">
+                <span style="width:36px;height:56px;border:1px solid var(--border-strong);background:var(--bg-primary);display:flex;flex-direction:column;gap:3px;padding:4px;box-sizing:border-box"><span style="height:8px;background:var(--text-primary)"></span><span style="height:6px;width:80%;background:var(--pattern-dither-50)"></span><span style="height:6px;background:var(--pattern-dither-50)"></span><span style="height:6px;width:60%;background:var(--pattern-dither-25)"></span></span>
+                <span style="width:36px;height:56px;border:1px solid var(--border-strong);background:var(--bg-primary);display:flex;flex-direction:column;gap:3px;padding:4px;box-sizing:border-box"><span style="height:8px;background:var(--text-primary)"></span><span style="height:6px;width:70%;background:var(--pattern-dither-50)"></span><span style="height:6px;background:var(--pattern-dither-25)"></span><span style="height:6px;width:50%;background:var(--pattern-dither-50)"></span></span>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0">
+                <span style="font:var(--type-headline)">Phát hiện 2 bill mới</span>
+                <span style="font:var(--type-body-small);color:var(--text-secondary);text-wrap:pretty">2 ảnh chuyển khoản chụp sau lần mở app trước · Shopee, Grab</span>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border-default)">
+              <button type="button" onClick="{{ onBillsLater }}" style="height:44px;border:none;border-right:1px solid var(--border-default);background:transparent;color:var(--text-primary);font:var(--type-label);cursor:pointer">Để sau</button>
+              <button type="button" onClick="{{ onBillsNow }}" style="height:44px;border:none;background:var(--bg-inverse);color:var(--text-inverse);font:var(--type-label);cursor:pointer">Ghi luôn</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:0 16px 8px">
+          <span style="font:var(--type-headline)">Gần đây</span>
+          
+        </div>
+        <div style="position:relative;border-top:1px solid var(--border-default)">
+          <sc-if value="{{ showFly }}" hint-placeholder-val="{{ false }}">
+            <span style="position:absolute;left:28px;top:24px;width:12px;height:12px;background:var(--text-primary);z-index:3;animation:{{ flyAnim }}"></span>
+          </sc-if>
+          <sc-for list="{{ rows }}" as="r" hint-placeholder-count="5">
+            <div style="display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 16px;box-sizing:border-box;border-bottom:1px solid var(--border-subtle);animation:{{ r.anim }}">
+              <span style="width:40px;height:40px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border-default);border-radius:12px;box-sizing:border-box"><span style="width:24px;height:24px;background:currentColor;mask:url({{ r.icon }}) center/24px 24px no-repeat"></span></span>
+              <span style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font:var(--type-body);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.title }}</span><span style="font:var(--type-body-small);color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.note }}</span></span>
+              <span style="display:flex;flex-direction:column;align-items:flex-end;flex:none"><span style="font:var(--type-mono-amount);font-variant-numeric:var(--numeric);font-weight:{{ r.weight }};color:{{ r.color }}">{{ r.amountText }}</span><span style="font:var(--type-mono-small);color:var(--text-tertiary)">{{ r.time }}</span></span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <sc-if value="{{ showToast }}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="position:absolute;left:16px;right:16px;bottom:96px;z-index:20;background:var(--bg-inverse);color:var(--text-inverse);border-radius:16px;box-shadow:var(--shadow-float);border:var(--float-border);overflow:hidden;display:flex;flex-direction:column;animation:g-fade 150ms steps(3,end) both">
+          <div style="display:flex;align-items:center;gap:10px;min-height:48px;padding:4px 4px 4px 12px">
+            <span style="width:24px;height:24px;flex:none;border-radius:9999px;background:var(--positive-fill);display:flex;align-items:center;justify-content:center"><span style="width:24px;height:24px;background:var(--positive-on);mask:url(assets/icons-line/check.svg) center/24px 24px no-repeat"></span></span>
+            <span style="flex:1;font:var(--type-body-small);font-weight:500">{{ toastText }}</span>
+            <button type="button" onClick="{{ onUndo }}" style="height:44px;padding:0 12px;border:none;background:transparent;color:inherit;font:var(--type-label);text-decoration:underline;text-underline-offset:4px;cursor:pointer">Hoàn tác</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(10,1fr);gap:2px;padding:0 12px 8px">
+            <sc-for list="{{ toastBlocks }}" as="b" hint-placeholder-count="10"><span style="height:4px;background:{{ b.bg }}"></span></sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ showCoach }}" hint-placeholder-val="{{ true }}">
+        <div style="position:absolute;left:50%;bottom:104px;transform:translateX(-50%);z-index:15;display:flex;flex-direction:column;align-items:center;pointer-events:none">
+          <span style="background:var(--bg-inverse);color:var(--text-inverse);font:var(--type-caption);font-weight:500;padding:6px 12px;border-radius:9999px;white-space:nowrap;display:flex;gap:10px"><span>Chạm: chụp</span><span style="opacity:.5">|</span><span>Giữ: nói</span></span>
+          <span style="width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:6px solid var(--bg-inverse)"></span>
+        </div>
+      </sc-if>
+
+      <nav style="height:68px;flex:none;margin:0 12px 4px;display:grid;grid-template-columns:repeat(5,1fr);border-radius:9999px;box-shadow:var(--shadow-float);border:var(--float-border);outline:1px solid var(--border-subtle);outline-offset:-1px;background:var(--bg-primary);position:relative;z-index:10">
+        <button type="button" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:none;background:transparent;color:var(--text-primary);cursor:pointer"><span style="width:56px;height:32px;border-radius:9999px;background:var(--text-primary);display:flex;align-items:center;justify-content:center"><span style="width:24px;height:24px;background:var(--bg-primary);mask:url(assets/icons-line/dashboard.svg) center/24px 24px no-repeat"></span></span><span style="font:var(--type-caption);font-weight:600">Tổng quan</span></button>
+        <button type="button" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:none;background:transparent;color:var(--text-secondary);cursor:pointer"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/chart-bar.svg) center/24px 24px no-repeat"></span><span style="font:var(--type-caption)">Phân tích</span></button>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+          <button type="button" aria-label="Ghi — chạm để chụp, giữ để nói" onPointerDown="{{ plusDown }}" onContextMenu="{{ noMenu }}" style="width:60px;height:60px;margin-top:-24px;border:none;background:{{ plusBg }};color:var(--text-inverse);border-radius:9999px;box-shadow:0 0 0 4px var(--bg-primary),var(--shadow-float);display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:none;transition:background 100ms steps(2,end)"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/plus.svg) center/24px 24px no-repeat;transform:scale(1.33)"></span></button>
+          <span style="font:var(--type-caption);font-weight:600">Ghi</span>
+        </div>
+        <button type="button" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:none;background:transparent;color:var(--text-secondary);cursor:pointer"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/calendar-month.svg) center/24px 24px no-repeat"></span><span style="font:var(--type-caption)">Kế hoạch</span></button>
+        <button type="button" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:none;background:transparent;color:var(--text-secondary);cursor:pointer"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/buildings.svg) center/24px 24px no-repeat"></span><span style="font:var(--type-caption)">Tài sản</span></button>
+      </nav>
+    </div>
+  </sc-if>
+
+  <!-- ============ CAMERA ============ -->
+  <sc-if value="{{ isCamera }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;background:#000;color:#fff;position:relative;animation:g-fade 200ms cubic-bezier(0.2,0,0,1) both">
+      <div style="display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 4px">
+        <button type="button" aria-label="Đóng" onClick="{{ onCloseCapture }}" style="width:44px;height:44px;border:none;background:transparent;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/close.svg) center/24px 24px no-repeat"></span></button>
+        <span style="font:var(--type-label);font-weight:500;color:#BDBDBD">Mon tự nhận diện</span>
+        <button type="button" onClick="{{ openTyping }}" style="height:44px;padding:0 12px 0 8px;border:none;background:transparent;color:#fff;display:flex;align-items:center;gap:6px;font:var(--type-label);cursor:pointer;margin-right:60px"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/keyboard.svg) center/24px 24px no-repeat"></span>Gõ</button>
+      </div>
+
+      <div style="flex:1;min-height:0;position:relative;margin:0 16px;border-radius:24px;background:#141414;overflow:hidden;display:flex;align-items:center;justify-content:center">
+        <sc-if value="{{ camReceipt }}" hint-placeholder-val="{{ true }}">
+          <div style="width:196px;background:#E6E6E6;color:#111;padding:14px 12px 18px;transform:rotate(-3deg);font:400 10px/14px var(--font-mono);display:flex;flex-direction:column;gap:2px">
+            <span style="font:600 14px/18px var(--font-mono);text-align:center">WINMART</span><span style="text-align:center;color:#555">CN Trần Duy Hưng · 14/10/2026 10:42</span>
+            <span style="border-top:1px dashed #555;margin:6px 0 4px"></span>
+            <span style="display:flex;justify-content:space-between"><span>Sữa tươi TH 1L ×2</span><span>64.000</span></span>
+            <span style="display:flex;justify-content:space-between"><span>Thịt ba chỉ 500g</span><span>92.000</span></span>
+            <span style="display:flex;justify-content:space-between"><span>Rau, củ, trái cây</span><span>156.000</span></span>
+            <span style="display:flex;justify-content:space-between"><span>Nước giặt OMO 3,6kg</span><span>174.000</span></span>
+            <span style="color:#555">… 19 món khác</span>
+            <span style="border-top:1px dashed #555;margin:6px 0 4px"></span>
+            <span style="display:flex;justify-content:space-between;font-weight:600;font-size:12px"><span>TỔNG</span><span>486.000</span></span>
+          </div>
+        </sc-if>
+        <sc-if value="{{ camBank }}" hint-placeholder-val="{{ false }}">
+          <div style="width:180px;height:300px;background:#E6E6E6;color:#111;transform:rotate(2deg);display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 12px;box-sizing:border-box;font:400 10px/14px var(--font-sans)">
+            <span style="width:40px;height:40px;background:#111;display:flex;align-items:center;justify-content:center"><span style="width:24px;height:24px;background:#E6E6E6;mask:url(assets/icons-line/check.svg) center/24px 24px no-repeat"></span></span>
+            <span style="font:600 12px/16px var(--font-sans)">Chuyển tiền thành công</span>
+            <span style="font:600 20px/24px var(--font-mono)">259.000 VND</span>
+            <span style="border-top:1px solid #999;width:100%;margin:6px 0"></span>
+            <span style="align-self:stretch;display:flex;justify-content:space-between"><span style="color:#555">Người nhận</span><span>NGUYEN VAN AN</span></span>
+            <span style="align-self:stretch;display:flex;justify-content:space-between"><span style="color:#555">Tài khoản</span><span>0071006789</span></span>
+            <span style="align-self:stretch;display:flex;justify-content:space-between"><span style="color:#555">Nội dung</span><span>SHOPEE DH8812</span></span>
+            <span style="margin-top:auto;width:72px;height:72px;background:repeating-conic-gradient(#111 0 25%,#E6E6E6 0 50%) 0 0/8px 8px"></span>
+          </div>
+        </sc-if>
+        <sc-if value="{{ camItem }}" hint-placeholder-val="{{ false }}">
+          <div style="width:200px;height:220px;border:1px solid #fff;background:repeating-linear-gradient(135deg,#141414 0 6px,#262626 6px 8px);display:flex;align-items:flex-end;padding:8px;box-sizing:border-box"><span style="font:var(--type-mono-small);background:#000;padding:0 4px">ảnh mẫu · áo khoác</span></div>
+        </sc-if>
+        <span style="position:absolute;left:24px;top:24px;width:28px;height:4px;background:#fff"></span><span style="position:absolute;left:24px;top:24px;width:4px;height:28px;background:#fff"></span>
+        <span style="position:absolute;right:24px;top:24px;width:28px;height:4px;background:#fff"></span><span style="position:absolute;right:24px;top:24px;width:4px;height:28px;background:#fff"></span>
+        <span style="position:absolute;left:24px;bottom:24px;width:28px;height:4px;background:#fff"></span><span style="position:absolute;left:24px;bottom:24px;width:4px;height:28px;background:#fff"></span>
+        <span style="position:absolute;right:24px;bottom:24px;width:28px;height:4px;background:#fff"></span><span style="position:absolute;right:24px;bottom:24px;width:4px;height:28px;background:#fff"></span>
+        <span style="position:absolute;left:0;right:0;bottom:56px;text-align:center;font:var(--type-caption);color:#fff"><span style="background:#000;padding:4px 10px;border-radius:9999px">{{ camHint }}</span></span>
+        <sc-if value="{{ flash }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:0;background:#fff;animation:g-flash 200ms steps(4,end) both;pointer-events:none"></span></sc-if>
+        <sc-if value="{{ hasShots }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:8px;background:#000;padding:6px 10px 6px 6px;border-radius:12px">
+            <span style="position:relative;width:28px;height:28px"><span style="position:absolute;left:6px;top:0;width:20px;height:24px;border:1px solid #fff;background:#262626"></span><span style="position:absolute;left:3px;top:2px;width:20px;height:24px;border:1px solid #fff;background:#3D3D3D"></span><span style="position:absolute;left:0;top:4px;width:20px;height:24px;border:1px solid #fff;background:var(--pattern-dither-50);background-color:#000"></span></span>
+            <span style="display:flex;flex-direction:column"><span style="font:var(--type-mono-amount)">{{ shotsLabel }}</span><span style="font:var(--type-mono-small);color:#BDBDBD">{{ autoLabel }}</span></span>
+          </div>
+        </sc-if>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 16px">
+        <div style="display:flex;gap:20px">
+          <sc-for list="{{ modes }}" as="m" hint-placeholder-count="3">
+            <button type="button" onClick="{{ m.onClick }}" style="height:44px;padding:0;border:none;border-bottom:{{ m.bd }};background:transparent;color:{{ m.color }};font:var(--type-label);cursor:pointer">{{ m.label }}</button>
+          </sc-for>
+        </div>
+        <sc-if value="{{ hasShots }}" hint-placeholder-val="{{ false }}">
+          <button type="button" onClick="{{ onDoneShots }}" style="height:44px;padding:0 20px;border:none;border-radius:9999px;border-radius:9999px;background:#fff;color:#000;font:var(--type-label);cursor:pointer">Xong</button>
+        </sc-if>
+      </div>
+
+      <div style="height:120px;flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 24px 16px">
+        <button type="button" aria-label="Thư viện ảnh" onClick="{{ onGallery }}" style="justify-self:start;position:relative;width:48px;height:48px;padding:0;border:1px solid #fff;border-radius:12px;background:#262626;cursor:pointer;display:flex;flex-direction:column;gap:3px;padding:6px;box-sizing:border-box">
+          <span style="height:6px;background:#fff"></span><span style="height:5px;width:70%;background:repeating-conic-gradient(#fff 0 25%,transparent 0 50%) 0 0/2px 2px"></span><span style="height:5px;background:repeating-conic-gradient(#fff 0 25%,transparent 0 50%) 0 0/2px 2px"></span>
+          <span style="position:absolute;top:-10px;right:-22px;background:#FFD60A;color:#000;font:600 10px/16px var(--font-mono);padding:0 6px;border-radius:9999px;white-space:nowrap">3 mới</span>
+        </button>
+        <button type="button" aria-label="Chụp" onClick="{{ onShutter }}" style="width:76px;height:76px;padding:0;border:4px solid #fff;border-radius:9999px;background:#000;cursor:pointer;display:flex;align-items:center;justify-content:center"><span style="width:58px;height:58px;border-radius:9999px;background:#fff"></span></button>
+        <button type="button" aria-label="Nói" onClick="{{ onCamMic }}" style="justify-self:end;width:56px;height:56px;border:1px solid #fff;border-radius:9999px;background:transparent;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/mic.svg) center/24px 24px no-repeat;transform:scale(1.33)"></span></button>
+      </div>
+
+      <sc-if value="{{ gallery }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;justify-content:flex-end">
+          <div onClick="{{ closeGallery }}" style="position:absolute;inset:0;background:rgba(0,0,0,.6);animation:g-fade 200ms cubic-bezier(0.2,0,0,1) both"></div>
+          <div data-theme="{{ theme }}" style="position:relative;background:var(--bg-primary);color:var(--text-primary);border-radius:24px 24px 0 0;box-shadow:var(--shadow-float);border-top:var(--float-border);animation:g-sheet 250ms cubic-bezier(0.2,0,0,1) both;display:flex;flex-direction:column">
+            <div style="display:flex;justify-content:center;padding-top:8px"><span style="width:36px;height:5px;border-radius:9999px;background:var(--border-control)"></span></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 4px 8px 16px"><span style="font:var(--type-title)">Ảnh gần đây</span><button type="button" aria-label="Đóng" onClick="{{ closeGallery }}" style="width:44px;height:44px;border:none;background:transparent;color:var(--text-primary);display:flex;align-items:center;justify-content:center;cursor:pointer"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/close.svg) center/24px 24px no-repeat"></span></button></div>
+            <span style="padding:0 16px 12px;font:var(--type-body-small);color:var(--text-secondary)">Mon đã chọn sẵn 3 ảnh chụp màn hình giống bill.</span>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:0 16px">
+              <sc-for list="{{ galleryTiles }}" as="g" hint-placeholder-count="9">
+                <button type="button" onClick="{{ g.onClick }}" style="position:relative;aspect-ratio:3/4;padding:8px;border:{{ g.bd }};border-radius:8px;background:var(--bg-secondary);cursor:pointer;display:flex;flex-direction:column;gap:4px;box-sizing:border-box;overflow:hidden">
+                  <span style="height:10px;background:{{ g.head }}"></span>
+                  <span style="height:8px;width:80%;background:var(--pattern-dither-50)"></span>
+                  <span style="height:8px;background:var(--pattern-dither-25)"></span>
+                  <span style="flex:1;background:{{ g.body }}"></span>
+                  <sc-if value="{{ g.bill }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:4px;bottom:4px;font:600 11px/16px var(--font-sans);background:var(--bg-inverse);color:var(--text-inverse);padding:0 6px;border-radius:9999px">Bill</span></sc-if>
+                  <span style="position:absolute;right:4px;top:4px;width:20px;height:20px;box-sizing:border-box;border:2px solid var(--border-strong);border-radius:9999px;background:{{ g.checkBg }};display:flex;align-items:center;justify-content:center"><sc-if value="{{ g.sel }}" hint-placeholder-val="{{ false }}"><span style="width:16px;height:16px;background:var(--text-inverse);mask:url(assets/icons-line/check.svg) center/16px 16px no-repeat"></span></sc-if></span>
+                </button>
+              </sc-for>
+            </div>
+            <div style="padding:16px"><button type="button" onClick="{{ onGallerySend }}" style="width:100%;height:48px;border:none;border-radius:9999px;background:var(--bg-inverse);color:var(--text-inverse);font:var(--type-headline);cursor:pointer">{{ gallerySendLabel }}</button></div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ typing }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;justify-content:flex-end">
+          <div onClick="{{ closeTyping }}" style="position:absolute;inset:0;background:rgba(0,0,0,.6);animation:g-fade 200ms cubic-bezier(0.2,0,0,1) both"></div>
+          <div data-theme="{{ theme }}" style="position:relative;background:var(--bg-primary);color:var(--text-primary);border-radius:24px 24px 0 0;box-shadow:var(--shadow-float);border-top:var(--float-border);animation:g-sheet 250ms cubic-bezier(0.2,0,0,1) both;padding:8px 16px 16px;display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;justify-content:center"><span style="width:36px;height:5px;border-radius:9999px;background:var(--border-control)"></span></div>
+            <span style="font:var(--type-title)">Gõ một câu</span>
+            <span style="font:var(--type-body-small);color:var(--text-secondary)">Viết như nhắn tin. Mon tự tách số tiền, danh mục, ví.</span>
+            <div style="display:flex;align-items:center;gap:4px;min-height:52px;border:2px solid var(--border-strong);border-radius:12px;padding:4px 4px 4px 12px">
+              <input value="{{ typed }}" onChange="{{ onTyped }}" placeholder="grab 82k sáng nay" aria-label="Câu mô tả khoản chi" style="flex:1;min-width:0;border:none;outline:none;background:transparent;font:var(--type-body);color:var(--text-primary)">
+              <button type="button" aria-label="Gửi" onClick="{{ onTypedSend }}" style="width:44px;height:44px;border:none;border-radius:8px;background:var(--bg-inverse);color:var(--text-inverse);display:flex;align-items:center;justify-content:center;cursor:pointer"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/arrow-right.svg) center/24px 24px no-repeat"></span></button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <sc-for list="{{ typeChips }}" as="c" hint-placeholder-count="3"><button type="button" onClick="{{ c.onClick }}" style="height:44px;padding:0 12px;border:1px solid var(--border-control);border-radius:9999px;background:transparent;color:var(--text-primary);font:var(--type-label);cursor:pointer">{{ c.label }}</button></sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <!-- ============ VOICE ============ -->
+  <sc-if value="{{ isVoice }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;background:#262626">
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;background:#000;color:#fff;position:relative;border-radius:24px 24px 0 0;overflow:hidden;animation:g-sheet 250ms cubic-bezier(0.2,0,0,1) both">
+      <div style="display:flex;justify-content:center;padding-top:8px"><span style="width:36px;height:5px;border-radius:9999px;background:#525252"></span></div>
+      <div style="display:flex;align-items:center;gap:8px;height:44px;padding:0 16px">
+        <span style="width:6px;height:6px;border-radius:9999px;background:#fff;animation:g-blink 1s steps(1,end) infinite"></span>
+        <span style="font:var(--type-label);font-weight:500">{{ voiceStatus }}</span>
+        <sc-if value="{{ vLocked }}" hint-placeholder-val="{{ false }}"><span style="margin-left:auto;display:inline-flex;align-items:center;gap:4px;font:var(--type-caption);font-weight:500;border:1px solid #fff;border-radius:9999px;padding:2px 10px 2px 6px"><span style="width:16px;height:16px;background:currentColor;mask:url(assets/icons-line/lock.svg) center/16px 16px no-repeat"></span>Đã khoá</span></sc-if>
+      </div>
+      <div style="flex:1;min-height:0;padding:24px 16px 0;display:flex;flex-direction:column;gap:24px">
+        <p style="margin:0;font:500 28px/36px var(--font-sans);letter-spacing:-0.01em;display:flex;flex-wrap:wrap;column-gap:8px;row-gap:4px;min-height:144px;align-content:flex-start">
+          <sc-for list="{{ words }}" as="w" hint-placeholder-count="12">
+            <span onClick="{{ w.onClick }}" style="border-bottom:{{ w.bd }};color:{{ w.color }};cursor:{{ w.cursor }};animation:g-fade 120ms steps(2,end) both">{{ w.text }}</span>
+          </sc-for>
+          <span style="display:inline-block;width:12px;height:32px;background:#fff;animation:g-blink 1s steps(1,end) infinite"></span>
+        </p>
+        <sc-if value="{{ noisyOpen }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:8px;border:1px solid #FFD60A;border-radius:16px;padding:12px">
+            <span style="display:flex;align-items:center;gap:6px;font:var(--type-body-small);color:#FFD60A"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/alert.svg) center/24px 24px no-repeat"></span>Mon nghe chưa rõ “45”. Ý bạn là:</span>
+            <div style="display:flex;gap:8px">
+              <sc-for list="{{ noisyChips }}" as="c" hint-placeholder-count="2"><button type="button" onClick="{{ c.onClick }}" style="height:44px;padding:0 16px;border:1px solid #fff;border-radius:9999px;border-radius:9999px;background:{{ c.bg }};color:{{ c.color }};font:var(--type-mono-amount);cursor:pointer">{{ c.label }}</button></sc-for>
+            </div>
+          </div>
+        </sc-if>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <span style="font:var(--type-label);font-weight:500;color:#BDBDBD">Có thể nói thêm</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <span style="height:32px;padding:0 12px;border:1px solid #767676;border-radius:9999px;display:inline-flex;align-items:center;font:var(--type-label)">“hôm qua”</span>
+            <span style="height:32px;padding:0 12px;border:1px solid #767676;border-radius:9999px;display:inline-flex;align-items:center;font:var(--type-label)">“trả hộ Lan”</span>
+            <span style="height:32px;padding:0 12px;border:1px solid #767676;border-radius:9999px;display:inline-flex;align-items:center;font:var(--type-label)">“ví Momo”</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:2px;height:64px;padding:0 16px">
+        <sc-for list="{{ wave }}" as="b" hint-placeholder-count="28"><span style="width:6px;height:{{ b.h }};background:repeating-linear-gradient(to top,#fff 0 4px,transparent 4px 6px)"></span></sc-for>
+      </div>
+      <sc-if value="{{ vLocked }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:16px 16px 24px">
+          <button type="button" onClick="{{ onVoiceCancel }}" style="height:56px;border:1px solid #fff;border-radius:9999px;background:transparent;color:#fff;font:var(--type-headline);cursor:pointer">Huỷ</button>
+          <button type="button" onClick="{{ onVoiceSend }}" style="height:56px;border:none;border-radius:9999px;background:#fff;color:#000;font:var(--type-headline);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/arrow-right.svg) center/24px 24px no-repeat"></span>Gửi</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ vHeld }}" hint-placeholder-val="{{ true }}">
+        <div style="position:relative;height:176px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:24px">
+          <button type="button" onClick="{{ onVoiceCancel }}" style="position:absolute;left:16px;bottom:44px;height:44px;padding:0 8px;border:none;background:transparent;color:{{ cancelInk }};font:var(--type-label);display:flex;align-items:center;gap:4px;cursor:pointer"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/arrow-left.svg) center/24px 24px no-repeat"></span>Trượt để huỷ</button>
+          <button type="button" onClick="{{ onVoiceLock }}" style="position:absolute;left:50%;top:0;transform:translateX(-50%);width:44px;height:64px;border:1px dashed {{ lockInk }};border-radius:9999px;background:transparent;color:{{ lockInk }};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer"><span style="width:16px;height:16px;background:currentColor;mask:url(assets/icons-line/lock.svg) center/16px 16px no-repeat"></span><span style="width:16px;height:16px;background:currentColor;mask:url(assets/icons-line/chevron-up.svg) center/16px 16px no-repeat"></span></button>
+          <button type="button" onClick="{{ onVoiceSend }}" style="width:80px;height:80px;border:none;border-radius:9999px;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;cursor:pointer;transform:translate({{ dragX }},{{ dragY }})"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/mic.svg) center/24px 24px no-repeat;transform:scale(1.5)"></span></button>
+          <span style="position:absolute;right:16px;bottom:52px;font:var(--type-caption);color:#999;text-align:right">Thả để gửi<br>Kéo lên để khoá</span>
+        </div>
+      </sc-if>
+    </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ PROCESSING ============ -->
+  <sc-if value="{{ isProcessing }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:0 32px;animation:g-fade 150ms steps(3,end) both">
+      <div style="position:relative">
+        <div style="display:grid;grid-template-columns:repeat(16,6px);grid-auto-rows:6px">
+          <sc-for list="{{ monCells }}" as="c" hint-placeholder-count="256"><span style="background:{{ c.bg }}"></span></sc-for>
+        </div>
+        <div style="position:absolute;right:-34px;top:-14px;display:flex;gap:4px">
+          <sc-for list="{{ thoughtDots }}" as="d" hint-placeholder-count="3"><span style="width:6px;height:6px;background:{{ d.bg }}"></span></sc-for>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <span style="font:400 32px/36px var(--font-pixel-grid);letter-spacing:0.04em">ĐANG NGHĨ<span style="display:inline-block;width:48px;text-align:left">{{ procDots }}</span></span>
+        <span style="font:var(--type-body-small);color:var(--text-secondary)">{{ procSub }}</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:2px;width:168px">
+        <sc-for list="{{ procBlocks }}" as="b" hint-placeholder-count="12"><span style="height:8px;background:{{ b.bg }};outline:1px solid var(--info-signal);outline-offset:-1px"></span></sc-for>
+      </div>
+      <button type="button" onClick="{{ onProcCancel }}" style="height:44px;padding:0 20px;border:1px solid var(--border-strong);border-radius:9999px;background:transparent;color:var(--text-primary);font:var(--type-label);cursor:pointer">Huỷ</button>
+      <span style="font:var(--type-caption);color:var(--text-secondary);display:flex;align-items:center;gap:6px"><span style="width:16px;height:16px;background:currentColor;mask:url(assets/icons-line/lock.svg) center/16px 16px no-repeat"></span>Số tài khoản, tên người nhận được ẩn trước khi gửi AI</span>
+    </div>
+  </sc-if>
+
+  <!-- ============ CONFIRM ============ -->
+  <sc-if value="{{ isConfirm }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;position:relative;background:var(--bg-tertiary)">
+      <div style="display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:52px;padding:0 4px;background:var(--bg-primary);border-bottom:1px solid var(--border-default)">
+        <button type="button" aria-label="Đóng" onClick="{{ onCloseConfirm }}" style="width:44px;height:44px;border:none;background:transparent;color:var(--text-primary);display:flex;align-items:center;justify-content:center;cursor:pointer"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/close.svg) center/24px 24px no-repeat"></span></button>
+        <span style="text-align:center;font:var(--type-headline)">{{ confirmTitle }}</span>
+        <span></span>
+      </div>
+      <div style="flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:16px 16px 24px;display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <div style="display:grid;grid-template-columns:repeat(16,2px);grid-auto-rows:2px;flex:none;padding:8px;border-radius:9999px;background:var(--bg-primary);border:1px solid var(--border-default)">
+            <sc-for list="{{ monMini }}" as="c" hint-placeholder-count="256"><span style="background:{{ c.bg }}"></span></sc-for>
+          </div>
+          <span style="font:var(--type-body-small);color:var(--text-primary);text-wrap:pretty;padding-top:2px">{{ confirmMsg }}</span>
+        </div>
+        <sc-if value="{{ hasMerged }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:var(--info-bg);font:var(--type-body-small)"><span style="width:24px;height:24px;flex:none;background:var(--info-text);mask:url(assets/icons/arrows-horizontal.svg) center/24px 24px no-repeat"></span>{{ mergedNote }}</div>
+        </sc-if>
+        <sc-for list="{{ cards }}" as="c" hint-placeholder-count="3">
+          <div style="display:flex;flex-direction:column;animation:{{ c.anim }};transform-origin:50% 50%">
+            <div style="background:var(--bg-primary);border-radius:16px 16px 0 0;overflow:hidden;display:flex;flex-direction:column">
+              <div style="display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 0 0 12px;border-bottom:1px dashed var(--border-control)">
+                <span style="font:var(--type-label);font-weight:500;color:var(--text-secondary)">{{ c.head }}</span>
+                <button type="button" aria-label="Bỏ khoản này" onClick="{{ c.onRemove }}" style="width:44px;height:44px;border:none;background:transparent;color:var(--text-secondary);display:flex;align-items:center;justify-content:center;cursor:pointer"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/close.svg) center/24px 24px no-repeat"></span></button>
+              </div>
+
+              <sc-if value="{{ c.dup }}" hint-placeholder-val="{{ false }}">
+                <div style="background:var(--warning-fill);color:var(--warning-on);padding:10px 12px;display:flex;flex-direction:column;gap:8px">
+                  <span style="display:flex;gap:8px;font:var(--type-body-small);font-weight:500"><span style="width:24px;height:24px;flex:none;background:currentColor;mask:url(assets/icons-line/copy.svg) center/24px 24px no-repeat"></span>{{ c.dupText }}</span>
+                  <div style="display:flex;gap:8px">
+                    <button type="button" onClick="{{ c.onMerge }}" style="height:44px;padding:0 16px;border:none;border-radius:9999px;background:#000;color:#fff;font:var(--type-label);cursor:pointer">Gộp</button>
+                    <button type="button" onClick="{{ c.onKeep }}" style="height:44px;padding:0 16px;border:1px solid #000;border-radius:9999px;background:transparent;color:#000;font:var(--type-label);cursor:pointer">Giữ cả hai</button>
+                  </div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ c.question }}" hint-placeholder-val="{{ false }}">
+                <div style="padding:16px 12px;display:flex;flex-direction:column;gap:12px;border-bottom:1px dashed var(--border-control)">
+                  <div style="display:flex;gap:8px;align-items:flex-start"><span style="width:20px;height:20px;flex:none;border-radius:9999px;background:var(--warning-fill);color:#000;font:600 14px/20px var(--font-mono);text-align:center">?</span><span style="font:var(--type-headline)">{{ c.qText }}</span></div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap">
+                    <sc-for list="{{ c.qChips }}" as="q" hint-placeholder-count="3"><button type="button" onClick="{{ q.onClick }}" style="height:44px;padding:0 12px 0 8px;border:1px solid var(--border-strong);border-radius:9999px;background:transparent;color:var(--text-primary);font:var(--type-label);display:flex;align-items:center;gap:6px;cursor:pointer"><span style="width:24px;height:24px;background:currentColor;mask:url({{ q.icon }}) center/24px 24px no-repeat"></span>{{ q.label }}</button></sc-for>
+                  </div>
+                </div>
+              </sc-if>
+
+              <div style="display:flex;gap:12px;padding:14px 12px 4px">
+                <sc-if value="{{ c.hasThumb }}" hint-placeholder-val="{{ false }}">
+                  <button type="button" aria-label="Xem ảnh gốc" onClick="{{ c.onThumb }}" style="width:44px;height:60px;flex:none;padding:4px;border:1px solid var(--border-strong);border-radius:8px;background:var(--bg-primary);display:flex;flex-direction:column;gap:3px;cursor:pointer;box-sizing:border-box">
+                    <span style="height:7px;background:var(--text-primary)"></span><span style="height:5px;width:80%;background:var(--pattern-dither-50)"></span><span style="height:5px;background:var(--pattern-dither-50)"></span><span style="height:5px;width:60%;background:var(--pattern-dither-25)"></span><span style="height:5px;background:var(--pattern-dither-25)"></span><span style="height:5px;width:70%;background:var(--pattern-dither-50)"></span>
+                  </button>
+                </sc-if>
+                <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+                  <div style="display:flex;align-items:center;gap:4px">
+                    <div style="display:flex;align-items:flex-start;font:var(--type-display-l);height:44px;overflow:hidden;border-bottom:{{ c.amountBd }};padding-bottom:0">
+                      <span>−</span>
+                      <sc-for list="{{ c.digits }}" as="d" hint-placeholder-count="7">
+                        <sc-if value="{{ d.digit }}" hint-placeholder-val="{{ true }}"><span style="display:inline-block;height:44px;overflow:hidden"><span style="display:flex;flex-direction:column;transform:translateY({{ d.y }});transition:{{ rollT }}"><sc-for list="{{ nums }}" as="n" hint-placeholder-count="10"><span style="height:44px;line-height:44px">{{ n }}</span></sc-for></span></span></sc-if>
+                        <sc-if value="{{ d.plain }}" hint-placeholder-val="{{ false }}"><span style="white-space:pre;font-family:{{ d.ff }};font-size:{{ d.fs }};font-weight:{{ d.fw }};align-self:{{ d.al }}">{{ d.ch }}</span></sc-if>
+                      </sc-for>
+                    </div>
+                    <sc-if value="{{ c.amountUnsure }}" hint-placeholder-val="{{ false }}"><span style="width:16px;height:16px;align-self:flex-start;border-radius:9999px;background:var(--warning-fill);color:#000;font:600 11px/16px var(--font-mono);text-align:center">?</span></sc-if>
+                  </div>
+                  <span style="font:var(--type-body);font-weight:600;margin-top:6px">{{ c.title }}</span>
+                  <sc-if value="{{ c.hasNote }}" hint-placeholder-val="{{ true }}"><span style="font:var(--type-body-small);color:var(--text-secondary)">{{ c.note }}</span></sc-if>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:4px;flex:none">
+                  <button type="button" aria-label="Sửa số tiền bằng giọng nói" onClick="{{ c.onMic }}" style="width:44px;height:44px;border:1px solid var(--border-strong);border-radius:9999px;background:{{ c.micBg }};color:{{ c.micInk }};display:flex;align-items:center;justify-content:center;cursor:pointer"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/mic.svg) center/24px 24px no-repeat"></span></button>
+                  <button type="button" aria-label="Nhập số bằng bàn phím" onClick="{{ c.onKeypad }}" style="width:44px;height:44px;border:none;background:transparent;color:var(--text-secondary);display:flex;align-items:center;justify-content:center;cursor:pointer"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/calculator.svg) center/24px 24px no-repeat"></span></button>
+                </div>
+              </div>
+
+              <sc-if value="{{ c.correcting }}" hint-placeholder-val="{{ false }}">
+                <div style="margin:4px 12px 0;padding:8px 10px;border-radius:8px;background:var(--info-bg);display:flex;align-items:center;gap:8px;font:var(--type-body-small)">
+                  <span style="width:24px;height:24px;flex:none;background:var(--info-text);mask:url(assets/icons-line/mic.svg) center/24px 24px no-repeat"></span>
+                  <span style="flex:1">“{{ c.corrText }}”<span style="display:inline-block;width:6px;height:14px;margin-left:2px;background:var(--text-primary);vertical-align:-2px;animation:g-blink 1s steps(1,end) infinite"></span></span>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ c.masked }}" hint-placeholder-val="{{ false }}">
+                <div style="margin:8px 12px 0;display:flex;flex-direction:column;gap:4px">
+                  <span style="font:var(--type-mono-amount);font-weight:400;letter-spacing:0.02em">{{ c.maskedText }}</span>
+                  <span style="display:flex;align-items:center;gap:6px;font:var(--type-caption);color:var(--text-secondary)"><span style="width:16px;height:16px;background:currentColor;mask:url(assets/icons-line/lock.svg) center/16px 16px no-repeat"></span>Đã ẩn thông tin nhạy cảm trước khi gửi AI</span>
+                </div>
+              </sc-if>
+
+              <div style="display:flex;flex-wrap:wrap;gap:8px;padding:14px 12px 14px">
+                <sc-for list="{{ c.chips }}" as="ch" hint-placeholder-count="3">
+                  <button type="button" onClick="{{ ch.onClick }}" style="position:relative;height:44px;padding:0 10px 0 6px;border:1px solid var(--border-control);border-bottom:{{ ch.bd }};border-radius:9999px;background:var(--bg-primary);color:var(--text-primary);font:var(--type-label);display:flex;align-items:center;gap:6px;cursor:pointer">
+                    <span style="width:24px;height:24px;background:currentColor;mask:url({{ ch.icon }}) center/24px 24px no-repeat"></span>{{ ch.label }}
+                    <sc-if value="{{ ch.unsure }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-7px;right:-7px;width:16px;height:16px;border-radius:9999px;background:var(--warning-fill);color:#000;font:600 11px/16px var(--font-mono);text-align:center">?</span></sc-if>
+                  </button>
+                </sc-for>
+              </div>
+
+              <sc-if value="{{ c.hasSplit }}" hint-placeholder-val="{{ false }}">
+                <div style="border-top:1px dashed var(--border-control)">
+                  <button type="button" onClick="{{ c.onToggleSplit }}" style="width:100%;height:44px;padding:0 12px;border:none;background:transparent;color:var(--text-primary);font:var(--type-label);display:flex;align-items:center;justify-content:space-between;cursor:pointer">Tách theo món<span style="width:24px;height:24px;background:currentColor;mask:url({{ c.splitIcon }}) center/24px 24px no-repeat"></span></button>
+                  <sc-if value="{{ c.splitOpen }}" hint-placeholder-val="{{ false }}">
+                    <div style="padding:0 12px 12px;display:flex;flex-direction:column;gap:0">
+                      <sc-for list="{{ c.splitRows }}" as="s" hint-placeholder-count="2">
+                        <div style="display:flex;flex-direction:column;padding:8px 0;border-top:1px solid var(--border-subtle)">
+                          <div style="display:flex;align-items:center;gap:8px"><span style="width:24px;height:24px;background:currentColor;mask:url({{ s.icon }}) center/24px 24px no-repeat"></span><span style="flex:1;font:var(--type-body);font-weight:500">{{ s.label }}</span><span style="font:var(--type-mono-amount)">{{ s.amountText }}</span></div>
+                          <span style="font:var(--type-mono-small);color:var(--text-secondary);padding-left:32px">{{ s.items }}</span>
+                        </div>
+                      </sc-for>
+                      <button type="button" onClick="{{ c.onSplit }}" style="margin-top:8px;height:44px;border:1px solid var(--border-strong);border-radius:9999px;background:transparent;color:var(--text-primary);font:var(--type-label);cursor:pointer">Tách thành 2 khoản</button>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-if>
+            </div>
+            <div style="height:8px;background:conic-gradient(from -45deg at 50% 0,var(--bg-primary) 90deg,transparent 0) 50% 0/12px 8px repeat-x"></div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="background:var(--bg-primary);border-top:1px solid var(--border-strong);padding:12px 16px 16px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:var(--type-body-small);color:var(--text-secondary)">{{ countLabel }}</span><span style="font:var(--type-mono-l);font-variant-numeric:var(--numeric)">{{ totalText }}</span></div>
+        <button type="button" onClick="{{ onSaveAll }}" disabled="{{ saveDisabled }}" style="height:56px;border:none;border-radius:9999px;background:{{ saveBg }};color:{{ saveInk }};font:var(--type-headline);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/check.svg) center/24px 24px no-repeat"></span>Lưu tất cả</button>
+      </div>
+
+      <sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;justify-content:flex-end">
+          <div onClick="{{ closeSheet }}" style="position:absolute;inset:0;background:var(--overlay);animation:g-fade 200ms cubic-bezier(0.2,0,0,1) both"></div>
+          <div style="position:relative;background:var(--bg-primary);border-radius:24px 24px 0 0;box-shadow:var(--shadow-float);border-top:var(--float-border);max-height:86%;display:flex;flex-direction:column;animation:g-sheet 250ms cubic-bezier(0.2,0,0,1) both">
+            <div style="display:flex;justify-content:center;padding-top:8px"><span style="width:36px;height:5px;border-radius:9999px;background:var(--border-control)"></span></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 4px 4px 16px"><span style="font:var(--type-title)">{{ sheetTitle }}</span><button type="button" aria-label="Đóng" onClick="{{ closeSheet }}" style="width:44px;height:44px;border:none;background:transparent;color:var(--text-primary);display:flex;align-items:center;justify-content:center;cursor:pointer"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/close.svg) center/24px 24px no-repeat"></span></button></div>
+            <sc-if value="{{ sheetIsList }}" hint-placeholder-val="{{ true }}">
+              <div style="overflow-y:auto;scrollbar-width:none;padding:0 16px 16px">
+                <span style="display:block;font:var(--type-label);font-weight:500;color:var(--text-secondary);padding:8px 0">Mon gợi ý</span>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+                  <sc-for list="{{ sheetPredict }}" as="o" hint-placeholder-count="3">
+                    <button type="button" onClick="{{ o.onClick }}" style="height:80px;border:{{ o.bd }};border-radius:12px;background:{{ o.bg }};color:{{ o.ink }};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:var(--type-label);cursor:pointer"><span style="width:24px;height:24px;background:currentColor;mask:url({{ o.icon }}) center/24px 24px no-repeat"></span>{{ o.label }}</button>
+                  </sc-for>
+                </div>
+                <span style="display:block;font:var(--type-label);font-weight:500;color:var(--text-secondary);padding:16px 0 4px">Tất cả</span>
+                <sc-for list="{{ sheetAll }}" as="o" hint-placeholder-count="8">
+                  <button type="button" onClick="{{ o.onClick }}" style="width:100%;min-height:48px;padding:0;border:none;border-top:1px solid var(--border-subtle);background:transparent;color:var(--text-primary);font:var(--type-body);display:flex;align-items:center;gap:12px;cursor:pointer;text-align:left"><span style="width:24px;height:24px;background:currentColor;mask:url({{ o.icon }}) center/24px 24px no-repeat"></span><span style="flex:1">{{ o.label }}</span><sc-if value="{{ o.on }}" hint-placeholder-val="{{ false }}"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/check.svg) center/24px 24px no-repeat"></span></sc-if></button>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ sheetIsKeypad }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column">
+                <div style="padding:8px 16px 16px;font:var(--type-display-l);border-bottom:2px solid var(--border-strong);margin:0 16px 0;display:flex;align-items:center;gap:4px">{{ keypadText }}<span style="font:600 0.6em/1 var(--font-mono);margin-left:0.15em">₫</span><span style="display:inline-block;width:12px;height:36px;background:var(--text-primary);animation:g-blink 1s steps(1,end) infinite"></span></div>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px;margin-top:16px">
+                  <sc-for list="{{ keys }}" as="k" hint-placeholder-count="12"><button type="button" onClick="{{ k.onClick }}" style="height:56px;border:none;border-radius:12px;background:var(--bg-secondary);color:var(--text-primary);font:var(--type-mono-l);cursor:pointer">{{ k.label }}</button></sc-for>
+                </div>
+                <div style="padding:12px 16px 16px"><button type="button" onClick="{{ onKeypadDone }}" style="width:100%;height:48px;border:none;border-radius:9999px;background:var(--bg-inverse);color:var(--text-inverse);font:var(--type-headline);cursor:pointer">Xong</button></div>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <!-- ============ FIRST RUN ============ -->
+  <sc-if value="{{ isFirst }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;position:relative">
+      <div style="display:flex;align-items:center;gap:4px;height:52px;padding:0 16px">
+        <sc-for list="{{ firstDots }}" as="d" hint-placeholder-count="6"><span style="width:{{ d.w }};height:4px;border-radius:9999px;background:{{ d.bg }}"></span></sc-for>
+        <sc-if value="{{ showSkip }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ onFirstSkip }}" style="margin-left:auto;margin-right:64px;height:44px;border:none;background:transparent;color:var(--text-secondary);font:var(--type-label);cursor:pointer">Bỏ qua</button></sc-if>
+      </div>
+      <sc-if value="{{ isPrimer }}" hint-placeholder-val="{{ true }}">
+        <div style="flex:1;display:flex;flex-direction:column;padding:24px 24px 16px;gap:24px;animation:g-fade 200ms cubic-bezier(0.2,0,0,1) both">
+          <div style="align-self:center;width:192px;height:192px;border:1px solid var(--border-strong);border-radius:24px;overflow:hidden;background:var(--pattern-dither-12);display:flex;align-items:center;justify-content:center;position:relative">
+            <span style="width:112px;height:112px;background:var(--bg-primary);border:1px solid var(--border-strong);border-radius:16px;display:flex;align-items:center;justify-content:center"><span style="width:96px;height:96px;background:var(--text-primary);mask:url({{ primer.icon }}) center/96px 96px no-repeat;image-rendering:pixelated"></span></span>
+            <sc-if value="{{ primer.android }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:8px;left:8px;font:600 11px/18px var(--font-sans);background:var(--bg-inverse);color:var(--text-inverse);padding:0 8px;border-radius:9999px">Chỉ Android</span></sc-if>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span style="font:var(--type-label);font-weight:500;color:var(--text-secondary)">{{ primer.kicker }}</span>
+            <span style="font:600 28px/36px var(--font-sans);letter-spacing:-0.01em;text-wrap:balance">{{ primer.title }}</span>
+            <span style="font:var(--type-body);color:var(--text-secondary);text-wrap:pretty">{{ primer.body }}</span>
+          </div>
+          <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px">
+            <button type="button" onClick="{{ onPrimerAllow }}" style="height:56px;border:none;border-radius:9999px;background:var(--bg-inverse);color:var(--text-inverse);font:var(--type-headline);cursor:pointer">{{ primer.cta }}</button>
+            <button type="button" onClick="{{ onPrimerLater }}" style="height:44px;border:none;border-radius:9999px;background:transparent;color:var(--text-primary);font:var(--type-label);text-decoration:underline;text-underline-offset:4px;cursor:pointer">Để sau</button>
+            <span style="text-align:center;font:var(--type-caption);color:var(--text-tertiary)">Sau đó hệ thống sẽ hỏi quyền. Có thể đổi trong Cài đặt.</span>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ isConsent }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1;background:var(--bg-tertiary)"></div>
+        <div style="position:absolute;inset:0;background:var(--overlay)"></div>
+        <div style="position:absolute;left:0;right:0;bottom:0;background:var(--bg-primary);border-radius:24px 24px 0 0;box-shadow:var(--shadow-float);border-top:var(--float-border);padding:8px 16px 16px;display:flex;flex-direction:column;gap:12px;animation:g-sheet 250ms cubic-bezier(0.2,0,0,1) both">
+          <div style="display:flex;justify-content:center"><span style="width:36px;height:5px;border-radius:9999px;background:var(--border-control)"></span></div>
+          <span style="width:40px;height:40px;border-radius:12px;background:var(--text-primary);display:flex;align-items:center;justify-content:center"><span style="width:24px;height:24px;background:var(--bg-primary);mask:url(assets/icons-line/shield.svg) center/24px 24px no-repeat"></span></span>
+          <span style="font:var(--type-title)">Mon cần đọc gì để ghi giúp bạn</span>
+          <div style="display:flex;flex-direction:column;border-top:1px solid var(--border-default)">
+            <sc-for list="{{ consentFacts }}" as="f" hint-placeholder-count="3">
+              <div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border-default)"><span style="width:24px;height:24px;flex:none;background:currentColor;mask:url({{ f.icon }}) center/24px 24px no-repeat"></span><span style="display:flex;flex-direction:column"><span style="font:var(--type-label)">{{ f.title }}</span><span style="font:var(--type-body-small);color:var(--text-secondary);text-wrap:pretty">{{ f.body }}</span></span></div>
+            </sc-for>
+          </div>
+          <sc-for list="{{ consentToggles }}" as="t" hint-placeholder-count="3">
+            <button type="button" onClick="{{ t.onClick }}" style="display:flex;align-items:center;gap:12px;min-height:48px;padding:0;border:none;background:transparent;color:var(--text-primary);text-align:left;cursor:{{ t.cursor }}">
+              <span style="flex:1;display:flex;flex-direction:column"><span style="font:var(--type-body);font-weight:500">{{ t.label }}</span><span style="font:var(--type-caption);color:var(--text-secondary)">{{ t.sub }}</span></span>
+              <span style="width:44px;height:24px;flex:none;box-sizing:border-box;border:2px solid var(--border-strong);border-radius:9999px;background:{{ t.track }};display:flex;justify-content:{{ t.justify }};padding:2px"><span style="width:16px;height:16px;border-radius:9999px;background:{{ t.knob }}"></span></span>
+            </button>
+          </sc-for>
+          <button type="button" onClick="{{ onConsent }}" style="height:56px;border:none;border-radius:9999px;background:var(--bg-inverse);color:var(--text-inverse);font:var(--type-headline);cursor:pointer">Đồng ý</button>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button type="button" onClick="{{ onConsentLater }}" style="height:44px;border:none;border-radius:9999px;background:transparent;color:var(--text-primary);font:var(--type-label);text-decoration:underline;text-underline-offset:4px;cursor:pointer">Để sau</button><a href="#" style="display:flex;align-items:center;justify-content:center;height:44px;font:var(--type-label);color:var(--text-primary)">Chính sách quyền riêng tư</a></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ isTutorial }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:24px 24px 24px;gap:20px;animation:g-fade 200ms cubic-bezier(0.2,0,0,1) both">
+          <div style="display:grid;grid-template-columns:repeat(16,6px);grid-auto-rows:6px"><sc-for list="{{ tutMon }}" as="c" hint-placeholder-count="256"><span style="background:{{ c.bg }}"></span></sc-for></div>
+          <div style="border:1px solid var(--border-strong);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;align-self:stretch">
+            <span style="font:var(--type-label);font-weight:500;color:var(--text-secondary)">Mon · ghi thử</span>
+            <span style="font:var(--type-body);text-wrap:pretty">Giữ nút bên dưới và nói:</span>
+            <span style="font:500 24px/32px var(--font-sans)">“Trà sữa 35k”</span>
+          </div>
+          <p style="margin:0;min-height:40px;font:500 22px/30px var(--font-sans);text-align:center">{{ tutTranscript }}</p>
+          <div style="display:flex;gap:2px;align-items:center;height:40px"><sc-for list="{{ tutWave }}" as="b" hint-placeholder-count="20"><span style="width:6px;height:{{ b.h }};background:repeating-linear-gradient(to top,var(--text-primary) 0 4px,transparent 4px 6px)"></span></sc-for></div>
+          <button type="button" onPointerDown="{{ onTutDown }}" onPointerUp="{{ onTutUp }}" onPointerLeave="{{ onTutUp }}" onContextMenu="{{ noMenu }}" style="margin-top:auto;width:96px;height:96px;border:none;border-radius:9999px;background:{{ tutBtnBg }};color:var(--text-inverse);box-shadow:0 0 0 4px var(--bg-primary),0 0 0 6px {{ tutRing }};display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:none"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/mic.svg) center/24px 24px no-repeat;transform:scale(1.6)"></span></button>
+          <span style="font:var(--type-caption);color:var(--text-secondary)">{{ tutHint }}</span>
+        </div>
+      </sc-if>
+      <sc-if value="{{ isSuccess }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1;display:flex;flex-direction:column;padding:16px;gap:16px;position:relative;overflow:hidden;background:var(--bg-tertiary)">
+          <sc-for list="{{ confetti }}" as="p" hint-placeholder-count="24"><span style="position:absolute;top:0;left:{{ p.x }};width:{{ p.s }};height:{{ p.s }};background:var(--positive-signal);animation:{{ p.anim }};z-index:2;pointer-events:none"></span></sc-for>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:16px">
+            <span style="width:32px;height:32px;border-radius:9999px;background:var(--positive-fill);display:flex;align-items:center;justify-content:center"><span style="width:24px;height:24px;background:var(--positive-on);mask:url(assets/icons-line/check.svg) center/24px 24px no-repeat"></span></span>
+            <span style="font:var(--type-display-s)">Xong trong 3 giây</span>
+          </div>
+          <div style="display:flex;flex-direction:column;animation:{{ successPrint }}">
+            <div style="background:var(--bg-primary);border-radius:16px 16px 0 0;overflow:hidden;display:flex;flex-direction:column;font:var(--type-mono-small)">
+              <span style="padding:14px 12px 0;text-align:center;font:600 12px/16px var(--font-mono);letter-spacing:0.16em">GIAO DỊCH</span><span style="padding:2px 12px 6px;text-align:center;font:400 40px/44px var(--font-pixel)">#0001</span>
+              <span style="text-align:center;color:var(--text-secondary);padding-bottom:10px">15/10/2026 · 08:42 · GIỌNG NÓI</span>
+              <span style="border-top:1px dashed var(--border-control);margin:0 12px"></span>
+              <span style="display:flex;justify-content:space-between;padding:10px 12px 4px;font:var(--type-mono-amount);font-weight:400"><span>Trà sữa</span><span>35.000</span></span>
+              <span style="display:flex;justify-content:space-between;padding:2px 12px;color:var(--text-secondary)"><span>Danh mục</span><span>Ăn uống</span></span>
+              <span style="display:flex;justify-content:space-between;padding:2px 12px 10px;color:var(--text-secondary)"><span>Ví</span><span>Tiền mặt</span></span>
+              <span style="border-top:1px dashed var(--border-control);margin:0 12px"></span>
+              <span style="display:flex;justify-content:space-between;align-items:baseline;padding:10px 12px 14px"><span style="font:var(--type-label)">TỔNG</span><span style="font:var(--type-display-s)">−35.000<span style="font:600 0.6em/1 var(--font-mono);margin-left:0.15em">₫</span></span></span>
+            </div>
+            <div style="height:8px;background:conic-gradient(from -45deg at 50% 0,var(--bg-primary) 90deg,transparent 0) 50% 0/12px 8px repeat-x"></div>
+          </div>
+          <span style="font:var(--type-body-small);color:var(--text-secondary);text-align:center;text-wrap:pretty">Từ giờ: chạm ⊕ để chụp, giữ ⊕ để nói.</span>
+          <button type="button" onClick="{{ onFirstDone }}" style="margin-top:auto;height:56px;border:none;border-radius:9999px;background:var(--bg-inverse);color:var(--text-inverse);font:var(--type-headline);cursor:pointer;position:relative;z-index:3">Vào Monsey</button>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <!-- ============ EXT · iOS LOCK SCREEN ============ -->
+  <sc-if value="{{ isExtLock }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;background:#000;color:#fff;position:relative;animation:g-fade 200ms cubic-bezier(0.2,0,0,1) both">
+      <div style="position:absolute;inset:0;background:repeating-conic-gradient(#141414 0 25%,#000 0 50%) 0 0/4px 4px;opacity:.9"></div>
+      <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:28px">
+        <span style="width:16px;height:16px;background:#fff;mask:url(assets/icons-line/lock.svg) center/16px 16px no-repeat"></span>
+        <span style="font:var(--type-body-small);font-weight:500;margin-top:8px">Thứ Năm, 15 tháng 10</span>
+        <span style="font:200 88px/88px var(--font-sans);letter-spacing:-0.03em">9:41</span>
+      </div>
+      <div style="position:relative;margin-top:20px;width:338px;display:flex;align-items:stretch;border:1px solid rgba(255,255,255,.45);border-radius:24px;overflow:hidden;background:rgba(0,0,0,.6)">
+        <button type="button" onClick="{{ onLockOpen }}" style="flex:1;min-width:0;padding:12px 14px;border:none;background:transparent;color:#fff;text-align:left;display:flex;flex-direction:column;gap:4px;cursor:pointer">
+          <span style="display:flex;align-items:center;gap:6px;font:600 10px/12px var(--font-mono);letter-spacing:0.12em;color:#BDBDBD"><span style="width:14px;height:14px;flex:none;border-radius:9999px;background:#fff;display:flex;align-items:center;justify-content:center"><span style="width:9px;height:6px;flex:none;background:#000;mask:url(assets/brand/monsey-mark.svg) center/contain no-repeat;-webkit-mask:url(assets/brand/monsey-mark.svg) center/contain no-repeat"></span></span>HÔM NAY ĐƯỢC TIÊU</span>
+          <span style="font:400 40px/44px var(--font-pixel)">285k</span>
+        </button>
+        <button type="button" aria-label="Ghi bằng giọng nói" onClick="{{ onLockMic }}" style="width:76px;flex:none;border:none;border-left:1px solid rgba(255,255,255,.45);background:#fff;color:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/mic.svg) center/24px 24px no-repeat;transform:scale(1.33)"></span><span style="font:600 12px/16px var(--font-sans);margin-top:4px">Nói</span></button>
+      </div>
+      <span style="position:relative;margin-top:10px;font:var(--type-caption);color:#999">Chạm micro → mở thẳng màn nghe · chạm số → mở app</span>
+      <button type="button" onClick="{{ onLockOpen }}" style="position:relative;margin-top:auto;height:44px;padding:0 16px;border:none;background:transparent;color:#BDBDBD;font:var(--type-caption);display:flex;align-items:center;gap:6px;cursor:pointer"><span style="width:16px;height:16px;background:currentColor;mask:url(assets/icons-line/chevron-up.svg) center/16px 16px no-repeat"></span>Vuốt lên để mở</button>
+      <div style="position:relative;width:100%;display:flex;justify-content:space-between;padding:0 44px 28px;box-sizing:border-box">
+        <span style="width:48px;height:48px;border-radius:9999px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center"><span style="width:24px;height:24px;background:#fff;mask:url(assets/icons-line/zap.svg) center/24px 24px no-repeat"></span></span>
+        <span style="width:48px;height:48px;border-radius:9999px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center"><span style="width:24px;height:24px;background:#fff;mask:url(assets/icons-line/camera.svg) center/24px 24px no-repeat"></span></span>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ EXT · iOS SHARE SHEET ============ -->
+  <sc-if value="{{ isExtShare }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;background:#000;position:relative">
+      <div style="flex:1;min-height:0;background:#F5F5F5;color:#111;display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 24px;font:400 13px/18px var(--font-sans)">
+        <span style="font:600 11px/16px var(--font-mono);letter-spacing:0.1em;color:#525252">ẢNH CHỤP MÀN HÌNH · APP NGÂN HÀNG</span>
+        <span style="width:44px;height:44px;border-radius:9999px;background:#111;display:flex;align-items:center;justify-content:center;margin-top:12px"><span style="width:24px;height:24px;background:#F5F5F5;mask:url(assets/icons-line/check.svg) center/24px 24px no-repeat"></span></span>
+        <span style="font:600 15px/20px var(--font-sans)">Chuyển tiền thành công</span>
+        <span style="font:600 28px/32px var(--font-mono)">259.000 VND</span>
+        <span style="align-self:stretch;border-top:1px solid #BDBDBD;margin:8px 0"></span>
+        <span style="align-self:stretch;display:flex;justify-content:space-between"><span style="color:#525252">Người nhận</span><span>NGUYEN VAN AN</span></span>
+        <span style="align-self:stretch;display:flex;justify-content:space-between"><span style="color:#525252">Tài khoản</span><span>0071006789</span></span>
+        <span style="align-self:stretch;display:flex;justify-content:space-between"><span style="color:#525252">Nội dung</span><span>SHOPEE DH8812</span></span>
+      </div>
+      <div style="position:absolute;inset:0;background:rgba(0,0,0,.45);animation:g-fade 200ms cubic-bezier(0.2,0,0,1) both"></div>
+      <sc-if value="{{ shareStep0 }}" hint-placeholder-val="{{ true }}">
+        <div data-theme="{{ theme }}" style="position:absolute;left:0;right:0;bottom:0;background:var(--bg-primary);color:var(--text-primary);border-radius:24px 24px 0 0;box-shadow:var(--shadow-float);border-top:var(--float-border);padding:8px 0 16px;display:flex;flex-direction:column;gap:12px;animation:g-sheet 250ms cubic-bezier(0.2,0,0,1) both">
+          <div style="display:flex;justify-content:center"><span style="width:36px;height:5px;border-radius:9999px;background:var(--border-control)"></span></div>
+          <div style="display:flex;align-items:center;gap:12px;padding:0 4px 0 16px"><span style="width:44px;height:56px;border:1px solid var(--border-strong);border-radius:8px;background:var(--pattern-dither-25);flex:none"></span><span style="flex:1;display:flex;flex-direction:column"><span style="font:var(--type-label)">Ảnh chụp màn hình</span><span style="font:var(--type-caption);color:var(--text-secondary)">PNG · 15/10 08:40</span></span><button type="button" aria-label="Đóng" onClick="{{ onExtExit }}" style="width:44px;height:44px;border:none;background:transparent;color:var(--text-primary);display:flex;align-items:center;justify-content:center;cursor:pointer"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/close.svg) center/24px 24px no-repeat"></span></button></div>
+          <div style="display:flex;gap:18px;padding:4px 16px;border-top:1px solid var(--border-default);border-bottom:1px solid var(--border-default);padding-top:14px;padding-bottom:14px">
+            <button type="button" onClick="{{ onShareMonsey }}" style="width:64px;padding:0;border:none;background:transparent;color:var(--text-primary);display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer"><span style="width:56px;height:56px;flex:none;border-radius:14px;outline:2px solid var(--info-signal);outline-offset:2px;display:block"><img src="assets/brand/monsey-icon-dark.svg" width="56" height="56" alt="" style="display:block;flex:none"></span><span style="font:var(--type-caption);font-weight:600">Monsey</span></button>
+            <span style="width:64px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--text-secondary)"><span style="width:56px;height:56px;border:1px solid var(--border-default);border-radius:14px;display:flex;align-items:center;justify-content:center"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/message.svg) center/24px 24px no-repeat"></span></span><span style="font:var(--type-caption)">Tin nhắn</span></span>
+            <span style="width:64px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--text-secondary)"><span style="width:56px;height:56px;border:1px solid var(--border-default);border-radius:14px;display:flex;align-items:center;justify-content:center"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/mail.svg) center/24px 24px no-repeat"></span></span><span style="font:var(--type-caption)">Mail</span></span>
+            <span style="width:64px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--text-secondary)"><span style="width:56px;height:56px;border:1px solid var(--border-default);border-radius:14px;display:flex;align-items:center;justify-content:center"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/notes.svg) center/24px 24px no-repeat"></span></span><span style="font:var(--type-caption)">Ghi chú</span></span>
+          </div>
+          <div style="display:flex;flex-direction:column;padding:0 16px">
+            <span style="display:flex;align-items:center;justify-content:space-between;height:44px;border-bottom:1px solid var(--border-subtle);font:var(--type-body)">Sao chép<span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/copy.svg) center/24px 24px no-repeat"></span></span>
+            <span style="display:flex;align-items:center;justify-content:space-between;height:44px;font:var(--type-body)">Lưu vào Tệp<span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/download.svg) center/24px 24px no-repeat"></span></span>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ shareStep1 }}" hint-placeholder-val="{{ false }}">
+        <div data-theme="{{ theme }}" style="position:absolute;left:0;right:0;bottom:0;top:96px;background:var(--bg-tertiary);color:var(--text-primary);border-radius:24px 24px 0 0;overflow:hidden;box-shadow:var(--shadow-float);border-top:var(--float-border);display:flex;flex-direction:column;animation:g-sheet 250ms cubic-bezier(0.2,0,0,1) both">
+          <div style="display:grid;grid-template-columns:72px 1fr 72px;align-items:center;height:52px;background:var(--bg-primary);border-bottom:1px solid var(--border-default)">
+            <button type="button" onClick="{{ onShareCancel }}" style="height:44px;border:none;border-radius:9999px;background:transparent;color:var(--text-primary);font:var(--type-label);cursor:pointer">Huỷ</button>
+            <span style="display:flex;align-items:center;justify-content:center;gap:8px;font:var(--type-headline)"><img src="assets/brand/monsey-icon-dark.svg" width="20" height="20" alt="" style="display:block;flex:none">Monsey</span><span></span>
+          </div>
+          <div style="flex:1;padding:16px;display:flex;flex-direction:column;gap:12px">
+            <span style="font:var(--type-body-small);color:var(--text-secondary)">Mon đọc được 1 khoản từ ảnh này.</span>
+            <div style="display:flex;flex-direction:column;animation:{{ shareAnim }}">
+              <div style="background:var(--bg-primary);border-radius:16px 16px 0 0;overflow:hidden;display:flex;flex-direction:column">
+                <span style="height:36px;display:flex;align-items:center;padding:0 12px;border-bottom:1px dashed var(--border-control);font:var(--type-label);font-weight:500;color:var(--text-secondary)">Ảnh chuyển khoản · 08:40</span>
+                <div style="padding:14px 12px 4px;display:flex;gap:12px">
+                  <span style="width:44px;height:60px;flex:none;border:1px solid var(--border-strong);border-radius:8px;display:flex;flex-direction:column;gap:3px;padding:4px;box-sizing:border-box"><span style="height:7px;background:var(--text-primary)"></span><span style="height:5px;width:80%;background:var(--pattern-dither-50)"></span><span style="height:5px;background:var(--pattern-dither-50)"></span><span style="height:5px;width:60%;background:var(--pattern-dither-25)"></span></span>
+                  <div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font:var(--type-display-l)">−259.000<span style="font:600 0.6em/1 var(--font-mono);margin-left:0.15em">₫</span></span><span style="font:var(--type-body);font-weight:600;margin-top:6px">Chuyển khoản Shopee</span><span style="font:var(--type-body-small);color:var(--text-secondary)">Thanh toán đơn DH8812</span></div>
+                </div>
+                <div style="margin:8px 12px 0;display:flex;flex-direction:column;gap:4px"><span style="font:var(--type-mono-amount);font-weight:400">NGUYEN V*** · ****6789</span><span style="display:flex;align-items:center;gap:6px;font:var(--type-caption);color:var(--text-secondary)"><span style="width:16px;height:16px;background:currentColor;mask:url(assets/icons-line/lock.svg) center/16px 16px no-repeat"></span>Đã ẩn thông tin nhạy cảm trước khi gửi AI</span></div>
+                <div style="display:flex;gap:8px;padding:14px 12px">
+                  <span style="height:36px;padding:0 10px 0 6px;border:1px solid var(--border-control);border-radius:9999px;display:flex;align-items:center;gap:6px;font:var(--type-label)"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons/shopping-bag.svg) center/24px 24px no-repeat"></span>Mua sắm</span>
+                  <span style="height:36px;padding:0 10px 0 6px;border:1px solid var(--border-control);border-radius:9999px;display:flex;align-items:center;gap:6px;font:var(--type-label)"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/credit-card.svg) center/24px 24px no-repeat"></span>Vietcombank</span>
+                  <span style="height:36px;padding:0 10px 0 6px;border:1px solid var(--border-control);border-radius:9999px;display:flex;align-items:center;gap:6px;font:var(--type-label)"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/calendar.svg) center/24px 24px no-repeat"></span>Hôm nay</span>
+                </div>
+              </div>
+              <div style="height:8px;background:conic-gradient(from -45deg at 50% 0,var(--bg-primary) 90deg,transparent 0) 50% 0/12px 8px repeat-x"></div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 16px 16px;background:var(--bg-primary);border-top:1px solid var(--border-strong)">
+            <button type="button" onClick="{{ onShareOpen }}" style="height:52px;border:1px solid var(--border-strong);border-radius:9999px;background:transparent;color:var(--text-primary);font:var(--type-headline);cursor:pointer">Mở Monsey</button>
+            <button type="button" onClick="{{ onShareSave }}" style="height:52px;border:none;border-radius:9999px;background:var(--bg-inverse);color:var(--text-inverse);font:var(--type-headline);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/check.svg) center/24px 24px no-repeat"></span>Lưu</button>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <!-- ============ EXT · SIRI ============ -->
+  <sc-if value="{{ isExtSiri }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;background:#000;color:#fff;position:relative;padding:12px 10px 0">
+      <div onClick="{{ onExtExit }}" style="position:absolute;inset:0;background:repeating-conic-gradient(#141414 0 25%,#000 0 50%) 0 0/4px 4px;cursor:pointer"></div>
+      <div style="position:absolute;left:0;right:0;top:120px;pointer-events:none;display:grid;grid-template-columns:repeat(4,56px);gap:28px 30px;justify-content:center;opacity:.35">
+        <sc-for list="{{ appGrid }}" as="a" hint-placeholder-count="16"><span style="width:56px;height:56px;border:1px solid #767676;border-radius:14px"></span></sc-for>
+      </div>
+      <div data-theme="{{ theme }}" style="position:relative;background:var(--bg-primary);color:var(--text-primary);border:1px solid var(--border-strong);border-radius:24px;overflow:hidden;animation:g-fade 200ms cubic-bezier(0.2,0,0,1) both">
+        <div style="display:flex;align-items:center;gap:10px;padding:12px 12px 0">
+          <img src="assets/brand/monsey-icon-dark.svg" width="28" height="28" alt="" style="display:block;flex:none">
+          <span style="flex:1;font:var(--type-label);font-weight:500;color:var(--text-secondary)">Monsey · Phím tắt</span>
+          <span style="font:var(--type-mono-small);color:var(--text-tertiary)">bây giờ</span>
+        </div>
+        <button type="button" onClick="{{ onSiriOpen }}" style="width:100%;padding:12px;border:none;background:transparent;color:var(--text-primary);text-align:left;display:flex;align-items:center;gap:12px;cursor:pointer">
+          <span style="width:40px;height:40px;flex:none;border:1px solid var(--border-default);border-radius:12px;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons/coffee.svg) center/24px 24px no-repeat"></span></span>
+          <span style="flex:1;display:flex;flex-direction:column;gap:2px">
+            <span style="display:flex;align-items:center;gap:6px;font:var(--type-headline)"><span style="width:20px;height:20px;background:{{ siriIconBg }};mask:url({{ siriIcon }}) center/20px 20px no-repeat"></span>{{ siriTitle }}</span>
+            <span style="font:var(--type-body-small);color:var(--text-secondary)">{{ siriSub }}</span>
+          </span>
+        </button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border-default)">
+          <button type="button" onClick="{{ onSiriUndo }}" style="height:44px;border:none;border-right:1px solid var(--border-default);background:transparent;color:{{ siriUndoInk }};font:var(--type-label);cursor:pointer">{{ siriUndoLabel }}</button>
+          <button type="button" onClick="{{ onSiriOpen }}" style="height:44px;border:none;background:transparent;color:var(--text-primary);font:var(--type-label);cursor:pointer">Mở Monsey</button>
+        </div>
+      </div>
+      <div style="position:relative;margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:16px;padding-bottom:24px">
+        <span style="font:500 22px/30px var(--font-sans);text-align:center;padding:0 24px;text-wrap:balance">“Monsey ghi bánh mì 25 nghìn”</span>
+        <div style="display:flex;gap:3px;align-items:center;height:28px"><sc-for list="{{ siriBars }}" as="b" hint-placeholder-count="16"><span style="width:4px;height:{{ b.h }};background:repeating-linear-gradient(to top,#fff 0 4px,transparent 4px 6px)"></span></sc-for></div>
+        <span style="font:var(--type-caption);color:#999">Siri · Phím tắt “Monsey ghi” · chạm nền để đóng</span>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ EXT · ANDROID ============ -->
+  <sc-if value="{{ isExtAndroid }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;background:#141414;color:#fff;padding:8px 12px 0;gap:12px;overflow-y:auto;scrollbar-width:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 4px 0"><span style="font:var(--type-body-small);font-weight:500">Thứ Năm, 15/10</span><button type="button" onClick="{{ onExtExit }}" style="height:44px;padding:0 12px 0 8px;margin-right:56px;border:1px solid #767676;border-radius:9999px;background:transparent;color:#fff;font:var(--type-label);display:flex;align-items:center;gap:4px;cursor:pointer"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/chevron-up.svg) center/24px 24px no-repeat"></span>Thu gọn</button></div>
+      <div style="height:6px;border-radius:9999px;overflow:hidden;background:#262626;position:relative;margin:0 4px"><span style="position:absolute;left:0;top:0;bottom:0;width:62%;background:#BDBDBD"></span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <span style="height:64px;border-radius:9999px;background:#262626;display:flex;align-items:center;gap:10px;padding:0 12px"><span style="width:24px;height:24px;background:#fff;mask:url(assets/icons-line/cellular-signal-off.svg) center/24px 24px no-repeat"></span><span style="display:flex;flex-direction:column;font:var(--type-label)">Internet<span style="font:var(--type-caption);color:#999">Viettel 4G</span></span></span>
+        <span style="height:64px;border-radius:9999px;background:#262626;display:flex;align-items:center;gap:10px;padding:0 12px"><span style="width:24px;height:24px;background:#fff;mask:url(assets/icons-line/zap.svg) center/24px 24px no-repeat"></span><span style="display:flex;flex-direction:column;font:var(--type-label)">Đèn pin<span style="font:var(--type-caption);color:#999">Tắt</span></span></span>
+        <button type="button" onClick="{{ onTileCamera }}" style="height:64px;border:none;border-radius:9999px;background:#fff;color:#000;display:flex;align-items:center;gap:10px;padding:0 12px;cursor:pointer;text-align:left"><span style="width:24px;height:24px;flex:none;border-radius:9999px;background:#000;color:#fff;font:700 16px/24px var(--font-mono);text-align:center">m</span><span style="display:flex;flex-direction:column;font:var(--type-label)">Ghi Monsey<span style="font:var(--type-caption);color:#525252">Chạm: chụp</span></span></button>
+        <button type="button" onClick="{{ onTileVoice }}" style="height:64px;border:1px solid #fff;border-radius:9999px;background:transparent;color:#fff;display:flex;align-items:center;gap:10px;padding:0 12px;cursor:pointer;text-align:left"><span style="width:24px;height:24px;flex:none;background:currentColor;mask:url(assets/icons-line/mic.svg) center/24px 24px no-repeat"></span><span style="display:flex;flex-direction:column;font:var(--type-label)">Nói với Monsey<span style="font:var(--type-caption);color:#999">Ô thứ hai, tuỳ chọn</span></span></button>
+      </div>
+      <span style="font:var(--type-label);font-weight:500;color:#BDBDBD;padding:8px 4px 0">Thông báo</span>
+      <div data-theme="{{ theme }}" style="background:var(--bg-primary);color:var(--text-primary);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;animation:{{ notifAnim }}">
+        <div style="display:flex;align-items:center;gap:8px;padding:12px 12px 4px">
+          <span style="width:20px;height:20px;flex:none;border-radius:9999px;background:var(--bg-inverse);display:flex;align-items:center;justify-content:center"><span style="width:13px;height:9px;flex:none;background:var(--text-inverse);mask:url(assets/brand/monsey-mark.svg) center/contain no-repeat;-webkit-mask:url(assets/brand/monsey-mark.svg) center/contain no-repeat"></span></span>
+          <span style="font:var(--type-caption);font-weight:600">Monsey</span><span style="font:var(--type-caption);color:var(--text-tertiary)">· Tự động ghi · bây giờ</span>
+          <span style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:var(--type-caption);font-weight:500;color:var(--text-secondary)"><span style="width:6px;height:6px;border-radius:9999px;background:{{ notifDot }};outline:1px solid {{ notifDotEdge }};box-shadow:0 0 var(--led-glow) {{ notifDot }}"></span>{{ notifState }}</span>
+        </div>
+        <button type="button" onClick="{{ onNotifEdit }}" style="padding:4px 12px 12px;border:none;background:transparent;color:var(--text-primary);text-align:left;display:flex;flex-direction:column;gap:4px;cursor:pointer">
+          <span style="font:var(--type-headline);text-wrap:pretty">{{ notifTitle }}</span>
+          <span style="font:var(--type-body-small);color:var(--text-secondary)">{{ notifSub }}</span>
+        </button>
+        <sc-if value="{{ notifActive }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;gap:4px;padding:0 4px 4px">
+            <button type="button" onClick="{{ onNotifOk }}" style="height:44px;padding:0 16px;border:none;border-radius:9999px;background:transparent;color:var(--text-primary);font:var(--type-label);display:flex;align-items:center;gap:6px;cursor:pointer"><span style="width:24px;height:24px;background:var(--positive-signal);mask:url(assets/icons-line/check.svg) center/24px 24px no-repeat"></span>Đúng</button>
+            <button type="button" onClick="{{ onNotifEdit }}" style="height:44px;padding:0 16px;border:none;border-radius:9999px;background:transparent;color:var(--text-primary);font:var(--type-label);display:flex;align-items:center;gap:6px;cursor:pointer"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/edit.svg) center/24px 24px no-repeat"></span>Sửa</button>
+          </div>
+        </sc-if>
+      </div>
+      <div style="background:#262626;border-radius:24px;padding:12px 16px;display:flex;flex-direction:column;gap:2px"><span style="font:var(--type-caption);color:#BDBDBD">Vietcombank · 12:30</span><span style="font:var(--type-body-small)">TK 0071xxx789 −120,000VND. ND: TT QR NHA HANG NGON</span></div>
+      <span style="font:var(--type-caption);color:#999;padding:0 4px 16px">Monsey đọc thông báo ngân hàng (Android, đã cấp quyền) và ghi sẵn. “Đúng” xác nhận, “Sửa” mở thẻ xác nhận.</span>
+    </div>
+  </sc-if>
+
+  <!-- ============ VIEWER ============ -->
+  <sc-if value="{{ isViewer }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;background:#000;color:#fff;animation:g-fade 200ms cubic-bezier(0.2,0,0,1) both">
+      <div style="display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 4px 0 16px"><span style="font:var(--type-label);font-weight:500">Ảnh gốc · chỉ lưu trên máy</span><button type="button" aria-label="Đóng" onClick="{{ onCloseViewer }}" style="width:44px;height:44px;border:none;background:transparent;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;margin-right:60px"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/close.svg) center/24px 24px no-repeat"></span></button></div>
+      <div style="flex:1;display:flex;align-items:center;justify-content:center">
+        <sc-if value="{{ viewerReceipt }}" hint-placeholder-val="{{ true }}">
+          <div style="width:280px;background:#E6E6E6;color:#111;padding:20px 16px 24px;font:400 13px/18px var(--font-mono);display:flex;flex-direction:column;gap:3px">
+            <span style="font:600 18px/22px var(--font-mono);text-align:center">WINMART</span><span style="text-align:center;color:#555;font-size:11px">CN Trần Duy Hưng · 14/10/2026 10:42</span>
+            <span style="border-top:1px dashed #555;margin:8px 0 6px"></span>
+            <span style="display:flex;justify-content:space-between"><span>Sữa tươi TH 1L ×2</span><span>64.000</span></span>
+            <span style="display:flex;justify-content:space-between"><span>Thịt ba chỉ 500g</span><span>92.000</span></span>
+            <span style="display:flex;justify-content:space-between"><span>Rau, củ, trái cây</span><span>156.000</span></span>
+            <span style="display:flex;justify-content:space-between"><span>Nước giặt OMO 3,6kg</span><span>174.000</span></span>
+            <span style="color:#555">… 19 món khác</span>
+            <span style="border-top:1px dashed #555;margin:8px 0 6px"></span>
+            <span style="display:flex;justify-content:space-between;font-weight:600;font-size:15px"><span>TỔNG</span><span>486.000</span></span>
+          </div>
+        </sc-if>
+        <sc-if value="{{ viewerBank }}" hint-placeholder-val="{{ false }}">
+          <div style="width:260px;background:#E6E6E6;color:#111;display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 16px;box-sizing:border-box;font:400 13px/18px var(--font-sans)">
+            <span style="font:600 15px/20px var(--font-sans)">Chuyển tiền thành công</span>
+            <span style="font:600 26px/32px var(--font-mono)">{{ viewerAmount }}</span>
+            <span style="border-top:1px solid #999;width:100%;margin:6px 0"></span>
+            <span style="align-self:stretch;display:flex;justify-content:space-between"><span style="color:#555">Người nhận</span><span>NGUYEN VAN AN</span></span>
+            <span style="align-self:stretch;display:flex;justify-content:space-between"><span style="color:#555">Tài khoản</span><span>0071006789</span></span>
+            <span style="align-self:stretch;display:flex;justify-content:space-between"><span style="color:#555">Thời gian</span><span>14/10 11:48</span></span>
+          </div>
+        </sc-if>
+      </div>
+      <span style="text-align:center;padding:16px;font:var(--type-caption);color:#999">Ảnh trong thẻ hiển thị dạng 1-bit để nhẹ và riêng tư. Ảnh gốc không rời khỏi máy.</span>
+    </div>
+  </sc-if>
+
+  <div style="height:20px;flex:none;display:flex;justify-content:center;align-items:center;background:{{ indicatorBg }}"><span style="width:120px;height:4px;border-radius:9999px;background:{{ statusInk }}"></span></div>
+
+  <!-- ============ DEMO PILL ============ -->
+  <button type="button" onClick="{{ toggleDemo }}" style="position:absolute;top:48px;right:8px;z-index:90;height:44px;padding:0 4px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center">
+    <span style="display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:9999px;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.5);color:#fff;font:600 11px/16px var(--font-mono);letter-spacing:0.1em"><span style="width:6px;height:6px;border-radius:9999px;background:{{ demoDot }}"></span>DEMO</span>
+  </button>
+  <sc-if value="{{ demoOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;top:92px;right:12px;z-index:91;width:272px;background:#000;color:#fff;border:1px solid #767676;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;animation:g-fade 150ms cubic-bezier(0.2,0,0,1) both">
+      <span style="padding:12px 12px 4px;font:var(--type-label);font-weight:500;color:#BDBDBD">Kịch bản</span>
+      <sc-for list="{{ scenarios }}" as="s" hint-placeholder-count="5">
+        <button type="button" onClick="{{ s.onClick }}" style="display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px;border:none;border-top:1px solid #262626;background:{{ s.bg }};color:#fff;text-align:left;cursor:pointer">
+          <span style="width:16px;height:16px;flex:none;border:2px solid #fff;border-radius:9999px;box-sizing:border-box;display:flex;align-items:center;justify-content:center"><span style="width:6px;height:6px;border-radius:9999px;background:{{ s.dot }}"></span></span>
+          <span style="flex:1;display:flex;flex-direction:column"><span style="font:var(--type-label)">{{ s.label }}</span><span style="font:var(--type-caption);color:#999">{{ s.sub }}</span></span>
+        </button>
+      </sc-for>
+      <button type="button" onClick="{{ onFirstStart }}" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:none;border-top:1px solid #767676;background:transparent;color:#fff;text-align:left;cursor:pointer;font:var(--type-label)"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/flag.svg) center/24px 24px no-repeat"></span>Lần đầu dùng (quyền · AI · ghi thử)</button>
+      <span style="padding:12px 12px 4px;font:var(--type-label);font-weight:500;color:#BDBDBD;border-top:1px solid #767676">Điểm vào ngoài app</span>
+      <sc-for list="{{ extEntries }}" as="x" hint-placeholder-count="4">
+        <button type="button" onClick="{{ x.onClick }}" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:none;border-top:1px solid #262626;background:transparent;color:#fff;text-align:left;cursor:pointer;font:var(--type-label)"><span style="width:24px;height:24px;background:currentColor;mask:url({{ x.icon }}) center/24px 24px no-repeat"></span><span style="flex:1">{{ x.label }}</span><span style="font:var(--type-mono-small);color:#999">{{ x.os }}</span></button>
+      </sc-for>
+      <button type="button" onClick="{{ toggleLed }}" style="display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 12px;border:none;border-top:1px solid #767676;background:transparent;color:#fff;font:var(--type-label);cursor:pointer">Chế độ<span style="font:var(--type-mono-small);border:1px solid #fff;border-radius:9999px;padding:2px 10px">{{ ledLabel }}</span></button>
+      <button type="button" onClick="{{ resetDemo }}" style="display:flex;align-items:center;gap:8px;min-height:48px;padding:0 12px;border:none;border-top:1px solid #262626;background:transparent;color:#fff;font:var(--type-label);cursor:pointer"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons-line/reload.svg) center/24px 24px no-repeat"></span>Làm lại từ đầu</button>
+    </div>
+  </sc-if>
+</div>
+<sc-if value="{{ notEmbed }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;font:var(--type-mono-small);color:#525252"><span>CHẠM ⊕ = CHỤP</span><span>GIỮ ⊕ = NÓI (kéo lên khoá · kéo trái huỷ)</span><span>DEMO = ĐỔI KỊCH BẢN</span><a href="03-Ghi Overview.dc.html">Xem tổng quan →</a></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  D() {
+    if (this._d) return this._d;
+    const LINE = new Set(["alert","arrow-left","arrow-right","buildings","calculator","calendar","calendar-month","camera","cellular-signal-off","chart-bar","check","chevron-up","chevron-down","chevron-left","chevron-right","close","cloud-upload","copy","credit-card","dashboard","download","upload","edit","eye","eye-closed","flag","image","keyboard","lock","mail","message","mic","notes","notification","plus","minus","reload","shield","zap","search","trash","user","info-box","sliders","wallet","device-phone"]);
+    const ic = (n) => (LINE.has(n) ? "assets/icons-line/" : "assets/icons/") + n + ".svg";
+    this._d = {
+      ic,
+      CATS: { food: ["Ăn uống", "coffee"], market: ["Đi chợ", "cart"], transport: ["Di chuyển", "car"], shopping: ["Mua sắm", "shopping-bag"], home: ["Gia dụng", "home"], bills: ["Hoá đơn", "reciept"], fun: ["Giải trí", "gamepad"], health: ["Sức khoẻ", "heart"], gift: ["Quà tặng", "gift"], edu: ["Giáo dục", "book-open"], transfer: ["Chuyển khoản", "arrows-horizontal"], income: ["Thu nhập", "coin"], other: ["Khác", "more-horizontal"] },
+      WALLETS: { cash: ["Tiền mặt", "wallet"], vcb: ["Vietcombank", "credit-card"], momo: ["Momo", "device-phone"] },
+      DATES: { today: "Hôm nay", yest: "Hôm qua", d12: "12/10", d11: "11/10" },
+      SCRIPT: "Sáng ăn phở 45, gửi xe 5 nghìn, chiều cà phê với Nam 70k".split(" "),
+      CORR: ["Không,", "55", "nghìn"],
+      RECENT: [
+        { id: "r1", title: "Grab", note: "Từ thông báo Vietcombank", time: "12:04", amount: 82000, cat: "transport" },
+        { id: "r2", title: "Bún chả Hàng Mành", note: "Tiền mặt", time: "11:30", amount: 50000, cat: "food" },
+        { id: "r3", title: "Hoàn tiền Shopee", note: "Momo", time: "09:15", amount: 59000, cat: "income", income: true },
+        { id: "r4", title: "Tiền điện EVN", note: "Vietcombank", time: "Hôm qua", amount: 684000, cat: "bills" },
+        { id: "r5", title: "Xăng Petrolimex", note: "Tiền mặt", time: "Hôm qua", amount: 70000, cat: "transport" },
+      ],
+      MON: [
+        "................", ".....######.....", "...##......##...", "..#..........#..", ".#............#.", ".#............#.", "#..............#", "#..............#",
+        "#..............#", "#..............#", "#..............#", ".#............#.", ".#............#.", "..#..........#..", "...##......##...", ".....######.....",
+      ],
+    };
+    return this._d;
+  }
+  fmt(n) { return String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+  makeCards(source, scenario) {
+    const med = scenario !== "high";
+    if (scenario === "low") return [{ id: "c1", title: "Chuyển khoản tới TRAN T***", note: "Nội dung: “ck”", amount: 200000, cat: "other", wallet: "vcb", date: "today", unsure: {}, question: true, thumb: "bank", masked: "TRAN T*** · ****2231", src: "ảnh", predict: ["gift", "food", "transfer"] }];
+    const sets = {
+      voice: [
+        { id: "c1", title: "Phở Thìn", note: "Bữa sáng", amount: 45000, cat: "food", wallet: "cash", date: "today", unsure: { amount: med }, src: "giọng nói", predict: ["food", "market", "other"] },
+        { id: "c2", title: "Gửi xe", note: "", amount: 5000, cat: "transport", wallet: "cash", date: "today", unsure: {}, src: "giọng nói", predict: ["transport", "other", "home"] },
+        { id: "c3", title: "Highlands Coffee", note: "Với Nam", amount: 70000, cat: "food", wallet: "momo", date: "today", unsure: { wallet: med }, src: "giọng nói", predict: ["food", "fun", "gift"] },
+      ],
+      winmart: [{ id: "c1", title: "WinMart", note: "Hoá đơn 23 món · 10:42", amount: 486000, cat: "market", wallet: "vcb", date: "today", unsure: { category: med }, thumb: "receipt", src: "hoá đơn", predict: ["market", "home", "food"],
+        split: [{ label: "Thực phẩm", amount: 312000, cat: "market", items: "Sữa, thịt, rau củ · 19 món" }, { label: "Gia dụng", amount: 174000, cat: "home", items: "Nước giặt OMO, khăn giấy · 4 món" }] }],
+      bills: [
+        { id: "c1", title: "Chuyển khoản Shopee", note: "Thanh toán đơn DH8812", amount: 259000, cat: "shopping", wallet: "vcb", date: "today", unsure: { category: med }, thumb: "bank", masked: "NGUYEN V*** · ****6789", src: "ẢNH CHUYỂN KHOẢN", predict: ["shopping", "home", "gift"] },
+        { id: "c2", title: "Grab", note: "Chuyến xe 11:48", amount: 82000, cat: "transport", wallet: "vcb", date: "today", unsure: {}, thumb: "bank", dup: "12:04", src: "ẢNH CHUYỂN KHOẢN", predict: ["transport", "food", "other"] },
+      ],
+      item: [{ id: "c1", title: "Áo khoác gió", note: "Nhận diện từ ảnh món đồ", amount: 650000, cat: "shopping", wallet: "cash", date: "today", unsure: { wallet: med, amount: med }, thumb: "item", src: "món đồ", predict: ["shopping", "gift", "other"] }],
+      text: [{ id: "c1", title: "Grab", note: "“" + (this.state && this.state.typed || "grab 82k sáng nay") + "”", amount: 82000, cat: "transport", wallet: "momo", date: "today", unsure: { wallet: med }, src: "tin nhắn", predict: ["transport", "food", "other"] }],
+    };
+    return JSON.parse(JSON.stringify(sets[source] || sets.voice));
+  }
+  base() {
+    return { screen: "home", scenario: "medium", theme: "light", demoOpen: false, spend: 285000, txs: this.D().RECENT.slice(), hl: [], bills: true, pending: [], coach: true,
+      camMode: 0, shots: 0, flash: 0, gallery: false, gallerySel: [0, 1, 2], typing: false, typed: "", vWords: 0, vLocked: false, vHeld: false, noisyFixed: null, noisyOpen: false, dragX: 0, dragY: 0, pressing: false,
+      source: "voice", procStart: 0, cards: [], printKey: 0, sheet: null, splitOpen: {}, correcting: null, saving: false, merged: null, toast: null, fly: false, viewer: null, tick: 0, wave: this.genWave(false) };
+  }
+  initState() {
+    const q = new URLSearchParams(window.location.search);
+    const st = q.get("state");
+    this.still = !!st;
+    this.embed = q.get("embed") === "1";
+    const s = this.base();
+    s.theme = q.get("theme") || "light";
+    const conf = (src, scen) => { s.screen = "confirm"; s.scenario = scen || "medium"; s.source = src; s.cards = this.makeCards(src, s.scenario); s.coach = false; };
+    const allW = this.D().SCRIPT.length;
+    switch (st) {
+      case "home-saved": { const add = this.makeCards("voice", "high").map((c, i) => this.toTx(c, "n" + i)); s.txs = add.concat(s.txs); s.spend = 165000; s.toast = { count: 3, total: 120000, ids: add.map((a) => a.id), left: 6, prev: 285000 }; s.coach = false; break; }
+      case "camera": s.screen = "camera"; break;
+      case "camera-shots": s.screen = "camera"; s.shots = 3; break;
+      case "camera-bill": s.screen = "camera"; s.camMode = 1; break;
+      case "gallery": s.screen = "camera"; s.gallery = true; break;
+      case "typing": s.screen = "camera"; s.typing = true; s.typed = "grab 82k sáng nay"; break;
+      case "voice": s.screen = "voice"; s.vHeld = true; s.vWords = allW; s.dragY = -18; break;
+      case "voice-locked": s.screen = "voice"; s.vLocked = true; s.vWords = allW; break;
+      case "voice-noisy": s.screen = "voice"; s.scenario = "noisy"; s.vLocked = true; s.vWords = allW; s.noisyOpen = true; break;
+      case "processing": s.screen = "processing"; s.tick = 6; break;
+      case "confirm": conf("voice"); break;
+      case "low": conf("voice", "low"); break;
+      case "sheet-cat": conf("voice"); s.sheet = { type: "category", id: "c3" }; break;
+      case "sheet-wallet": conf("voice"); s.sheet = { type: "wallet", id: "c3" }; break;
+      case "correct": conf("voice"); s.cards[0].amount = 55000; s.cards[0].unsure.amount = false; s.correcting = { id: "c1", n: 3 }; break;
+      case "keypad": conf("voice"); s.sheet = { type: "keypad", id: "c1", val: "45000" }; break;
+      case "winmart": conf("winmart"); s.splitOpen = { c1: true }; break;
+      case "bills": conf("bills"); break;
+      case "viewer": conf("winmart"); s.screen = "viewer"; s.viewer = "receipt"; break;
+      case "offline": s.scenario = "offline"; s.pending = [{ id: "p1", source: "voice", label: "Giọng nói · “Sáng ăn phở 45…”", time: "08:42" }]; s.coach = false; break;
+      case "demo": s.demoOpen = true; break;
+      case "first-0": case "first-1": case "first-2": case "first-3": case "first-4": case "first-5": case "first-6": s.screen = "first"; s.fStep = +st.slice(6); s.tutN = s.fStep === 5 ? 2 : 0; break;
+      case "ext-lock": s.screen = "ext-lock"; break;
+      case "ext-share": s.screen = "ext-share"; s.extStep = 0; break;
+      case "ext-share-2": s.screen = "ext-share"; s.extStep = 1; break;
+      case "ext-siri": s.screen = "ext-siri"; break;
+      case "ext-android": s.screen = "ext-android"; break;
+      case "led-home": s.theme = "dark"; break;
+      case "led-confirm": s.theme = "dark"; conf("voice"); break;
+      default: break;
+    }
+    return s;
+  }
+  state = this.initState();
+  componentDidMount() {
+    this.reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    this.timers = [];
+    if (!this.still) this.ticker = setInterval(() => this.onTick(), 83);
+    this.onUp = (e) => this.handleUp(e);
+    this.onMove = (e) => this.handleMove(e);
+  }
+  componentWillUnmount() { clearTimeout(this.autoT); clearInterval(this.ticker); clearInterval(this.toastInt); (this.timers || []).forEach(clearTimeout); this.detach(); }
+  later(fn, ms) { const id = setTimeout(fn, this.reduce ? Math.min(ms, 150) : ms); this.timers.push(id); return id; }
+  genWave(noisy) {
+    return Array.from({ length: 28 }, (_, i) => {
+      const env = 0.3 + 0.7 * Math.sin((i / 27) * Math.PI);
+      let n = Math.max(1, Math.round(10 * env * (0.25 + Math.random() * 0.75)));
+      if (noisy && Math.random() < 0.3) n = Math.max(n, 6 + Math.round(Math.random() * 4));
+      return n;
+    });
+  }
+  onTick() {
+    const s = this.state;
+    const up = {};
+    if (s.screen === "voice") {
+      up.wave = this.genWave(s.scenario === "noisy");
+      if (s.tick % 3 === 0 && s.vWords < this.D().SCRIPT.length) up.vWords = s.vWords + 1;
+      if (s.scenario === "noisy" && s.vWords >= 4 && s.noisyFixed == null && !s.noisyOpen) up.noisyOpen = true;
+    }
+    if (s.correcting && s.correcting.n < 3 && s.tick % 3 === 0) {
+      const n = s.correcting.n + 1;
+      up.correcting = { ...s.correcting, n };
+      if (n === 3) {
+        up.cards = s.cards.map((c) => (c.id === s.correcting.id ? { ...c, amount: 55000, unsure: { ...c.unsure, amount: false } } : c));
+        this.later(() => this.setState({ correcting: null }), 1100);
+      }
+    }
+    if (s.screen === "voice" || s.screen === "processing" || (s.correcting && s.correcting.n < 3)) { up.tick = s.tick + 1; this.setState(up); }
+  }
+  detach() { window.removeEventListener("pointerup", this.onUp); window.removeEventListener("pointermove", this.onMove); window.removeEventListener("pointercancel", this.onUp); }
+  plusDown(e) {
+    e.preventDefault();
+    this.start = { x: e.clientX, y: e.clientY };
+    this.holding = false;
+    this.setState({ pressing: true });
+    this.holdT = setTimeout(() => { this.holding = true; this.openVoice("hold"); }, 350);
+    window.addEventListener("pointerup", this.onUp);
+    window.addEventListener("pointercancel", this.onUp);
+    window.addEventListener("pointermove", this.onMove);
+  }
+  handleMove(e) {
+    if (!this.holding || this.state.screen !== "voice" || this.state.vLocked) return;
+    const dx = Math.min(0, e.clientX - this.start.x), dy = Math.min(0, e.clientY - this.start.y);
+    if (dy < -70) { this.detach(); this.holding = false; this.setState({ vLocked: true, vHeld: false, dragX: 0, dragY: 0 }); return; }
+    if (dx < -90) { this.detach(); this.holding = false; this.cancelVoice(); return; }
+    this.setState({ dragX: Math.max(dx, -90), dragY: Math.max(dy, -70) });
+  }
+  handleUp() {
+    this.detach();
+    clearTimeout(this.holdT);
+    this.setState({ pressing: false });
+    if (!this.holding) { this.openCamera(); return; }
+    this.holding = false;
+    if (this.state.screen === "voice" && !this.state.vLocked) this.sendVoice();
+  }
+  openCamera() { this.setState({ screen: "camera", shots: 0, camMode: 0, gallery: false, typing: false, coach: false, demoOpen: false }); }
+  openVoice(via) { this.setState({ screen: "voice", vWords: 0, vLocked: via === "mic", vHeld: via === "hold", noisyFixed: null, noisyOpen: false, dragX: 0, dragY: 0, coach: false, demoOpen: false }); }
+  cancelVoice() { this.setState({ screen: "home", vHeld: false, vLocked: false, dragX: 0, dragY: 0 }); }
+  sendVoice() { this.capture("voice"); }
+  capture(source) {
+    const s = this.state;
+    if (s.scenario === "offline") {
+      const labels = { voice: "Giọng nói · “Sáng ăn phở 45…”", winmart: "Ảnh hoá đơn · 1 ảnh", bills: "Ảnh chuyển khoản · 2 ảnh", item: "Ảnh món đồ", text: "Tin nhắn · “" + (s.typed || "grab 82k sáng nay") + "”" };
+      const icons = { voice: "mic", winmart: "reciept", bills: "image", item: "camera", text: "keyboard" };
+      this.setState({ screen: "home", pending: [{ id: "p" + Date.now(), source, label: labels[source], time: "08:42", icon: icons[source] }].concat(s.pending), gallery: false, typing: false, vHeld: false, vLocked: false });
+      return;
+    }
+    this.process(source, false);
+  }
+  process(source, forceConfirm) {
+    const tok = (this.procTok = (this.procTok || 0) + 1);
+    this.setState({ screen: "processing", source, tick: 0, gallery: false, typing: false, vHeld: false, vLocked: false, procStart: Date.now() });
+    this.later(() => {
+      if (tok !== this.procTok || this.state.screen !== "processing") return;
+      const scen = forceConfirm && this.state.scenario !== "low" ? "medium" : this.state.scenario === "noisy" || this.state.scenario === "offline" ? "medium" : this.state.scenario;
+      const cards = this.makeCards(source, scen);
+      if (scen === "high") { this.commit(cards); return; }
+      this.setState({ screen: "confirm", cards, printKey: this.state.printKey + 1, splitOpen: {}, merged: null, sheet: null, correcting: null, saving: false });
+    }, 1200);
+  }
+  toTx(c, id) {
+    const W = this.D().WALLETS;
+    return { id, title: c.title, note: [c.note, W[c.wallet] ? W[c.wallet][0] : ""].filter(Boolean).join(" · "), time: "08:42", amount: c.amount, cat: c.cat };
+  }
+  commit(cards) {
+    const s = this.state;
+    const stamp = Date.now();
+    const add = cards.map((c, i) => this.toTx(c, "n" + stamp + i));
+    const total = cards.reduce((a, c) => a + c.amount, 0);
+    clearInterval(this.toastInt);
+    this.setState({ screen: "home", txs: add.concat(s.txs), hl: add.map((a) => a.id), spend: s.spend - total, toast: { count: cards.length, total, ids: add.map((a) => a.id), left: 10, prev: s.spend }, cards: [], sheet: null, saving: false, fly: false });
+    this.later(() => this.setState({ hl: [] }), 1600);
+    this.toastInt = setInterval(() => {
+      const t = this.state.toast;
+      if (!t) { clearInterval(this.toastInt); return; }
+      if (t.left <= 1) { clearInterval(this.toastInt); this.setState({ toast: null }); return; }
+      this.setState({ toast: { ...t, left: t.left - 1 } });
+    }, 500);
+  }
+  saveAll() {
+    const cards = this.state.cards;
+    if (!cards.length || cards.some((c) => c.question)) return;
+    this.setState({ saving: true });
+    this.later(() => {
+      this.setState({ screen: "home", fly: true });
+      this.later(() => this.commit(cards), 420);
+    }, 300);
+  }
+  undo() {
+    const t = this.state.toast;
+    if (!t) return;
+    clearInterval(this.toastInt);
+    this.setState({ txs: this.state.txs.filter((x) => !t.ids.includes(x.id)), spend: t.prev, toast: null, hl: [] });
+  }
+  firstNext() { const n = (this.state.fStep || 0) + 1; this.setState({ fStep: n, tutN: 0, tutHold: false }); }
+  tutDown(e) {
+    e.preventDefault();
+    this.setState({ tutHold: true, tutN: 0 });
+    clearInterval(this.tutInt);
+    this.tutInt = setInterval(() => { const n = this.state.tutN + 1; this.setState({ tutN: Math.min(n, 2), tick: this.state.tick + 1 }); if (n >= 2) clearInterval(this.tutInt); }, 400);
+  }
+  tutUp() {
+    if (!this.state.tutHold) return;
+    clearInterval(this.tutInt);
+    this.setState({ tutHold: false });
+    if (this.state.tutN >= 1) this.later(() => this.setState({ fStep: 6 }), 300);
+  }
+  openExt(k) { this.setState({ screen: "ext-" + k, extStep: 0, siriUndone: false, notifDone: null, demoOpen: false, coach: false }); }
+  extCard(k) {
+    const C = {
+      siri: { id: "c1", title: "Bánh mì", note: "Siri · “bánh mì 25 nghìn”", amount: 25000, cat: "food", wallet: "cash", date: "today", unsure: {}, src: "siri", predict: ["food", "market", "other"] },
+      android: { id: "c1", title: "Nhà hàng Ngon", note: "Từ thông báo Vietcombank · 12:30", amount: 120000, cat: "food", wallet: "vcb", date: "today", unsure: { category: true }, src: "thông báo ngân hàng", predict: ["food", "fun", "gift"] },
+    };
+    return k === "share" ? this.makeCards("bills", "high").slice(0, 1) : [JSON.parse(JSON.stringify(C[k]))];
+  }
+  toConfirm(source, cards) { this.setState({ screen: "confirm", source, cards, printKey: this.state.printKey + 1, splitOpen: {}, merged: null, sheet: null, correcting: null, saving: false }); }
+  setScenario(k) {
+    const s = this.state;
+    const resolve = s.scenario === "offline" && k !== "offline" && s.pending.length;
+    this.setState({ scenario: k, demoOpen: false });
+    if (resolve) {
+      const p = s.pending[s.pending.length - 1];
+      this.setState({ pending: s.pending.slice(0, -1) });
+      this.later(() => this.process(p.source, true), 400);
+    }
+  }
+  updCard(id, patch) { this.setState({ cards: this.state.cards.map((c) => (c.id === id ? { ...c, ...patch, unsure: { ...c.unsure, ...(patch.unsure || {}) } } : c)) }); }
+  removeCard(id) {
+    const cards = this.state.cards.filter((c) => c.id !== id);
+    this.setState({ cards });
+    if (!cards.length) this.setState({ screen: "home" });
+  }
+  digits(str, h) { return str.split("").map((ch) => { const d = /\d/.test(ch), dong = ch === "₫"; return { digit: d, plain: !d, ch, y: d ? -(+ch * h) + "px" : "0px", ff: dong ? "var(--font-mono)" : "inherit", fs: dong ? "0.6em" : "inherit", fw: dong ? "600" : "inherit", al: dong ? "center" : "auto" }; }); }
+  monCells(frame, mood, ink) {
+    const rows = this.D().MON.map((r) => r.split(""));
+    const set = (r, c) => { if (rows[r] && rows[r][c] !== undefined) rows[r][c] = "#"; };
+    if (mood === "think") {
+      const o = frame ? 1 : 0;
+      [[5, 5 + o], [5, 6 + o], [6, 5 + o], [6, 6 + o], [5, 10 + o], [5, 11 + o], [6, 10 + o], [6, 11 + o]].forEach(([r, c]) => set(r - 1, c));
+      [[10, 7], [10, 8]].forEach(([r, c]) => set(r, c));
+    } else {
+      [[5, 4], [5, 5], [6, 4], [6, 5], [5, 10], [5, 11], [6, 10], [6, 11]].forEach(([r, c]) => set(r, c));
+      [[9, 5], [10, 6], [10, 7], [10, 8], [10, 9], [9, 10]].forEach(([r, c]) => set(r, c));
+    }
+    return rows.flat().map((p) => ({ bg: p === "#" ? ink : "transparent" }));
+  }
+  renderVals() {
+    const s = this.state, D = this.D(), ic = D.ic, fmt = (n) => this.fmt(n);
+    const dark = s.theme === "dark";
+    const blackUI = s.screen === "camera" || s.screen === "voice" || s.screen === "viewer" || s.screen === "ext-lock" || s.screen === "ext-siri" || s.screen === "ext-share";
+    const andr = s.screen === "ext-android";
+    const anim = (normal) => (this.still ? "none" : this.reduce ? "g-fade 150ms ease both" : normal);
+    const scen = [
+      ["high", "Tin cậy cao", "Tự lưu · chỉ hiện toast"], ["medium", "Tin cậy vừa", "Thẻ xác nhận, chỗ ? cần xem"], ["low", "Tin cậy thấp", "Mon hỏi 1 câu"],
+      ["offline", "Mất mạng", "Đưa vào hàng chờ"], ["noisy", "Giọng nói ồn", "Từ chưa rõ gạch vàng"],
+    ];
+    const CAT = (k) => D.CATS[k] || D.CATS.other;
+    const v = {
+      theme: s.theme, notEmbed: !this.embed, pagePad: this.embed ? "0" : "32px 16px", pageMinH: this.embed ? "0" : "100vh",
+      isHome: s.screen === "home", isCamera: s.screen === "camera", isVoice: s.screen === "voice", isProcessing: s.screen === "processing", isConfirm: s.screen === "confirm", isViewer: s.screen === "viewer",
+      statusBg: andr ? "#141414" : s.screen === "voice" ? "#262626" : blackUI ? "#000" : "var(--bg-primary)", statusInk: blackUI || andr ? "#fff" : "var(--text-primary)", indicatorBg: andr ? "#141414" : s.screen === "voice" ? "#000" : blackUI ? "#000" : "var(--bg-primary)",
+      isFirst: s.screen === "first", isPrimer: s.screen === "first" && (s.fStep || 0) < 4, isConsent: s.fStep === 4, isTutorial: s.fStep === 5, isSuccess: s.fStep === 6,
+      firstDots: Array.from({ length: 6 }, (_, i) => ({ w: i === Math.min(s.fStep || 0, 5) ? "24px" : "8px", bg: i <= (s.fStep || 0) ? "var(--text-primary)" : "var(--border-default)" })),
+      onFirstStart: () => { clearInterval(this.toastInt); this.setState({ ...this.base(), theme: s.theme, scenario: s.scenario, screen: "first", fStep: 0, consent: { rec: false, improve: false } }); },
+      onFirstSkip: () => ((s.fStep || 0) >= 5 ? this.setState({ screen: "home", fStep: 0, coach: true }) : this.setState({ fStep: (s.fStep || 0) < 4 ? 4 : 5 })),
+      showSkip: (s.fStep || 0) < 6,
+      primer: [
+        { icon: "assets/icons/mic.svg", kicker: "Quyền 1/4 · Micro", title: "Nói là ghi", body: "Giữ ⊕ và nói “phở 45, gửi xe 5 nghìn”. Mon chỉ nghe khi bạn đang giữ nút.", cta: "Cho phép micro" },
+        { icon: "assets/icons/camera.svg", kicker: "Quyền 2/4 · Camera", title: "Chụp hoá đơn, bill", body: "Một tấm ảnh thay cho cả chục dòng gõ tay. Ảnh gốc chỉ lưu trên máy.", cta: "Cho phép camera" },
+        { icon: "assets/icons/image.svg", kicker: "Quyền 3/4 · Ảnh", title: "Tự phát hiện bill chuyển khoản", body: "Mon chỉ đọc ảnh chụp màn hình — không xem ảnh cá nhân khác của bạn.", cta: "Cho phép truy cập ảnh" },
+        { icon: "assets/icons/notification.svg", kicker: "Quyền 4/4 · Thông báo ngân hàng", title: "Ghi sẵn từ thông báo", body: "Khi ngân hàng báo biến động số dư, Mon ghi sẵn để bạn chỉ cần bấm “Đúng”.", cta: "Cho phép đọc thông báo", android: true },
+      ][Math.min(s.fStep || 0, 3)],
+      onPrimerAllow: () => this.firstNext(), onPrimerLater: () => this.firstNext(),
+      consentFacts: [
+        { icon: "assets/icons-line/cloud-upload.svg", title: "Gửi tới AI", body: "Chữ chuyển từ giọng nói, ảnh hoá đơn và bill bạn chọn — chỉ để tạo giao dịch." },
+        { icon: "assets/icons-line/mic.svg", title: "Không lưu ghi âm", body: "Bản ghi âm bị xoá ngay sau khi chuyển thành chữ, trừ khi bạn bật bên dưới." },
+        { icon: "assets/icons-line/eye-closed.svg", title: "Che thông tin nhạy cảm", body: "Tên người nhận, số tài khoản, số thẻ được che trên máy trước khi gửi." },
+      ],
+      consentToggles: [
+        { k: "mask", label: "Tự che thông tin nhạy cảm", sub: "Luôn bật", on: true, locked: true },
+        { k: "rec", label: "Lưu bản ghi âm", sub: "Để nghe lại khi sửa giao dịch", on: !!(s.consent && s.consent.rec) },
+        { k: "improve", label: "Giúp Mon đọc chính xác hơn", sub: "Dùng dữ liệu đã ẩn danh", on: !!(s.consent && s.consent.improve) },
+      ].map((t) => ({ ...t, cursor: t.locked ? "default" : "pointer", track: t.on ? "var(--bg-inverse)" : "var(--bg-primary)", knob: t.on ? "var(--bg-primary)" : "var(--text-primary)", justify: t.on ? "flex-end" : "flex-start", onClick: t.locked ? undefined : () => this.setState({ consent: { ...(s.consent || {}), [t.k]: !t.on } }) })),
+      onConsent: () => this.firstNext(), onConsentLater: () => this.setState({ screen: "home", fStep: 0, coach: true }),
+      onProcCancel: () => { this.procTok = (this.procTok || 0) + 1; this.setState({ screen: "home" }); },
+      onExtExit: () => this.setState({ screen: "home", extStep: 0 }),
+      tutMon: this.monCells(s.tutHold ? Math.floor(s.tick / 4) % 2 : 0, s.tutHold ? "think" : "happy", "var(--text-primary)"),
+      tutTranscript: ["", "Trà sữa", "Trà sữa 35k"][s.tutN || 0],
+      tutWave: Array.from({ length: 20 }, (_, i) => ({ h: (s.tutHold ? 1 + Math.round(5 * Math.sin((i / 19) * Math.PI) * (0.4 + Math.random() * 0.6)) : 1) * 6 - 2 + "px" })),
+      onTutDown: (e) => this.tutDown(e), onTutUp: () => this.tutUp(),
+      tutBtnBg: s.tutHold ? "var(--bg-inverse-pressed)" : "var(--bg-inverse)", tutRing: s.tutHold ? "var(--info-signal)" : "var(--border-strong)",
+      tutHint: s.tutHold ? "Đang nghe… thả tay khi nói xong" : "Giữ để nói · thả để gửi",
+      confetti: this.still || this.reduce ? [] : Array.from({ length: 24 }, (_, i) => ({ x: ((i * 37) % 100) + "%", s: (i % 3 === 0 ? 8 : 4) + "px", anim: "g-confetti " + (900 + (i % 5) * 180) + "ms steps(12,end) " + (i % 6) * 70 + "ms both" })),
+      successPrint: this.still ? "none" : "g-print 440ms steps(11,end) 100ms both",
+      onFirstDone: () => this.setState({ screen: "home", fStep: 0, coach: true }),
+      isExtLock: s.screen === "ext-lock", isExtShare: s.screen === "ext-share", isExtSiri: s.screen === "ext-siri", isExtAndroid: andr,
+      extEntries: [["lock", "Widget màn hình khoá", "mic", "iOS"], ["share", "Chia sẻ ảnh bill", "upload", "iOS"], ["siri", "Phím tắt Siri", "message", "iOS"], ["android", "Ô cài đặt nhanh + thông báo", "notification", "Android"]].map(([k, label, i, os]) => ({ label, os, icon: "assets/icons/" + i + ".svg", onClick: () => this.openExt(k) })),
+      onLockMic: () => this.openVoice("mic"), onLockOpen: () => this.setState({ screen: "home" }),
+      shareStep0: !s.extStep, shareStep1: s.extStep === 1, shareAnim: this.still ? "none" : "g-print 440ms steps(11,end) 120ms both",
+      onShareMonsey: () => this.setState({ extStep: 1 }), onShareCancel: () => this.setState({ extStep: 0 }),
+      onShareSave: () => this.commit(this.extCard("share")), onShareOpen: () => this.toConfirm("bill1", this.makeCards("bills", "medium").slice(0, 1)),
+      appGrid: Array.from({ length: 16 }, (_, i) => i),
+      siriTitle: s.siriUndone ? "Đã hoàn tác" : "Đã ghi −25.000 ₫ · Ăn uống", siriSub: s.siriUndone ? "Khoản bánh mì 25.000 ₫ đã bị bỏ" : "Bánh mì · Tiền mặt · 08:42",
+      siriIcon: "assets/icons-line/" + (s.siriUndone ? "reload" : "check") + ".svg", siriIconBg: s.siriUndone ? "var(--text-secondary)" : "var(--positive-signal)",
+      siriUndoLabel: s.siriUndone ? "Ghi lại" : "Hoàn tác", siriUndoInk: s.siriUndone ? "var(--text-primary)" : "var(--negative-text)",
+      onSiriUndo: () => this.setState({ siriUndone: !s.siriUndone }), onSiriOpen: () => (s.siriUndone ? this.setState({ screen: "home" }) : this.commit(this.extCard("siri"))),
+      siriBars: [2, 3, 4, 3, 2, 4, 5, 4, 3, 2, 3, 4, 3, 2, 2, 1].map((n) => ({ h: n * 6 - 2 + "px" })),
+      onTileCamera: () => this.openCamera(), onTileVoice: () => this.openVoice("mic"),
+      notifActive: !s.notifDone, notifDot: s.notifDone ? "var(--positive-signal)" : "var(--warning-fill)", notifDotEdge: s.notifDone ? "var(--positive-text)" : "var(--warning-text)", notifState: s.notifDone ? "ĐÃ XÁC NHẬN" : "Chờ xác nhận",
+      notifTitle: s.notifDone ? "Đã xác nhận −120.000 ₫ · Ăn uống" : "Monsey đã ghi −120.000 ₫ từ thông báo Vietcombank",
+      notifSub: s.notifDone ? "Chạm để mở Monsey" : "Ăn uống? · Vietcombank · 12:30 · “TT QR NHA HANG NGON”",
+      notifAnim: this.still ? "none" : "g-fade 200ms steps(4,end) both",
+      onNotifOk: () => { this.setState({ notifDone: true }); this.later(() => this.commit(this.extCard("android")), 600); },
+      onNotifEdit: () => (s.notifDone ? this.setState({ screen: "home" }) : this.toConfirm("notif", this.extCard("android"))),
+      sig3: s.scenario === "offline" ? "transparent" : "currentColor",
+      nums: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      rollT: this.still ? "none" : this.reduce ? "transform 150ms ease" : "transform 400ms steps(8, end)",
+      demoOpen: s.demoOpen, toggleDemo: () => this.setState({ demoOpen: !s.demoOpen }), demoDot: s.scenario === "offline" ? "#FFD60A" : "#3DDC84",
+      scenarios: scen.map(([k, label, sub]) => ({ label, sub, bg: s.scenario === k ? "#262626" : "transparent", dot: s.scenario === k ? "#fff" : "transparent", onClick: () => this.setScenario(k) })),
+      ledLabel: dark ? "LED" : "GIẤY", toggleLed: () => this.setState({ theme: dark ? "light" : "dark" }),
+      resetDemo: () => { clearInterval(this.toastInt); this.setState({ ...this.base(), theme: s.theme, scenario: s.scenario }); },
+    };
+    // home
+    Object.assign(v, {
+      heroDigits: this.digits(fmt(Math.max(0, s.spend)) + "\u00A0₫", 56),
+      budgetLine: "Còn " + fmt(4275000 - (285000 - s.spend)) + " ₫ ngân sách cho 17 ngày",
+      offline: s.scenario === "offline",
+      showBills: s.bills, onBillsNow: () => { this.setState({ bills: false, coach: false }); this.capture("bills"); }, onBillsLater: () => this.setState({ bills: false }),
+      showPending: s.pending.length > 0, pendingTitle: s.pending.length + " khoản đang chờ mạng",
+      pendingRows: s.pending.map((p) => ({ label: p.label, time: p.time, icon: ic(p.icon || "mic") })),
+      rows: s.txs.slice(0, 5 + s.hl.length).map((t) => ({ title: t.title, note: t.note, time: t.time, icon: ic(CAT(t.cat)[1]), amountText: (t.income ? "+" : "−") + fmt(t.amount) + "\u00A0₫", weight: t.income ? 600 : 400, color: t.income ? "var(--positive-text)" : "var(--text-primary)", anim: s.hl.includes(t.id) ? anim("g-hl 1600ms steps(8,end) both") : "none" })),
+      showCoach: s.coach && !s.toast, plusDown: (e) => this.plusDown(e), noMenu: (e) => e.preventDefault(), plusBg: s.pressing ? "var(--bg-inverse-pressed)" : "var(--bg-inverse)",
+      showToast: !!s.toast, toastText: s.toast ? "Đã ghi " + s.toast.count + " khoản · −" + fmt(s.toast.total) + " ₫" : "",
+      toastBlocks: Array.from({ length: 10 }, (_, i) => ({ bg: s.toast && i < s.toast.left ? "var(--text-inverse)" : "rgba(127,127,127,.35)" })), onUndo: () => this.undo(),
+      showFly: s.fly, flyAnim: anim("g-fly 420ms steps(8,end) both"),
+    });
+    // camera
+    const modes = ["Hoá đơn", "Bill/QR", "Món đồ"];
+    const srcByMode = ["winmart", "bills", "item"];
+    Object.assign(v, {
+      modes: modes.map((m, i) => ({ label: m, color: s.camMode === i ? "#fff" : "#999", bd: s.camMode === i ? "2px solid #fff" : "2px solid transparent", onClick: () => this.setState({ camMode: i }) })),
+      camReceipt: s.camMode === 0, camBank: s.camMode === 1, camItem: s.camMode === 2,
+      camHint: ["Đưa cả tờ hoá đơn vào khung", "Bill chuyển khoản hoặc mã VietQR", "Chụp món đồ hoặc giá tiền"][s.camMode],
+      hasShots: s.shots > 0, shotsLabel: s.shots + " ảnh", flash: s.flash > 0 && !this.still,
+      onShutter: () => { this.setState({ shots: s.shots + 1, flash: s.flash + 1, autoAt: Date.now() + 2000 }); this.later(() => this.setState({ flash: 0 }), 220); clearTimeout(this.autoT); this.autoT = setTimeout(() => { if (this.state.screen === "camera" && this.state.shots > 0 && !this.state.gallery && !this.state.typing) this.capture(srcByMode[this.state.camMode]); }, 2000); },
+      autoLabel: "Tự gửi sau 2s · chụp tiếp để thêm",
+      onDoneShots: () => { clearTimeout(this.autoT); this.capture(srcByMode[s.camMode]); },
+      onGallery: () => this.setState({ gallery: true }), closeGallery: () => this.setState({ gallery: false }), gallery: s.gallery,
+      galleryTiles: Array.from({ length: 9 }, (_, i) => { const sel = s.gallerySel.includes(i), bill = i < 3; return { sel, bill, bd: sel ? "2px solid var(--border-strong)" : "1px solid var(--border-default)", checkBg: sel ? "var(--bg-inverse)" : "var(--bg-primary)", head: bill ? "var(--text-primary)" : "var(--pattern-dither-25)", body: bill ? "transparent" : "var(--pattern-dither-50)", onClick: () => this.setState({ gallerySel: sel ? s.gallerySel.filter((x) => x !== i) : s.gallerySel.concat(i) }) }; }),
+      gallerySendLabel: s.gallerySel.length ? "Ghi " + s.gallerySel.length + " ảnh" : "Chọn ảnh",
+      onGallerySend: () => { if (s.gallerySel.length) this.capture("bills"); },
+      typing: s.typing, openTyping: () => this.setState({ typing: true }), closeTyping: () => this.setState({ typing: false }), typed: s.typed, onTyped: (e) => this.setState({ typed: e.target.value }),
+      onTypedSend: () => this.capture("text"),
+      typeChips: ["grab 82k sáng nay", "trả hộ Lan 150k", "hôm qua đổ xăng 70k"].map((l) => ({ label: l, onClick: () => this.setState({ typed: l }) })),
+      onCamMic: () => { clearTimeout(this.autoT); this.openVoice("mic"); }, onCloseCapture: () => { clearTimeout(this.autoT); this.setState({ screen: "home", gallery: false, typing: false, shots: 0 }); },
+    });
+    // voice
+    const noisy = s.scenario === "noisy";
+    Object.assign(v, {
+      voiceStatus: s.vWords >= D.SCRIPT.length ? "Mon đã nghe xong" : "Đang nghe",
+      words: D.SCRIPT.slice(0, s.vWords).map((w, i) => {
+        const flagged = noisy && i === 3;
+        const text = flagged && s.noisyFixed ? s.noisyFixed + "," : w;
+        const un = flagged && !s.noisyFixed;
+        return { text, bd: un ? "3px solid #FFD60A" : "3px solid transparent", color: "#fff", cursor: un ? "pointer" : "default", onClick: un ? () => this.setState({ noisyOpen: true }) : undefined };
+      }),
+      noisyOpen: s.noisyOpen && !s.noisyFixed,
+      noisyChips: ["45k", "4,5k"].map((l) => ({ label: l, bg: "transparent", color: "#fff", onClick: () => this.setState({ noisyFixed: l, noisyOpen: false }) })),
+      wave: s.wave.map((n) => ({ h: n * 6 - 2 + "px" })),
+      vLocked: s.vLocked, vHeld: s.vHeld && !s.vLocked,
+      onVoiceSend: () => this.sendVoice(), onVoiceCancel: () => this.cancelVoice(), onVoiceLock: () => this.setState({ vLocked: true, vHeld: false, dragX: 0, dragY: 0 }),
+      dragX: s.dragX + "px", dragY: s.dragY + "px",
+      cancelInk: s.dragX < -40 ? "#FF5A4F" : "#999", lockInk: s.dragY < -35 ? "#fff" : "#767676",
+    });
+    // processing
+    const elapsed = this.still ? 6 : s.tick;
+    const ink = "var(--text-primary)";
+    Object.assign(v, {
+      monCells: this.monCells(Math.floor(elapsed / 4) % 2, "think", ink),
+      thoughtDots: [0, 1, 2].map((i) => ({ bg: Math.floor(elapsed / 3) % 4 > i ? ink : "transparent" })),
+      procDots: ".".repeat(Math.floor(elapsed / 3) % 4).padEnd(3, "\u00A0"),
+      procBlocks: Array.from({ length: 12 }, (_, i) => ({ bg: i < Math.min(12, Math.round(elapsed * 0.85)) ? "var(--info-signal)" : "transparent" })),
+      procSub: "Mon đang đọc " + ({ voice: "giọng nói · 12 từ", winmart: "1 ảnh hoá đơn", bills: "2 ảnh chuyển khoản", bill1: "1 ảnh chuyển khoản", item: "1 ảnh món đồ", text: "1 câu", notif: "thông báo ngân hàng" }[s.source] || ""),
+    });
+    // confirm
+    const cards = s.cards;
+    const total = cards.reduce((a, c) => a + c.amount, 0);
+    const srcName = { voice: "giọng nói", winmart: "ảnh hoá đơn", bills: "2 ảnh chuyển khoản", bill1: "ảnh chuyển khoản", item: "ảnh món đồ", text: "tin nhắn", notif: "thông báo ngân hàng" }[s.source];
+    const anyUnsure = cards.some((c) => c.unsure.amount || c.unsure.category || c.unsure.wallet || c.unsure.date);
+    Object.assign(v, {
+      monMini: this.monCells(0, "happy", ink),
+      confirmTitle: cards.length > 1 ? "Kiểm tra " + cards.length + " khoản" : "Kiểm tra lại",
+      confirmMsg: cards.some((c) => c.question) ? "Mình chưa rõ khoản này dùng cho việc gì. Chọn một đáp án là xong." : "Mình đọc được " + cards.length + " khoản từ " + srcName + "." + (anyUnsure ? " Chỗ có dấu ? là mình chưa chắc — chạm để sửa." : " Kiểm tra rồi lưu nhé."),
+      hasMerged: !!s.merged, mergedNote: s.merged || "",
+      countLabel: "Tổng " + cards.length + " khoản", totalText: "−" + fmt(total) + "\u00A0₫",
+      saveDisabled: !cards.length || cards.some((c) => c.question), onSaveAll: () => this.saveAll(),
+      saveBg: cards.some((c) => c.question) ? "var(--bg-disabled)" : "var(--bg-inverse)", saveInk: cards.some((c) => c.question) ? "var(--text-disabled)" : "var(--text-inverse)",
+      onCloseConfirm: () => this.setState({ screen: "home", cards: [] }),
+      cards: cards.map((c, i) => {
+        const corr = s.correcting && s.correcting.id === c.id;
+        const chip = (field, label, icon, unsure) => ({ label, icon: ic(icon), unsure: !!unsure, bd: unsure ? "3px solid var(--warning-fill)" : "1px solid var(--border-control)", onClick: () => this.setState({ sheet: { type: field, id: c.id } }) });
+        return {
+          head: "Khoản " + (i + 1) + "/" + cards.length + " · " + c.src,
+          anim: s.saving ? anim("g-collapse 300ms steps(6,end) both") : this.still ? "none" : this.reduce ? "g-fade 150ms ease both" : "g-print 440ms steps(11,end) " + i * 160 + "ms both",
+          onRemove: () => this.removeCard(c.id),
+          dup: !!c.dup, dupText: "Có vẻ trùng với khoản từ thông báo ngân hàng lúc " + c.dup,
+          onMerge: () => { this.removeCard(c.id); this.setState({ merged: "Đã gộp Grab 82.000 ₫ với khoản lúc 12:04 — không ghi trùng." }); },
+          onKeep: () => this.updCard(c.id, { dup: null }),
+          question: !!c.question, qText: "Khoản 200.000 ₫ này là gì?",
+          qChips: [["Ăn uống", "food"], ["Quà tặng", "gift"], ["Khác…", null]].map(([l, k]) => ({ label: l, icon: ic(k ? CAT(k)[1] : "more-horizontal"), onClick: () => (k ? this.updCard(c.id, { cat: k, question: false, title: k === "gift" ? "Quà sinh nhật" : "Ăn uống" }) : this.setState({ sheet: { type: "category", id: c.id } })) })),
+          hasThumb: !!c.thumb, onThumb: () => this.setState({ screen: "viewer", viewer: c.thumb === "bank" ? "bank:" + c.amount : "receipt" }),
+          digits: this.digits(fmt(c.amount) + "\u00A0₫", 44),
+          amountUnsure: !!c.unsure.amount, amountBd: c.unsure.amount ? "3px solid var(--warning-fill)" : "3px solid transparent",
+          onMic: () => this.setState({ correcting: { id: c.id, n: 0 } }), micBg: corr ? "var(--info-fill)" : "transparent", micInk: corr ? "var(--info-on)" : "var(--text-primary)",
+          onKeypad: () => this.setState({ sheet: { type: "keypad", id: c.id, val: String(c.amount) } }),
+          correcting: !!corr, corrText: corr ? D.CORR.slice(0, s.correcting.n).join(" ") : "",
+          title: c.title, note: c.note, hasNote: !!c.note,
+          masked: !!c.masked, maskedText: c.masked || "",
+          chips: c.question ? [] : [chip("category", CAT(c.cat)[0], CAT(c.cat)[1], c.unsure.category), chip("wallet", D.WALLETS[c.wallet][0], D.WALLETS[c.wallet][1], c.unsure.wallet), chip("date", D.DATES[c.date], "calendar", c.unsure.date)],
+          hasSplit: !!c.split, splitOpen: !!s.splitOpen[c.id], splitIcon: ic(s.splitOpen[c.id] ? "chevron-up" : "chevron-down"),
+          onToggleSplit: () => this.setState({ splitOpen: { ...s.splitOpen, [c.id]: !s.splitOpen[c.id] } }),
+          splitRows: (c.split || []).map((p) => ({ label: p.label, amountText: "−" + fmt(p.amount) + " ₫", items: p.items, icon: ic(CAT(p.cat)[1]) })),
+          onSplit: () => { const parts = c.split.map((p, j) => ({ ...c, id: c.id + "s" + j, title: "WinMart · " + p.label, note: p.items, amount: p.amount, cat: p.cat, split: null, unsure: {} })); const idx = s.cards.findIndex((x) => x.id === c.id); const next = s.cards.slice(); next.splice(idx, 1, ...parts); this.setState({ cards: next, printKey: s.printKey + 1 }); },
+        };
+      }),
+    });
+    // sheet
+    const sh = s.sheet, card = sh ? cards.find((c) => c.id === sh.id) : null;
+    let predict = [], all = [], title = "";
+    if (sh && card && sh.type !== "keypad") {
+      const pick = (patch, field) => { this.updCard(card.id, { ...patch, question: false, unsure: { [field]: false } }); this.setState({ sheet: null }); };
+      if (sh.type === "category") {
+        title = "Danh mục";
+        predict = (card.predict || ["food", "shopping", "other"]).map((k) => ({ k, label: CAT(k)[0], icon: ic(CAT(k)[1]), on: card.cat === k && !card.question, onClick: () => pick({ cat: k }, "category") }));
+        all = Object.keys(D.CATS).map((k) => ({ label: D.CATS[k][0], icon: ic(D.CATS[k][1]), on: card.cat === k && !card.question, onClick: () => pick({ cat: k }, "category") }));
+      } else if (sh.type === "wallet") {
+        title = "Ví";
+        const order = card.wallet === "momo" ? ["momo", "cash", "vcb"] : ["cash", "momo", "vcb"];
+        predict = order.map((k) => ({ label: D.WALLETS[k][0], icon: ic(D.WALLETS[k][1]), on: card.wallet === k, onClick: () => pick({ wallet: k }, "wallet") }));
+        all = Object.keys(D.WALLETS).map((k) => ({ label: D.WALLETS[k][0], icon: ic(D.WALLETS[k][1]), on: card.wallet === k, onClick: () => pick({ wallet: k }, "wallet") }));
+      } else {
+        title = "Ngày";
+        predict = ["today", "yest", "d12"].map((k) => ({ label: D.DATES[k], icon: ic("calendar"), on: card.date === k, onClick: () => pick({ date: k }, "date") }));
+        all = Object.keys(D.DATES).map((k) => ({ label: D.DATES[k], icon: ic("calendar"), on: card.date === k, onClick: () => pick({ date: k }, "date") }));
+      }
+      predict = predict.map((o) => ({ ...o, bd: o.on ? "2px solid var(--border-strong)" : "1px solid var(--border-control)", bg: o.on ? "var(--bg-inverse)" : "var(--bg-primary)", ink: o.on ? "var(--text-inverse)" : "var(--text-primary)" }));
+    }
+    const kv = sh && sh.type === "keypad" ? sh.val : "";
+    Object.assign(v, {
+      sheetOpen: !!(sh && card), sheetTitle: sh && sh.type === "keypad" ? "Số tiền" : title, closeSheet: () => this.setState({ sheet: null }),
+      sheetIsList: !!(sh && sh.type !== "keypad"), sheetIsKeypad: !!(sh && sh.type === "keypad"), sheetPredict: predict, sheetAll: all,
+      keypadText: "−" + (kv ? fmt(+kv) : "0"),
+      keys: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "000", "0", "⌫"].map((k) => ({ label: k, onClick: () => { let n = k === "⌫" ? kv.slice(0, -1) : (kv === "0" ? "" : kv) + k; if (n.length > 10) return; this.setState({ sheet: { ...sh, val: n } }); } })),
+      onKeypadDone: () => { if (card) this.updCard(card.id, { amount: +kv || card.amount, unsure: { amount: false } }); this.setState({ sheet: null }); },
+    });
+    // viewer
+    const vw = s.viewer || "";
+    Object.assign(v, {
+      viewerReceipt: vw === "receipt", viewerBank: vw.indexOf("bank") === 0, viewerAmount: vw.indexOf("bank") === 0 ? fmt(+vw.split(":")[1]) + " VND" : "",
+      onCloseViewer: () => this.setState({ screen: "confirm", viewer: null }),
+    });
+    return v;
+  }
+}
+</script>
+</body>
+</html>

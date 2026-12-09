@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="ext-resource-dependency" content="./ui_kits/monsey-full/screen.bundled.html" data-resource-id="screen" />
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="./styles.css">
+<style>body{margin:0;background:#EBEBEB} a{color:#1F5FE0} a:hover{text-decoration-thickness:2px}</style>
+</helmet>
+<div style="padding:64px;display:flex;flex-direction:column;gap:96px;background:#EBEBEB;min-width:max-content;font:var(--type-body);color:#000">
+  <header style="display:flex;flex-direction:column;gap:12px;max-width:900px">
+    <span style="display:flex;align-items:center;gap:8px"><span style="width:23px;height:16px;flex:none;background:#000;mask:url(assets/brand/monsey-mark.svg) center/contain no-repeat;-webkit-mask:url(assets/brand/monsey-mark.svg) center/contain no-repeat"></span><span style="font:400 24px/28px var(--font-pixel)">monsey</span></span>
+    <h1 style="margin:0;font:var(--type-display-xl)">Tất cả màn hình</h1>
+    <p style="margin:0;font:var(--type-body);color:#525252;text-wrap:pretty">{{ count }} màn theo sitemap, mỗi màn là prototype thật — bấm được bên trong từng khung.</p>
+  </header>
+  <sc-for list="{{ groups }}" as="g" hint-placeholder-count="8">
+    <section id="{{ g.id }}" data-screen-label="{{ g.title }}" style="display:flex;flex-direction:column;gap:24px">
+      <div style="display:flex;align-items:baseline;gap:16px;border-top:2px solid #000;padding-top:12px">
+        <span style="font:var(--type-mono-small);color:#767676">{{ g.n }}</span>
+        <h2 style="margin:0;font:var(--type-display-m)">{{ g.title }}</h2>
+        <span style="font:var(--type-body-small);color:#525252">{{ g.desc }}</span>
+      </div>
+      <div style="display:flex;gap:40px;align-items:flex-start">
+        <sc-for list="{{ g.screens }}" as="s" hint-placeholder-count="6">
+          <div id="{{ s.id }}" style="display:flex;flex-direction:column;gap:10px;width:394px;flex:none">
+            <div style="display:flex;align-items:center;gap:8px;min-height:24px">
+              <span style="font:var(--type-mono-small);font-weight:600;background:#000;color:#fff;padding:2px 6px">{{ s.id }}</span>
+              <span style="font:var(--type-label)">{{ s.name }}</span>
+              <span style="font:var(--type-mono-small);color:#767676;margin-left:auto">{{ s.note }}</span>
+            </div>
+            <iframe src="{{ s.src }}" title="{{ s.name }}" loading="lazy" style="width:394px;height:848px;border:none;display:block;background:transparent"></iframe>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const S = (name, r, p, opts = {}) => ({ name, r, p, ...opts });
+    const G = [
+      ["start", "0", "Khởi đầu", "Splash → onboarding → đăng nhập → thiết lập lần đầu", [
+        S("Splash", "splash"), S("Onboarding · Ghi bằng lời", "onboarding", { i: 0 }), S("Onboarding · Hỏi trước khi mua", "onboarding", { i: 1 }), S("Onboarding · Tháp tài sản", "onboarding", { i: 2 }),
+        S("Đăng nhập", "login"), S("Nhập mã OTP", "otp"), S("Thiết lập · Tiền tệ", "setup", { step: 0 }), S("Thiết lập · Ví đầu tiên", "setup", { step: 1 }),
+        S("Thiết lập · Thu nhập", "setup", { step: 2 }), S("Thiết lập · Đồng ý AI", "setup", { step: 3 }), S("Thiết lập · Quyền", "setup", { step: 4 }), S("Thiết lập · Ghi thử", "setup", { step: 5 }),
+      ]],
+      ["capture", "⊕", "Ghi", "Nút giữa tab bar · toàn cục", [
+        S("AI · gõ / nói / ảnh", "capture", { mode: "ai" }), S("AI · lỗi", "capture", { mode: "ai" }, { c: { aiError: true }, note: "Lỗi AI" }), S("AI · hết lượt", "capture", { mode: "ai" }, { c: { aiCount: 30 }, note: "→ Paywall khi gửi" }),
+        S("Hỏi trước khi mua", "capture", { mode: "buy" }), S("Nhập thủ công", "capture", { mode: "manual" }),
+      ]],
+      ["overview", "1", "Tổng quan", "Tab 1", [
+        S("Tổng quan", "home"), S("Tổng quan · mất mạng", "home", {}, { c: { offline: true }, note: "Offline" }), S("Tổng quan · ẩn số dư", "home", {}, { c: { hide: true } }), S("Thông báo", "notifications"),
+        S("Hỏi Monsey", "chat"), S("Sổ giao dịch", "ledger"), S("Sổ giao dịch · lọc", "ledger", { filter: { worth: "Phí" } }), S("Chi tiết giao dịch", "tx", { id: "t7" }),
+        S("Recap tuần", "recap"), S("Hoá đơn pixel", "receipt", { period: "Tuần" }),
+      ]],
+      ["analysis", "2", "Phân tích", "Tab 2", [
+        S("Phân tích", "analysis"), S("Phân tích · Pro", "analysis", {}, { c: { pro: true }, note: "Dự báo mở khoá" }), S("Chi tiết danh mục", "category", { category: "food" }), S("Tổng kết năm", "wrap"), S("Hoá đơn pixel năm", "receipt", { year: true }),
+      ]],
+      ["plan", "3", "Kế hoạch", "Tab 3 · ngân sách, mục tiêu, chờ mua, chi cố định, vay nợ", [
+        S("Ngân sách", "plan", { seg: "budget" }), S("Chi tiết ngân sách", "budget", { category: "shopping" }), S("Tạo ngân sách", "budgetNew"),
+        S("Mục tiêu", "plan", { seg: "goals" }), S("Chi tiết mục tiêu", "goal", { id: "g2" }), S("Tạo mục tiêu", "goalNew"),
+        S("Danh sách chờ mua", "plan", { seg: "wait" }), S("Chi tiết món chờ", "wait", { id: "w2" }),
+        S("Chi cố định", "plan", { seg: "recurring" }), S("Chi tiết khoản", "fixed", { id: "r4" }), S("Gợi ý cắt giảm", "fixedCut"), S("Đã cắt → chuyển tiền", "fixedSaved", { ids: ["r7", "r8"] }), S("Lịch nhắc thanh toán", "fixedRemind"), S("Thêm khoản cố định", "fixedAdd"),
+        S("Sổ vay nợ", "plan", { seg: "debts" }), S("Chi tiết khoản nợ", "debt", { id: "d1" }), S("Thêm khoản vay", "debtNew"), S("Backlog P2", "plan", { seg: "soon" }),
+      ]],
+      ["assets", "4", "Tài sản", "Tab 4", [
+        S("Tháp tài sản", "assets"), S("Tầng Tích luỹ", "tier", { i: 1 }), S("Tầng Tăng trưởng", "tier", { i: 2 }), S("Ví & tài khoản", "wallets"), S("Sửa ví", "wallet", { id: "vcb" }),
+        S("Thêm tài sản", "assetNew"), S("Sổ tiết kiệm", "asset", { id: "a1" }), S("Vàng · giá trực tiếp", "asset", { id: "a2" }), S("Lịch sử tài sản ròng", "networth"), S("Đầy tầng", "fullTier"),
+      ]],
+      ["avatar", "A", "Avatar", "Góc trên · mọi tab", [
+        S("Tài khoản", "profile"), S("Danh mục", "categories"), S("Tự động ghi chép", "autorecord"), S("Monsey Pro", "pro"), S("Cài đặt", "settings"),
+        S("Cài đặt · Giao diện", "settingsPage", { page: "appearance" }), S("Cài đặt · Thông báo", "settingsPage", { page: "notif" }), S("Cài đặt · Bảo mật", "settingsPage", { page: "security" }), S("Cài đặt · AI & quyền riêng tư", "settingsPage", { page: "ai" }), S("Dữ liệu", "data"), S("Trợ giúp & góp ý", "help"),
+      ]],
+      ["led", "◐", "Chế độ LED", "Đảo ngược hoàn toàn · tín hiệu sáng như đèn báo", [
+        S("Tổng quan", "home", {}, { t: "dark" }), S("Phân tích", "analysis", {}, { t: "dark" }), S("Chi cố định", "plan", { seg: "recurring" }, { t: "dark" }), S("Tháp tài sản", "assets", {}, { t: "dark" }), S("Ghi · AI", "capture", { mode: "ai" }, { t: "dark" }), S("Monsey Pro", "pro", {}, { t: "dark" }),
+      ]],
+    ];
+    let count = 0;
+    const groups = G.map(([key, n, title, desc, list], gi) => ({
+      id: "g-" + key, n, title, desc,
+      screens: list.map((s, i) => {
+        count++;
+        const qs = "r=" + s.r + "&p=" + encodeURIComponent(JSON.stringify(s.p || {})) + "&theme=" + (s.t || "light") + "&c=" + encodeURIComponent(JSON.stringify(s.c || {}));
+        return { id: (gi + 1) + String.fromCharCode(97 + (i % 26)) + (i >= 26 ? Math.floor(i / 26) : ""), name: s.name, note: s.note || (s.t === "dark" ? "LED" : ""), src: ((window.__resources && window.__resources.screen) || "ui_kits/monsey-full/screen-standalone.html") + "#" + qs };
+      }),
+    }));
+    return { groups, count };
+  }
+}
+</script>
+<template id="__bundler_thumbnail" data-bg-color="#EBEBEB"><svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg"><rect x="22" y="14" width="22" height="52" fill="#000"/><rect x="49" y="14" width="22" height="52" fill="#000"/><rect x="76" y="14" width="22" height="52" fill="#000"/></svg></template>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!-- @dsCard group="Colors" viewport="700x560" name="Semantic signals" subtitle="Green · Red · Yellow · Blue — text / signal / fill / bg tokens in Paper & LED, contrast computed live, CVD preview" -->
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css">
+<style>body{margin:0;font:var(--type-body)}.m{font:var(--type-mono-small);color:var(--text-secondary)}
+.wrap{display:grid;grid-template-columns:1fr 1fr}.pane{padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg-primary);color:var(--text-primary)}
+.row{display:grid;grid-template-columns:108px 1fr;gap:8px;align-items:center;border-top:1px solid var(--border-default);padding-top:8px}
+.sw{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.s{width:28px;height:28px;border:1px solid var(--border-default);box-sizing:border-box}
+.dot{width:6px;height:6px;display:inline-block}
+.cvd{display:flex;gap:6px;align-items:center;padding:0 14px 12px;font:var(--type-mono-small)}
+.cvd button{font:var(--type-mono-small);border:1px solid var(--border-control);background:var(--bg-primary);padding:4px 8px;cursor:pointer}
+.cvd button[aria-pressed=true]{background:#000;color:#fff}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="deut"><feColorMatrix type="matrix" values="0.367 0.861 -0.228 0 0  0.280 0.673 0.047 0 0  -0.012 0.043 0.969 0 0  0 0 0 1 0"/></filter><filter id="prot"><feColorMatrix type="matrix" values="0.152 1.053 -0.205 0 0  0.115 0.786 0.099 0 0  -0.004 -0.048 1.052 0 0  0 0 0 1 0"/></filter></svg>
+<div class="cvd"><span>Simulate:</span><button aria-pressed="true" data-f="">Normal</button><button data-f="url(#deut)">Deuteranopia</button><button data-f="url(#prot)">Protanopia</button></div>
+<div class="wrap" id="w"><div class="pane" data-theme="light"></div><div class="pane" data-theme="dark"></div></div>
+<script>
+const S=[["positive","Green","+ income · success · under budget · goal/tier reached · savings · Đáng","+18.500.000 ₫","check"],["negative","Red","over budget · negative balance · errors · destructive · Phí","✕ Vượt 120.000 ₫","alert"],["warning","Yellow","budget ≥80% · upcoming charge · trial ending · price up · AI uncertain","▲ Còn 2 ngày","warning-box"],["info","Blue","links · transfers · focus · neutral insight · AI processing","⇄ 2.000.000 ₫","info-box"]];
+const L=([r,g,b])=>[r,g,b].map(v=>v/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+document.querySelectorAll('.pane').forEach(p=>{
+  const tmp=document.createElement('i');p.appendChild(tmp);
+  const res=v=>{tmp.style.color=v;return getComputedStyle(tmp).color.match(/[\d.]+/g).slice(0,3).map(Number)};
+  const bg=res('var(--bg-primary)');const cr=v=>{const a=L(res(v)),b=L(bg);return ((Math.max(a,b)+.05)/(Math.min(a,b)+.05)).toFixed(1)};
+  let h='<div class="m">'+(p.dataset.theme==='dark'?'LED (dark)':'PAPER (light)')+'</div>';
+  S.forEach(([k,n,use,ex,ic])=>{
+    const yellowPaper=k==='warning'&&p.dataset.theme==='light';
+    h+='<div class="row"><div style="display:flex;flex-direction:column;gap:2px"><b style="font:var(--type-label)">'+n+'</b><span class="m" style="white-space:nowrap">--'+k+'-*</span></div><div style="display:flex;flex-direction:column;gap:6px">'+
+    '<div class="sw"><span class="s" style="background:var(--'+k+'-fill)"></span><span class="s" style="background:var(--'+k+'-bg)"></span>'+
+    '<span class="m">text '+(yellowPaper?'— fill only':cr('var(--'+k+'-text)')+':1')+' · signal '+cr('var(--'+k+'-signal)')+':1</span>'+
+    '<span class="dot" style="background:var(--'+k+'-signal);box-shadow:0 0 var(--led-glow) var(--'+k+'-signal)"></span></div>'+
+    '<div class="sw">'+(yellowPaper||k==='warning'?'<span style="background:var(--warning-fill);color:var(--warning-on);font:var(--type-mono-small);font-weight:600;padding:2px 6px">'+ex+'</span>':'<span style="color:var(--'+k+'-text);font:var(--type-mono-amount);font-weight:600">'+ex+'</span>')+
+    '<span style="background:var(--'+k+'-fill);color:var(--'+k+'-on);display:inline-flex"><img src="../assets/icons/'+ic+'.svg" width="24" style="filter:'+(p.dataset.theme==='dark'||k==='warning'?'none':'invert(1)')+'"></span></div>'+
+    '<span class="m" style="text-wrap:pretty">'+use+'</span></div></div>';
+  });
+  tmp.remove();p.innerHTML=h;
+});
+document.querySelectorAll('.cvd button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.cvd button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('w').style.filter=b.dataset.f||'none'});
+</script></body></html>

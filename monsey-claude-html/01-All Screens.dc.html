@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="./styles.css">
+<style>body{margin:0;background:#EBEBEB} a{color:#1F5FE0} a:hover{text-decoration-thickness:2px}</style>
+</helmet>
+<div style="padding:64px;display:flex;flex-direction:column;gap:96px;background:#EBEBEB;min-width:max-content;font:var(--type-body);color:#000">
+  <header style="display:flex;flex-direction:column;gap:12px;max-width:900px">
+    <span style="display:flex;align-items:center;gap:8px"><span style="width:23px;height:16px;flex:none;background:#000;mask:url(assets/brand/monsey-mark.svg) center/contain no-repeat;-webkit-mask:url(assets/brand/monsey-mark.svg) center/contain no-repeat"></span><span style="font:400 24px/28px var(--font-pixel)">monsey</span></span>
+    <h1 style="margin:0;font:var(--type-display-xl)">Tất cả màn hình</h1>
+    <p style="margin:0;font:var(--type-body);color:#525252;text-wrap:pretty">{{ count }} màn theo sitemap, mỗi màn là prototype thật — bấm được bên trong từng khung. Mở bản click-through đầy đủ tại <a href="ui_kits/monsey-full/index.html" target="_blank">ui_kits/monsey-full</a>.</p>
+  </header>
+  <sc-for list="{{ groups }}" as="g" hint-placeholder-count="8">
+    <sc-if value="{{ g.divider }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:8px;padding:48px 0 0;border-top:6px solid #000">
+        <span style="font:var(--type-mono-small);color:#767676">◐ DARK MODE · FREE · FOLLOWS SYSTEM</span>
+        <h1 style="margin:0;font:var(--type-display-xl)">Dark mode</h1>
+        <p style="margin:0;max-width:760px;font:var(--type-body);color:#525252;text-wrap:pretty">Cùng flow với Light ở trên, từng nhóm, cùng thứ tự. Nhóm cuối là lớp LED dành cho Pro.</p>
+      </div>
+    </sc-if>
+    <section id="{{ g.id }}" data-screen-label="{{ g.title }}" style="display:flex;flex-direction:column;gap:24px">
+      <div style="display:flex;align-items:baseline;gap:16px;border-top:2px solid #000;padding-top:12px">
+        <span style="font:var(--type-mono-small);color:#767676">{{ g.n }}</span>
+        <h2 style="margin:0;font:var(--type-display-m)">{{ g.title }}</h2>
+        <span style="font:var(--type-body-small);color:#525252">{{ g.desc }}</span>
+      </div>
+      <div style="display:flex;gap:40px;align-items:flex-start">
+        <sc-for list="{{ g.screens }}" as="s" hint-placeholder-count="6">
+          <div id="{{ s.id }}" style="display:flex;flex-direction:column;gap:10px;width:394px;flex:none">
+            <div style="display:flex;align-items:center;gap:8px;min-height:24px">
+              <span style="font:var(--type-mono-small);font-weight:600;background:#000;color:#fff;padding:2px 6px">{{ s.id }}</span>
+              <span style="font:var(--type-label)">{{ s.name }}</span>
+              <span style="font:var(--type-mono-small);color:#767676;margin-left:auto">{{ s.note }}</span>
+            </div>
+            <iframe src="{{ s.src }}" title="{{ s.name }}" loading="lazy" style="width:394px;height:848px;border:none;display:block;background:transparent"></iframe>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const S = (name, r, p, opts = {}) => ({ name, r, p, ...opts });
+    const G = [
+      ["start", "0", "Khởi đầu", "Splash → onboarding → đăng nhập → thiết lập lần đầu", [
+        S("Splash", "splash"), S("Onboarding · Ghi bằng lời", "onboarding", { i: 0 }), S("Onboarding · Hỏi trước khi mua", "onboarding", { i: 1 }), S("Onboarding · Tháp tài sản", "onboarding", { i: 2 }),
+        S("Đăng nhập", "login"), S("Nhập mã OTP", "otp"), S("Thiết lập · Tiền tệ", "setup", { step: 0 }), S("Thiết lập · Ví đầu tiên", "setup", { step: 1 }),
+        S("Thiết lập · Thu nhập", "setup", { step: 2 }), S("Thiết lập · Đồng ý AI", "setup", { step: 3 }), S("Thiết lập · Quyền", "setup", { step: 4 }), S("Thiết lập · Ghi thử", "setup", { step: 5 }),
+      ]],
+      ["capture", "⊕", "Ghi", "Nút giữa tab bar · toàn cục", [
+        S("Camera · từ ⊕", "capture", { mode: "camera" }, { note: "Chạm ⊕" }), S("AI · giữ ⊕ để nói", "capture", { mode: "ai", voice: true }, { note: "Giữ ⊕" }), S("AI · gõ / nói / ảnh", "capture", { mode: "ai" }), S("AI · lỗi", "capture", { mode: "ai" }, { c: { aiError: true }, note: "Lỗi AI" }), S("AI · hết lượt", "capture", { mode: "ai" }, { c: { aiCount: 30 }, note: "→ Paywall khi gửi" }),
+        S("Hỏi trước khi mua", "capture", { mode: "buy" }), S("Nhập tay", "manual"), S("Nhập tay · đã nhập", "manual", { expr: "45000+20000" }), S("Nhập tay · chuyển ví", "manual", { kind: "transfer", expr: "500000" }),
+      ]],
+      ["overview", "1", "Tổng quan", "Tab 1", [
+        S("Tổng quan", "home"), S("Tổng quan · mất mạng", "home", {}, { c: { offline: true }, note: "Offline" }), S("Tổng quan · ẩn số dư", "home", {}, { c: { hide: true } }), S("Thông báo", "notifications"),
+        S("Hỏi Monsey", "chat"), S("Sổ giao dịch", "ledger"), S("Sổ giao dịch · lọc", "ledger", { filter: { worth: "Phí" } }), S("Chi tiết giao dịch", "tx", { id: "t7" }),
+        S("Recap tuần", "recap"), S("Hoá đơn pixel", "receipt", { period: "Tuần" }),
+      ]],
+      ["analysis", "2", "Phân tích", "Tab 2", [
+        S("Phân tích", "analysis"), S("Phân tích · Pro", "analysis", {}, { c: { pro: true }, note: "Dự báo mở khoá" }), S("Chi tiết danh mục", "category", { category: "food" }), S("Tổng kết năm", "wrap"), S("Hoá đơn pixel năm", "receipt", { year: true }),
+      ]],
+      ["plan", "3", "Kế hoạch", "Tab 3 · ngân sách, mục tiêu, chờ mua, chi cố định, vay nợ", [
+        S("Kế hoạch · hub", "plan"), S("Ngân sách", "plan", { seg: "budget" }), S("Chi tiết ngân sách", "budget", { category: "shopping" }), S("Tạo ngân sách", "budgetNew"),
+        S("Mục tiêu", "plan", { seg: "goals" }), S("Chi tiết mục tiêu", "goal", { id: "g2" }), S("Tạo mục tiêu", "goalNew"),
+        S("Danh sách chờ mua", "plan", { seg: "wait" }), S("Chi tiết món chờ", "wait", { id: "w2" }),
+        S("Chi cố định", "plan", { seg: "recurring" }), S("Chi tiết khoản", "fixed", { id: "r4" }), S("Gợi ý cắt giảm", "fixedCut"), S("Đã cắt → chuyển tiền", "fixedSaved", { ids: ["r7", "r8"] }), S("Lịch nhắc thanh toán", "fixedRemind"), S("Thêm khoản cố định", "fixedAdd"),
+        S("Sổ vay nợ", "plan", { seg: "debts" }), S("Chi tiết khoản nợ", "debt", { id: "d1" }), S("Thêm khoản vay", "debtNew"), S("Backlog P2", "plan", { seg: "soon" }),
+      ]],
+      ["assets", "4", "Tài sản", "Tab 4", [
+        S("Tháp tài sản", "assets"), S("Tầng Tích luỹ", "tier", { i: 1 }), S("Tầng Tăng trưởng", "tier", { i: 2 }), S("Ví & tài khoản", "wallets"), S("Sửa ví", "wallet", { id: "vcb" }),
+        S("Thêm tài sản", "assetNew"), S("Sổ tiết kiệm", "asset", { id: "a1" }), S("Vàng · giá trực tiếp", "asset", { id: "a2" }), S("Lịch sử tài sản ròng", "networth"), S("Đầy tầng", "fullTier"),
+      ]],
+      ["avatar", "A", "Avatar", "Góc trên · mọi tab", [
+        S("Tài khoản", "profile"), S("Danh mục", "categories"), S("Tự động ghi chép", "autorecord"), S("Monsey Pro", "pro"), S("Cài đặt", "settings"),
+        S("Cài đặt · Giao diện", "settingsPage", { page: "appearance" }), S("Cài đặt · Thông báo", "settingsPage", { page: "notif" }), S("Cài đặt · Bảo mật", "settingsPage", { page: "security" }), S("Cài đặt · AI & quyền riêng tư", "settingsPage", { page: "ai" }), S("Dữ liệu", "data"), S("Trợ giúp & góp ý", "help"),
+      ]],
+      ["led", "✦", "LED · Pro", "Lớp Pro trên Dark: số ma trận điểm phát sáng, đèn báo, tháp phát sáng", [
+        S("Home · LED", "home", {}, { t: "dark", c: { pro: true, led: true } }), S("Phân tích · LED", "analysis", {}, { t: "dark", c: { pro: true, led: true } }), S("Tài sản · LED", "assets", {}, { t: "dark", c: { pro: true, led: true } }), S("Nhập tay · LED", "manual", { expr: "45000" }, { t: "dark", c: { pro: true, led: true } }), S("Cài đặt · Giao diện", "settingsPage", { page: "appearance" }, { t: "dark", c: { pro: true, led: true } }),
+      ]],
+    ];
+    /* Dark mode mirrors the Light flow group-for-group (same screens, same order); LED · Pro stays last. */
+    const LIGHT = G.filter((g) => g[0] !== "led");
+    const LED = G.filter((g) => g[0] === "led");
+    const DARK = LIGHT.map(([key, n, title, desc, list]) => ["d-" + key, n, title + " · Dark", desc, list.map((x) => ({ ...x, t: "dark", note: x.note ? x.note + " · Dark" : "Dark" }))]);
+    const ALL = [...LIGHT, ...DARK, ...LED];
+    let count = 0;
+    const groups = ALL.map(([key, n, title, desc, list], gi) => ({
+      id: "g-" + key, n, title, desc, dark: key.startsWith("d-") || key === "led", divider: key === "d-start",
+      screens: list.map((s, i) => {
+        count++;
+        const qs = "r=" + s.r + "&p=" + encodeURIComponent(JSON.stringify(s.p || {})) + "&theme=" + (s.t || "light") + "&c=" + encodeURIComponent(JSON.stringify({ ...(s.c || {}), ...(s.t ? { theme: s.t } : {}) }));
+        return { id: (gi + 1) + String.fromCharCode(97 + (i % 26)) + (i >= 26 ? Math.floor(i / 26) : ""), name: s.name, note: s.note || (s.c && s.c.led ? "LED" : s.t === "dark" ? "Dark" : ""), src: "ui_kits/monsey-full/screen.html?" + qs };
+      }),
+    }));
+    return { groups, count };
+  }
+}
+</script>
+</body>
+</html>

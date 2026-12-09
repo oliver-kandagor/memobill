@@ -1,0 +1,40 @@
+<!-- @dsCard group="Components" viewport="700x760" name="Money" subtitle="Amount, transaction rows & grouped list, balance header, stat cards" -->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<script src="../../_dev/ds-loader.js"></script>
+</head><body style="background:var(--bg-primary)">
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+MonseyReady(["components/money/Amount.jsx","components/money/TransactionRow.jsx","components/money/TransactionList.jsx","components/money/BalanceHeader.jsx","components/money/StatCard.jsx"]).then((NS) => {
+  const { Amount, TransactionRow, TransactionList, BalanceHeader, StatCard } = NS;
+  const Cap = ({ children }) => <div style={{ font: "var(--type-mono-small)", color: "var(--text-tertiary)", marginTop: 4 }}>{children}</div>;
+  const Pane = ({ theme, children }) => <div data-theme={theme} style={{ background: "var(--bg-primary)", color: "var(--text-primary)", padding: 16, display: "flex", flexDirection: "column", gap: 12, flex: 1, minWidth: 0, border: "1px solid var(--border-default)" }}>{children}</div>;
+  const Both = ({ render }) => <div style={{ display: "flex" }}><Pane theme="light">{render("light")}</Pane><Pane theme="dark">{render("dark")}</Pane></div>;
+
+  const App = () => {
+    const [h, setH] = React.useState(false);
+    const [b, setB] = React.useState(12864000);
+    return <Both render={(t) => <>
+      <div style={{ margin: "-16px -16px 0" }}><BalanceHeader balance={b} income={18500000} expense={5636000} onPrev={() => setB(b - 1250000)} hidden={h} onToggleHidden={() => setH(!h)} /></div>
+      <div style={{ margin: "0 -16px", borderTop: "1px solid var(--border-default)" }}>
+        <TransactionRow category="food" title="Phở Thìn" note="Bữa sáng" wallet="Tiền mặt" time="08:42" amount={65000} />
+        <TransactionRow category="income" title="Lương tháng 10" kind="income" wallet="VCB" time="09:00" amount={18500000} />
+        <TransactionRow kind="transfer" title="Sang Tiết kiệm" note="VCB → Quỹ du lịch" time="10:15" amount={2000000} />
+        <TransactionRow category="shopping" title="Steam" wallet="Wise" currency="USD" amount={19.99} attachment time="21:04" />
+        <TransactionRow category="bills" title="Tiền điện T10" wallet="MoMo" amount={684000} swipeable revealed time="Kéo ←" />
+      </div>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+        <StatCard label="Chi TB / ngày" value={<Amount value={187000} />} delta="−8% so với T9" trend="down" />
+        <StatCard inverse label="Tiết kiệm" value={<Amount value={7228000} />} delta="+12%" trend="up" />
+      </div>
+    </>} />;
+  };
+  ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+});
+</script>
+</body></html>

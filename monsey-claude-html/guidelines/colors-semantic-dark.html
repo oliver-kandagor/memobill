@@ -1,0 +1,15 @@
+<!-- @dsCard group="Colors" viewport="700x300" name="Semantic tokens — dark" subtitle="True inversion of light; ratios computed against bg/primary" -->
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css">
+<style>body{padding:16px;margin:0;font:var(--type-body)} .m{font:var(--type-mono-small);color:var(--text-secondary)} .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.t{display:flex;align-items:center;gap:8px;font:var(--type-mono-small);color:var(--text-primary)}.s{width:32px;height:32px;flex:none;border:1px solid var(--border-default)}</style></head><body data-theme="dark" style="background:var(--bg-primary)">
+<div class="g" id="g"></div>
+<script>
+const toks=['bg-primary','bg-secondary','bg-tertiary','bg-inverse','text-primary','text-secondary','text-tertiary','text-inverse','text-disabled','border-default','border-control','border-strong','overlay','chart-ink','chart-track'];
+const cs=getComputedStyle(document.body);
+const rgb=s=>{const m=s.match(/[\d.]+/g).map(Number);return m};
+const tmp=document.createElement('div');document.body.appendChild(tmp);
+const res=v=>{tmp.style.color=v;return getComputedStyle(tmp).color};
+const L=([r,g,b])=>[r,g,b].map(v=>v/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+const bg=rgb(res('var(--bg-primary)'));
+document.getElementById('g').innerHTML=toks.map(t=>{const c=res('var(--'+t+')');const v=rgb(c);const r=(Math.max(L(v),L(bg))+.05)/(Math.min(L(v),L(bg))+.05);const show=t.startsWith('text')||t.startsWith('border')||t==='chart-ink';return '<div class="t"><span class="s" style="background:var(--'+t+')"></span><span>'+t+'<br><span style="color:var(--text-secondary)">'+(show?r.toFixed(2)+':1':'surface')+'</span></span></div>'}).join('');
+tmp.remove();
+</script></body></html>

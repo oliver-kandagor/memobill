@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./styles.css">
+<style>body{margin:0;background:var(--bg-primary);color:var(--text-primary)} a{color:var(--text-primary);text-underline-offset:3px} a:hover{text-decoration-thickness:2px}</style>
+</helmet>
+<div style="background:var(--bg-primary);color:var(--text-primary);min-height:100vh;font:var(--type-body)">
+<div style="max-width:1400px;margin:0 auto;padding:0 24px 96px;display:flex;flex-direction:column;gap:72px">
+
+<header data-screen-label="00 Paywall and offers" style="display:flex;flex-direction:column;gap:24px;padding-top:48px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--border-strong);padding-bottom:12px">
+    <a href="00-Design System.dc.html" style="text-decoration:none;font:400 24px/28px var(--font-pixel)">monsey</a>
+    <span style="font:var(--type-mono-small);color:var(--text-secondary)">PAYWALL · OFFERS · v1.8 · 10/2026</span>
+  </div>
+  <h1 style="margin:0;font:var(--type-display-xl);letter-spacing:var(--ls-display-xl);text-wrap:balance">Ask at the right moment.<br>Never fake the urgency.</h1>
+  <p style="margin:0;max-width:740px;font:var(--type-body);color:var(--text-secondary);text-wrap:pretty">One main paywall, inset contextual sheets, and five offers placed along the journey. No ads and no fake timers on any of them. The only countdown is the welcome offer's real 48-hour window, stored the first time it's shown.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <sc-for list="{{ prices }}" as="p" hint-placeholder-count="3"><span style="display:inline-flex;align-items:baseline;gap:8px;height:36px;padding:0 14px;border-radius:9999px;background:var(--bg-secondary);font:500 14px/36px var(--font-sans)">{{ p.l }} <b style="font:600 14px/36px var(--font-mono)">{{ p.v }}</b></span></sc-for>
+  </div>
+</header>
+
+<section id="journey" data-screen-label="01 Journey" style="display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;align-items:baseline;gap:16px;border-top:2px solid var(--border-strong);padding-top:12px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">01</span><h2 style="margin:0;font:var(--type-display-m)">Journey</h2></div>
+  <div style="position:relative;display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:16px;overflow-x:auto;padding-bottom:6px">
+    <sc-for list="{{ journey }}" as="j" hint-placeholder-count="5">
+      <div style="display:flex;flex-direction:column;gap:10px;min-width:200px">
+        <div style="display:flex;align-items:center;gap:8px"><span style="width:12px;height:12px;flex:none;background:var(--text-primary)"></span><span style="flex:1;height:2px;background:var(--border-control)"></span></div>
+        <span style="font:var(--type-mono-small);color:var(--text-tertiary)">{{ j.when }}</span>
+        <span style="font:600 17px/22px var(--font-sans)">{{ j.stage }}</span>
+        <sc-for list="{{ j.items }}" as="it" hint-placeholder-count="2"><a href="#{{ it.id }}" style="display:flex;gap:8px;font:var(--type-body-small);text-decoration:none;text-wrap:pretty"><span style="color:var(--text-tertiary)">→</span>{{ it.t }}</a></sc-for>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+  <section id="{{ g.id }}" data-screen-label="{{ g.label }}" style="display:flex;flex-direction:column;gap:24px">
+    <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:2px solid var(--border-strong);padding-top:12px"><span style="font:var(--type-mono-small);color:var(--text-tertiary)">{{ g.n }}</span><h2 style="margin:0;font:var(--type-display-m)">{{ g.title }}</h2><span style="font:var(--type-body-small);color:var(--text-secondary)">{{ g.sub }}</span></div>
+    <div style="display:flex;gap:18px;overflow-x:auto;padding-bottom:6px;align-items:flex-start">
+      <sc-for list="{{ g.frames }}" as="f" hint-placeholder-count="4">
+        <div id="{{ f.id }}" style="display:flex;flex-direction:column;gap:8px;width:230px;flex:none">
+          <span style="font:600 14px/18px var(--font-sans)">{{ f.name }}</span>
+          <img src="{{ f.img }}" alt="{{ f.name }}" width="230" height="493" style="display:block;width:230px;height:493px;border:1px solid var(--border-strong);border-radius:18px">
+          <span style="font:var(--type-body-small);color:var(--text-secondary);text-wrap:pretty">{{ f.note }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+</sc-for>
+
+<footer style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--border-default);padding-top:16px;font:var(--type-mono-small);color:var(--text-tertiary)">
+  <span>ui_kits/monsey-full/Offers.jsx · pro.jsx · Shell.jsx (gate)</span>
+  <a href="00-Design System.dc.html">← Design System</a>
+</footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const P = "assets/offers/";
+    const prices = [["Yearly", "199,000 ₫ · 14 days free"], ["Monthly", "49,000 ₫"], ["Lifetime", "990,000 ₫"]].map(([l, v]) => ({ l, v }));
+    const F = (id, name, img, note) => ({ id, name, img: P + img, note });
+    const groups = [
+      { id: "paywall", label: "02 Main paywall", n: "02", title: "Main paywall", sub: "After the first logged transaction in onboarding, and from Settings → Monsey Pro", frames: [
+        F("pw-open", "0–2 s", "paywall-0s.png", "✕ is hidden for the first ~2 s, then fades in top-left. Mon with pixel glasses is the hero."),
+        F("pw-main", "Default", "paywall.png", "“Know where you'll end every month.” · 3 outcome benefits · trial timeline Today / Day 12 / Day 14 · Yearly preselected (Best value) · Monthly · black “Start 14-day free trial” · payment methods · Continue with Free · Restore · Terms · Privacy."),
+        F("pw-personal", "Personalized", "paywall-personal.png", "Headline variant from usage: “You logged 23 times this week. See the full picture.”"),
+        F("pw-more", "More options", "paywall-more.png", "“More options” reveals Lifetime 990,000 ₫. CTA copy follows the selected plan."),
+      ] },
+      { id: "contextual", label: "03 Contextual", n: "03", title: "Contextual Pro sheets", sub: "Inset, same language · from the moment that needs Pro", frames: [
+        F("ctx-ai", "Out of AI logs", "ctx-out-of-ai.png", "Two equal options side by side: “Watch ad (+5 logs)” and “Go Pro”. Not now."),
+        F("ctx-ways", "Ways to save", "ctx-ways.png", "“You could save 8,700,000 ₫/year. Pro is 199,000 ₫.” Trial CTA plus “Unlock 1 suggestion with an ad”."),
+        F("ctx-lock", "Locked forecast", "ctx-forecast.png", "Dithered preview + pixel lock + one value line; tapping opens the sheet. Same pattern for history and the Growth tier."),
+        F("ctx-recap", "Monthly recap card", "ctx-recap.png", "Home smart stack: “You saved 3.2M in October — see next month's forecast with Pro.”"),
+      ] },
+      { id: "offers", label: "04 Offers", n: "04", title: "Offers", sub: "Placed along the lifecycle", frames: [
+        F("of-welcome", "Welcome offer", "offer-welcome.png", "Day 3 / day 10 for users who never trialled. 40% off the first year (119,000 ₫). Real 48-hour countdown, persisted on first show."),
+        F("of-note", "Trial ending · notification", "offer-trial-note.png", "2 days before the trial ends: “Monsey logged 46 transactions and found 2 subscriptions to cut.”"),
+        F("of-summary", "Trial ending · summary", "offer-trial-end.png", "Tapping the notification opens what Pro did: transactions logged, subscriptions to cut, saved this month."),
+        F("of-retention", "Retention", "offer-retention.png", "When auto-renew is turned off in Settings: “Stay for 50% off the next 3 months.” Declining keeps auto-renew off — no extra hoops."),
+        F("of-winback", "Win-back", "offer-winback.png", "Lapsed subscribers: “Welcome back — 50% off for 3 months.” 24,500 ₫/month, then 49,000 ₫."),
+        F("of-referral", "Referral", "offer-referral.png", "Settings → Invite friends: “Give 1 month of Pro, get 1 month” when a friend logs their first transaction."),
+      ] },
+    ];
+    const T = (id, t) => ({ id, t });
+    const journey = [
+      { when: "Day 0", stage: "Onboarding", items: [T("pw-main", "First transaction logged → main paywall"), T("pw-open", "✕ after 2 s · Continue with Free")] },
+      { when: "Day 1 →", stage: "Contextual", items: [T("ctx-ai", "Out of AI logs"), T("ctx-lock", "Locked forecast / history / Growth"), T("ctx-ways", "Ways to save"), T("ctx-recap", "Monthly recap card")] },
+      { when: "Day 3 · Day 10", stage: "Welcome offer", items: [T("of-welcome", "Non-trial users · 40% off · real 48 h")] },
+      { when: "Trial day 12", stage: "Trial end", items: [T("of-note", "Value notification"), T("of-summary", "Summary sheet")] },
+      { when: "Renew off · lapsed", stage: "Retention → win-back", items: [T("of-retention", "50% off next 3 months"), T("of-winback", "Welcome back · 50% off"), T("of-referral", "Referral any time")] },
+    ];
+    return { prices, groups, journey };
+  }
+}
+</script>
+</body>
+</html>

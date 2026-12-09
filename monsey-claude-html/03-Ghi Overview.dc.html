@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="./styles.css">
+<style>body{margin:0;background:#EBEBEB} a{color:#1F5FE0} a:hover{text-decoration-thickness:2px}</style>
+</helmet>
+<div style="padding:64px;display:flex;flex-direction:column;gap:88px;background:#EBEBEB;min-width:max-content;font:var(--type-body);color:#000">
+  <header style="display:flex;flex-direction:column;gap:12px;max-width:960px">
+    <span style="display:flex;align-items:center;gap:8px"><span style="width:23px;height:16px;flex:none;background:#000;mask:url(assets/brand/monsey-mark.svg) center/contain no-repeat;-webkit-mask:url(assets/brand/monsey-mark.svg) center/contain no-repeat"></span><span style="font:400 24px/28px var(--font-pixel)">monsey</span></span>
+    <h1 style="margin:0;font:var(--type-display-xl)">⊕ Ghi — tổng quan luồng</h1>
+    <p style="margin:0;font:var(--type-body);color:#525252;text-wrap:pretty">Mục tiêu: &gt;80% giao dịch ghi không cần gõ, &lt;5 giây mỗi lần. Mỗi khung dưới đây là prototype thật ở đúng trạng thái — bấm được. Chạy toàn luồng tại <a href="02-Ghi Prototype.dc.html" target="_blank">02-Ghi Prototype</a>.</p>
+    <div style="display:flex;gap:24px;flex-wrap:wrap;font:var(--type-mono-small);color:#525252;margin-top:8px">
+      <span>NỘI DUNG SỐ: steps()</span><span>KHUNG / SHEET: cubic-bezier(0.2,0,0,1)</span><span>REDUCE MOTION: fade 150ms</span><span>MÀU = TRẠNG THÁI · luôn kèm dấu / icon</span>
+    </div>
+  </header>
+  <section id="manual" data-screen-label="Nhập tay · before / after" style="display:flex;flex-direction:column;gap:24px">
+    <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:2px solid #000;padding-top:12px"><span style="font:var(--type-mono-small);color:#767676">⌨</span><h2 style="margin:0;font:var(--type-display-m)">Nhập tay — gọn và nhanh</h2><span style="font:var(--type-body-small);color:#525252">Khoản chi thường 45.000 ₫ · đếm từ lúc màn mở</span></div>
+    <div style="display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap">
+      <div style="display:flex;flex-direction:column;gap:12px;flex:none;width:296px">
+        <div style="display:flex;align-items:center;gap:8px"><span style="font:var(--type-mono-small);font-weight:600;background:#000;color:#fff;padding:2px 8px;border-radius:9999px">M1</span><span style="font:var(--type-headline)">Trước</span></div>
+        <img src="assets/nav-before/manual.png" alt="Nhập tay trước: công tắc −/+ tròn, hàng nhãn–giá trị có mũi tên, ô ghi chú có khung, hàng Lặp lại có công tắc" width="296" height="634" style="display:block;width:296px;height:634px;object-fit:cover;object-position:top left;border:2px solid #000;box-sizing:border-box">
+        <div style="display:flex;align-items:baseline;gap:10px"><span style="font:400 40px/1 var(--font-pixel)">5</span><span style="font:var(--type-body-small);color:#525252">chạm · 4 · 5 · 000 · Xong · Lưu giao dịch</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;gap:8px;font:var(--type-body-small);color:#141414;text-wrap:pretty"><span style="width:6px;height:6px;flex:none;border-radius:9999px;background:#000;margin-top:7px"></span><span>Ba kiểu trường: hàng nhãn/giá trị có mũi tên, ô ghi chú có khung, hàng công tắc.</span></div>
+          <div style="display:flex;gap:8px;font:var(--type-body-small);color:#141414;text-wrap:pretty"><span style="width:6px;height:6px;flex:none;border-radius:9999px;background:#000;margin-top:7px"></span><span>Công tắc −/+ nặng hơn con số; chip “Chuyển giữa ví” đứng lẻ loi.</span></div>
+          <div style="display:flex;gap:8px;font:var(--type-body-small);color:#141414;text-wrap:pretty"><span style="width:6px;height:6px;flex:none;border-radius:9999px;background:#000;margin-top:7px"></span><span>Không có nút Lưu khi bàn phím mở — phải bấm Xong trước. Bàn phím che các trường.</span></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;flex:none;width:296px">
+        <div style="display:flex;align-items:center;gap:8px"><span style="font:var(--type-mono-small);font-weight:600;background:#000;color:#fff;padding:2px 8px;border-radius:9999px">M2</span><span style="font:var(--type-headline)">Sau · bấm được</span></div>
+        <div style="width:296px;height:634px;overflow:hidden;border:2px solid #000;box-sizing:border-box"><iframe src="ui_kits/monsey-full/screen.html?r=manual&amp;p=%7B%22expr%22%3A%2245000%22%7D" title="Nhập tay sau" loading="lazy" style="width:394px;height:848px;border:none;display:block;transform:scale(0.746);transform-origin:0 0"></iframe></div>
+        <div style="display:flex;align-items:baseline;gap:10px"><span style="font:400 40px/1 var(--font-pixel)">4</span><span style="font:var(--type-body-small);color:#525252">chạm · 4 · 5 · 000 · →</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;gap:8px;font:var(--type-body-small);color:#141414;text-wrap:pretty"><span style="width:6px;height:6px;flex:none;border-radius:9999px;background:#000;margin-top:7px"></span><span>Một dòng “Tiền mặt / Ăn uống” điền sẵn cạnh nút → đen — chỉ chạm khi đoán sai. Ngày và lặp lại là hai viên nổi ở trên.</span></div>
+          <div style="display:flex;gap:8px;font:var(--type-body-small);color:#141414;text-wrap:pretty"><span style="width:6px;height:6px;flex:none;border-radius:9999px;background:#000;margin-top:7px"></span><span>Chi · Thu · Chuyển nằm trong sheet danh mục; khoản thu hiện “+” xanh, chuyển ví hiện “⇄” xanh dương.</span></div>
+          <div style="display:flex;gap:8px;font:var(--type-body-small);color:#141414;text-wrap:pretty"><span style="width:6px;height:6px;flex:none;border-radius:9999px;background:#000;margin-top:7px"></span><span>Bàn phím số 3×4 không khung, luôn hiện. Chạm “Thêm ghi chú” → ô nhập tại chỗ; chạm số tiền → quay lại bàn phím số.</span></div>
+          <div style="display:flex;gap:8px;font:var(--type-body-small);color:#141414;text-wrap:pretty"><span style="width:6px;height:6px;flex:none;border-radius:9999px;background:#000;margin-top:7px"></span><span>Ảnh, ghi chú giọng nói và chuyển ví gom vào “⋯”. Mọi lựa chọn mở dạng sheet nổi bo 32, nền sau mờ.</span></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;flex:none;width:296px">
+        <div style="display:flex;align-items:center;gap:8px"><span style="font:var(--type-mono-small);font-weight:600;background:#000;color:#fff;padding:2px 8px;border-radius:9999px">M3</span><span style="font:var(--type-headline)">Chuyển giữa ví</span></div>
+        <div style="width:296px;height:634px;overflow:hidden;border:2px solid #000;box-sizing:border-box"><iframe src="ui_kits/monsey-full/screen.html?r=manual&amp;p=%7B%22kind%22%3A%22transfer%22%2C%22expr%22%3A%22500000%22%7D" title="Nhập tay chuyển ví" loading="lazy" style="width:394px;height:848px;border:none;display:block;transform:scale(0.746);transform-origin:0 0"></iframe></div>
+        <div style="display:flex;gap:8px;font:var(--type-body-small);color:#141414;text-wrap:pretty"><span style="width:6px;height:6px;flex:none;border-radius:9999px;background:#000;margin-top:7px"></span><span>Dòng chọn biến thành “Tiền mặt → Vietcombank”; số chuyển xanh dương với “⇄”; danh mục ẩn đi.</span></div>
+      </div>
+    </div>
+  </section>
+  <section id="shape" data-screen-label="Before / after" style="display:flex;flex-direction:column;gap:24px">
+    <div style="display:flex;align-items:baseline;gap:16px;border-top:2px solid #000;padding-top:12px"><span style="font:var(--type-mono-small);color:#767676">◑</span><h2 style="margin:0;font:var(--type-display-m)">Trước / sau — vỏ mềm, lõi pixel</h2><span style="font:var(--type-body-small);color:#525252">Màu, vai trò chữ và chuyển động giữ nguyên</span></div>
+    <div style="display:flex;gap:40px;align-items:flex-start">
+      <div style="display:flex;flex-direction:column;gap:12px;flex:none"><div style="display:flex;align-items:center;gap:8px"><span style="font:var(--type-mono-small);font-weight:600;background:#000;color:#fff;padding:2px 8px;border-radius:9999px">A1</span><span style="font:var(--type-headline)">Trang chủ · trước</span></div><div data-screen-label="Before · Home" style="width:390px;height:844px;flex:none;position:relative;overflow:hidden;background:var(--bg-primary);color:var(--text-primary);border:2px solid #000;box-sizing:border-box;display:flex;flex-direction:column;font:var(--type-body)">
+      <div style="height:44px;flex:none;display:flex;align-items:center;padding:0 24px;font:var(--type-mono-small);font-weight:600">9:41</div>
+      <div style="flex:1;min-height:0;overflow:hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 16px"><span style="font:400 24px/28px var(--font-pixel)">monsey</span><span style="width:32px;height:32px;margin-right:72px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border-strong);font:var(--type-label)">N</span></div>
+        <div style="padding:8px 16px 20px;display:flex;flex-direction:column;gap:6px"><span style="font:var(--type-mono-small);letter-spacing:0.12em;color:var(--text-secondary)">HÔM NAY ĐƯỢC TIÊU</span><span style="font:var(--type-display-xl);letter-spacing:var(--ls-display-xl)">285.000<span style="font:600 0.6em/1 var(--font-mono);margin-left:0.15em">₫</span></span><span style="font:var(--type-body-small);color:var(--text-secondary)">Còn 4.560.000 ₫ cho 16 ngày</span></div>
+        <div style="margin:0 16px 20px;border:1px solid var(--border-strong);display:flex;flex-direction:column"><div style="display:flex;gap:12px;padding:12px"><span style="width:36px;height:56px;flex:none;border:1px solid var(--border-strong);background:var(--pattern-dither-25)"></span><span style="width:36px;height:56px;flex:none;border:1px solid var(--border-strong);background:var(--pattern-dither-50)"></span><div style="display:flex;flex-direction:column;gap:2px"><span style="font:var(--type-headline)">Phát hiện 2 bill mới</span><span style="font:var(--type-body-small);color:var(--text-secondary)">2 ảnh chuyển khoản chụp sau lần mở app trước · Shopee, Grab</span></div></div><div style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border-default)"><span style="height:44px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border-default);font:var(--type-label)">Để sau</span><span style="height:44px;display:flex;align-items:center;justify-content:center;background:var(--bg-inverse);color:var(--text-inverse);font:var(--type-label)">Ghi luôn</span></div></div>
+        <div style="padding:0 16px 8px"><span style="font:var(--type-mono-small);letter-spacing:0.12em;color:var(--text-secondary)">GẦN ĐÂY</span></div>
+        <div style="border-top:1px solid var(--border-default)"><div style="display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 16px;box-sizing:border-box;border-bottom:1px solid var(--border-subtle)"><span style="width:40px;height:40px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border-default);box-sizing:border-box"><span style="width:24px;height:24px;flex:none;background:currentColor;mask:url(assets/icons/coffee.svg) center/24px 24px no-repeat"></span></span><span style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font:var(--type-body);font-weight:500">Cà phê Highlands</span><span style="font:var(--type-body-small);color:var(--text-secondary)">Với Lan</span></span><span style="display:flex;flex-direction:column;align-items:flex-end"><span style="font:var(--type-mono-amount)">−45.000 ₫</span><span style="font:var(--type-mono-small);color:var(--text-tertiary)">08:12</span></span></div><div style="display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 16px;box-sizing:border-box;border-bottom:1px solid var(--border-subtle)"><span style="width:40px;height:40px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border-default);box-sizing:border-box"><span style="width:24px;height:24px;flex:none;background:currentColor;mask:url(assets/icons/car.svg) center/24px 24px no-repeat"></span></span><span style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font:var(--type-body);font-weight:500">Grab</span><span style="font:var(--type-body-small);color:var(--text-secondary)">Đi làm</span></span><span style="display:flex;flex-direction:column;align-items:flex-end"><span style="font:var(--type-mono-amount)">−82.000 ₫</span><span style="font:var(--type-mono-small);color:var(--text-tertiary)">07:40</span></span></div><div style="display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 16px;box-sizing:border-box;border-bottom:1px solid var(--border-subtle)"><span style="width:40px;height:40px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border-default);box-sizing:border-box"><span style="width:24px;height:24px;flex:none;background:currentColor;mask:url(assets/icons/shopping-bag.svg) center/24px 24px no-repeat"></span></span><span style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font:var(--type-body);font-weight:500">Shopee</span><span style="font:var(--type-body-small);color:var(--text-secondary)">Tai nghe</span></span><span style="display:flex;flex-direction:column;align-items:flex-end"><span style="font:var(--type-mono-amount)">−259.000 ₫</span><span style="font:var(--type-mono-small);color:var(--text-tertiary)">Hôm qua</span></span></div><div style="display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 16px;box-sizing:border-box;border-bottom:1px solid var(--border-subtle)"><span style="width:40px;height:40px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border-default);box-sizing:border-box"><span style="width:24px;height:24px;flex:none;background:currentColor;mask:url(assets/icons/coin.svg) center/24px 24px no-repeat"></span></span><span style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font:var(--type-body);font-weight:500">Lương tháng 10</span><span style="font:var(--type-body-small);color:var(--text-secondary)">Công ty</span></span><span style="display:flex;flex-direction:column;align-items:flex-end"><span style="font:var(--type-mono-amount)">+18.500.000 ₫</span><span style="font:var(--type-mono-small);color:var(--text-tertiary)">Hôm qua</span></span></div></div>
+      </div>
+      <div style="height:72px;flex:none;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--border-default);background:var(--bg-primary)">
+        <span style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-top:2px solid var(--border-strong);margin-top:-1px"><span style="width:24px;height:24px;background:var(--text-primary);display:flex;align-items:center;justify-content:center"><span style="width:24px;height:24px;background:var(--bg-primary);mask:url(assets/icons/dashboard.svg) center/24px 24px no-repeat"></span></span><span style="font:var(--type-caption);font-weight:600">Tổng quan</span></span>
+        <span style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--text-secondary)"><span style="width:24px;height:24px;flex:none;background:currentColor;mask:url(assets/icons/chart-bar.svg) center/24px 24px no-repeat"></span><span style="font:var(--type-caption)">Phân tích</span></span>
+        <span style="display:flex;flex-direction:column;align-items:center;gap:4px"><span style="width:64px;height:64px;margin-top:-22px;background:var(--bg-inverse);color:var(--text-inverse);box-shadow:0 0 0 4px var(--bg-primary);display:flex;align-items:center;justify-content:center"><span style="width:24px;height:24px;background:currentColor;mask:url(assets/icons/plus.svg) center/24px 24px no-repeat;transform:scale(1.33)"></span></span><span style="font:var(--type-caption);font-weight:600">Ghi</span></span>
+        <span style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--text-secondary)"><span style="width:24px;height:24px;flex:none;background:currentColor;mask:url(assets/icons/calendar-month.svg) center/24px 24px no-repeat"></span><span style="font:var(--type-caption)">Kế hoạch</span></span><span style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--text-secondary)"><span style="width:24px;height:24px;flex:none;background:currentColor;mask:url(assets/icons/buildings.svg) center/24px 24px no-repeat"></span><span style="font:var(--type-caption)">Tài sản</span></span>
+      </div>
+      <div style="height:20px;flex:none;display:flex;justify-content:center;align-items:center"><span style="width:120px;height:4px;background:var(--text-primary)"></span></div>
+    </div><div style="display:flex;flex-direction:column;gap:6px;max-width:390px"><div style="display:flex;gap:8px;font:var(--type-body-small);color:#141414;text-wrap:pretty"><span style="width:6px;height:6px;flex:none;border-radius:9999px;background:#000;margin-top:7px"></span><span>Mọi thứ vuông: avatar, thẻ, ⊕, tab bar dính đáy với viền trên.</span></div><div style="display:flex;gap:8px;font:var(--type-body-small);color:#141414;text-wrap:pretty"><span style="width:6px;height:6px;flex:none;border-radius:9999px;background:#000;margin-top:7px"></span><span>Icon giao diện pixel 2px; nhãn IN HOA Mono ở khắp nơi.</span></div></div></div>
+      <div style="display:flex;flex-direction:column;gap:12px;flex:none"><div style="display:flex;align-items:center;gap:8px"><span style="font:var(--type-mono-small);font-weight:600;background:#000;color:#fff;padding:2px 8px;border-radius:9999px">A2</span><span style="font:var(--type-headline)">Trang chủ · sau</span></div><iframe src="02-Ghi Prototype.dc.html?embed=1&amp;state=home" title="Trang chủ sau" loading="lazy" style="width:390px;height:844px;border:none;display:block;background:transparent"></iframe><div style="display:flex;flex-direction:column;gap:6px;max-width:390px"><div style="display:flex;gap:8px;font:var(--type-body-small);color:#141414;text-wrap:pretty"><span style="width:6px;height:6px;flex:none;border-radius:9999px;background:#000;margin-top:7px"></span><span>Avatar tròn, chữ cái Geist trên nền xám nhạt. Thẻ bill bo 16, ô danh mục bo 12.</span></div><div style="display:flex;gap:8px;font:var(--type-body-small);color:#141414;text-wrap:pretty"><span style="width:6px;height:6px;flex:none;border-radius:9999px;background:#000;margin-top:7px"></span><span>Tab bar thành viên thuốc nổi với bóng mềm (Giấy) / viền 1px (LED); ⊕ tròn, chỉ báo tab đang chọn là viên 56×32.</span></div><div style="display:flex;gap:8px;font:var(--type-body-small);color:#141414;text-wrap:pretty"><span style="width:6px;height:6px;flex:none;border-radius:9999px;background:#000;margin-top:7px"></span><span>Icon giao diện nét 1,5px đầu tròn; icon danh mục vẫn pixel. “HÔM NAY ĐƯỢC TIÊU” giữ IN HOA Mono — nhãn số liệu; “Gần đây” về sentence case.</span></div></div></div>
+      <div style="display:flex;flex-direction:column;gap:12px;flex:none"><div style="display:flex;align-items:center;gap:8px"><span style="font:var(--type-mono-small);font-weight:600;background:#000;color:#fff;padding:2px 8px;border-radius:9999px">B1</span><span style="font:var(--type-headline)">Thẻ xác nhận · trước</span></div><div data-screen-label="Before · Confirm card" style="width:390px;flex:none;background:var(--bg-tertiary);color:var(--text-primary);border:2px solid #000;box-sizing:border-box;padding:16px;display:flex;flex-direction:column;gap:16px;font:var(--type-body)">
+      <div style="display:flex;gap:12px;align-items:flex-start"><span style="width:32px;height:32px;flex:none;padding:4px;background:var(--bg-primary);border:1px solid var(--border-default);display:flex;align-items:center;justify-content:center;font:400 20px/1 var(--font-pixel)">m</span><span style="font:var(--type-body-small)">Mình hiểu như sau. Kiểm tra chỗ có dấu ? nhé.</span></div>
+      <div style="display:flex;flex-direction:column">
+        <div style="background:var(--bg-primary);display:flex;flex-direction:column">
+          <div style="display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 0 0 12px;border-bottom:1px dashed var(--border-control)"><span style="font:var(--type-mono-small);letter-spacing:0.1em;color:var(--text-secondary)">KHOẢN 1/3 · GIỌNG NÓI</span><span style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--text-secondary)"><span style="width:24px;height:24px;flex:none;background:currentColor;mask:url(assets/icons/close.svg) center/24px 24px no-repeat"></span></span></div>
+          <div style="display:flex;gap:12px;padding:14px 12px 4px"><div style="flex:1;display:flex;flex-direction:column;gap:2px"><div style="display:flex;gap:4px"><span style="font:var(--type-display-l);border-bottom:3px solid var(--warning-fill)">−45.000<span style="font:600 0.6em/1 var(--font-mono);margin-left:0.15em">₫</span></span><span style="width:16px;height:16px;background:var(--warning-fill);color:#000;font:600 11px/16px var(--font-mono);text-align:center">?</span></div><span style="font:var(--type-body);font-weight:600;margin-top:6px">Phở Thìn</span><span style="font:var(--type-body-small);color:var(--text-secondary)">Bữa sáng</span></div><div style="display:flex;flex-direction:column;gap:4px"><span style="width:44px;height:44px;box-sizing:border-box;border:1px solid var(--border-strong);display:flex;align-items:center;justify-content:center"><span style="width:24px;height:24px;flex:none;background:currentColor;mask:url(assets/icons/mic.svg) center/24px 24px no-repeat"></span></span><span style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--text-secondary)"><span style="width:24px;height:24px;flex:none;background:currentColor;mask:url(assets/icons/calculator.svg) center/24px 24px no-repeat"></span></span></div></div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;padding:14px 12px"><span style="position:relative;height:44px;padding:0 10px 0 6px;border:1px solid var(--border-control);border-radius:4px;display:flex;align-items:center;gap:6px;font:var(--type-label)"><span style="width:24px;height:24px;flex:none;background:currentColor;mask:url(assets/icons/coffee.svg) center/24px 24px no-repeat"></span>Ăn uống</span><span style="position:relative;height:44px;padding:0 10px 0 6px;border:1px solid var(--border-control);border-radius:4px;display:flex;align-items:center;gap:6px;font:var(--type-label)"><span style="width:24px;height:24px;flex:none;background:currentColor;mask:url(assets/icons/wallet.svg) center/24px 24px no-repeat"></span>Tiền mặt</span><span style="position:relative;height:44px;padding:0 10px 0 6px;border:1px solid var(--border-control);border-radius:4px;display:flex;align-items:center;gap:6px;font:var(--type-label)"><span style="width:24px;height:24px;flex:none;background:currentColor;mask:url(assets/icons/calendar.svg) center/24px 24px no-repeat"></span>Hôm nay</span></div>
+        </div>
+        <div style="height:8px;background:conic-gradient(from -45deg at 50% 0,var(--bg-primary) 90deg,transparent 0) 50% 0/12px 8px repeat-x"></div>
+      </div>
+      <span style="height:56px;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--bg-inverse);color:var(--text-inverse);font:var(--type-headline)"><span style="width:24px;height:24px;flex:none;background:currentColor;mask:url(assets/icons/check.svg) center/24px 24px no-repeat"></span>Lưu tất cả</span>
+    </div><div style="display:flex;flex-direction:column;gap:6px;max-width:390px"><div style="display:flex;gap:8px;font:var(--type-body-small);color:#141414;text-wrap:pretty"><span style="width:6px;height:6px;flex:none;border-radius:9999px;background:#000;margin-top:7px"></span><span>Hoá đơn nhiệt vuông hoàn toàn; chip bo 4; nút Lưu vuông.</span></div></div></div>
+      <div style="display:flex;flex-direction:column;gap:12px;flex:none"><div style="display:flex;align-items:center;gap:8px"><span style="font:var(--type-mono-small);font-weight:600;background:#000;color:#fff;padding:2px 8px;border-radius:9999px">B2</span><span style="font:var(--type-headline)">Thẻ xác nhận · sau</span></div><iframe src="02-Ghi Prototype.dc.html?embed=1&amp;state=confirm" title="Thẻ xác nhận sau" loading="lazy" style="width:390px;height:844px;border:none;display:block;background:transparent"></iframe><div style="display:flex;flex-direction:column;gap:6px;max-width:390px"><div style="display:flex;gap:8px;font:var(--type-body-small);color:#141414;text-wrap:pretty"><span style="width:6px;height:6px;flex:none;border-radius:9999px;background:#000;margin-top:7px"></span><span>Thẻ bo 16 ở hai góc trên; mép răng cưa in nhiệt giữ nguyên ở đáy — vẫn là hoá đơn, nhưng nằm trong vỏ mềm.</span></div><div style="display:flex;gap:8px;font:var(--type-body-small);color:#141414;text-wrap:pretty"><span style="width:6px;height:6px;flex:none;border-radius:9999px;background:#000;margin-top:7px"></span><span>Mon ngồi trong vòng tròn khi làm avatar AI. Chip, nút micro, ô “?” thành tròn; “Lưu tất cả” là viên thuốc.</span></div><div style="display:flex;gap:8px;font:var(--type-body-small);color:#141414;text-wrap:pretty"><span style="width:6px;height:6px;flex:none;border-radius:9999px;background:#000;margin-top:7px"></span><span>Số tiền lớn vẫn pixel. Tiêu đề thẻ: “Khoản 1/3 · giọng nói” — Geist, sentence case.</span></div></div></div>
+    </div>
+  </section>
+  <section id="audit" data-screen-label="Audit" style="display:flex;flex-direction:column;gap:24px;max-width:1240px">
+    <div style="display:flex;align-items:baseline;gap:16px;border-top:2px solid #000;padding-top:12px"><span style="font:var(--type-mono-small);color:#767676">✓</span><h2 style="margin:0;font:var(--type-display-m)">Số chạm để lưu</h2><span style="font:var(--type-body-small);color:#525252">Mục tiêu ≤3 chạm · giữ-thả tính là 1</span></div>
+    <div style="display:flex;flex-direction:column;background:#fff;border:1px solid #000;border-radius:16px;overflow:hidden">
+      <div style="display:grid;grid-template-columns:240px 64px minmax(0,1fr) 120px;gap:16px;padding:10px 16px;border-bottom:1px solid #000;font:var(--type-mono-small);letter-spacing:0.1em;color:#525252"><span>KỊCH BẢN</span><span>CHẠM</span><span>CÁC BƯỚC</span><span>KẾT QUẢ</span></div>
+      <sc-for list="{{ taps }}" as="t" hint-placeholder-count="12">
+        <div style="display:grid;grid-template-columns:240px 64px minmax(0,1fr) 120px;gap:16px;align-items:center;padding:10px 16px;border-bottom:1px solid #D9D9D9">
+          <span style="font:var(--type-label)">{{ t.name }}</span>
+          <span style="font:400 32px/36px var(--font-pixel)">{{ t.n }}</span>
+          <span style="font:var(--type-body-small);color:#141414">{{ t.steps }}</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;justify-self:start;height:28px;padding:0 10px 0 8px;border-radius:9999px;font:600 12px/16px var(--font-mono);background:{{ t.bg }};color:{{ t.ink }}"><span style="width:16px;height:16px;background:currentColor;mask:url({{ t.icon }}) center/16px 16px no-repeat"></span>{{ t.verdict }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">
+      <sc-for list="{{ fixes }}" as="f" hint-placeholder-count="6">
+        <div style="background:#fff;border:1px solid #D9D9D9;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px"><span style="font:var(--type-mono-small);letter-spacing:0.1em;color:#525252">{{ f.k }}</span><span style="font:var(--type-body-small);text-wrap:pretty">{{ f.v }}</span></div>
+      </sc-for>
+    </div>
+  </section>
+  <sc-for list="{{ groups }}" as="g" hint-placeholder-count="9">
+    <section id="{{ g.id }}" data-screen-label="{{ g.title }}" style="display:flex;flex-direction:column;gap:24px">
+      <div style="display:flex;align-items:baseline;gap:16px;border-top:2px solid #000;padding-top:12px">
+        <span style="font:var(--type-mono-small);color:#767676">{{ g.n }}</span>
+        <h2 style="margin:0;font:var(--type-display-m)">{{ g.title }}</h2>
+      </div>
+      <div style="display:flex;gap:40px;align-items:flex-start">
+        <sc-for list="{{ g.items }}" as="s" hint-placeholder-count="4">
+          <div id="{{ s.id }}" style="display:flex;flex-direction:column;gap:12px;width:390px;flex:none">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="font:var(--type-mono-small);font-weight:600;background:#000;color:#fff;padding:2px 8px;border-radius:9999px">{{ s.id }}</span>
+              <span style="font:var(--type-headline)">{{ s.name }}</span>
+            </div>
+            <iframe src="{{ s.src }}" title="{{ s.name }}" loading="lazy" style="width:390px;height:844px;border:none;display:block;background:transparent"></iframe>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <sc-for list="{{ s.notes }}" as="n" hint-placeholder-count="2">
+                <div style="display:flex;gap:8px;font:var(--type-body-small);color:#141414;text-wrap:pretty"><span style="width:6px;height:6px;flex:none;border-radius:9999px;background:#000;margin-top:7px"></span><span>{{ n }}</span></div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const G = [
+      ["1", "Trang chủ — điểm vào", [
+        ["home", "Tổng quan", ["“Hôm nay được tiêu” là con số pixel duy nhất trên màn — điều người dùng cần biết trước khi chi.", "Thẻ “Phát hiện 2 bill mới”: Mon quét ảnh chụp màn hình mới từ lần mở trước. “Ghi luôn” = 1 chạm, không cần mở camera.", "⊕ to hơn và nổi lên. Chạm = camera, giữ 350ms = nói. Gợi ý chỉ hiện đến lần dùng đầu."]],
+        ["home-saved", "Sau khi lưu", ["Các khoản mới hiện ở đầu danh sách, tô nền xanh nhạt rồi tắt dần theo 8 bước.", "Số “được tiêu” cuộn từng chữ số (8 bước, 400ms): 285.000 → 165.000.", "Toast: dấu ✓ xanh + “Hoàn tác”. Thanh 10 ô rỗng dần trong 5 giây."]],
+        ["demo", "Bảng Demo", ["Viên “DEMO” góc phải, nửa trong suốt, luôn ở trên cùng. Chọn kịch bản trước khi ghi.", "Chuyển từ Mất mạng sang kịch bản khác = có mạng lại → khoản đang chờ được xử lý thành thẻ xác nhận.", "Chuyển Giấy ↔ LED ngay tại chỗ."]],
+      ]],
+      ["2", "Chụp — chạm ⊕", [
+        ["camera", "Kính ngắm", ["Giao diện đen toàn màn. Khung 4 góc pixel để căn ảnh.", "Hoá đơn · Bill/QR · Món đồ chỉ là gợi ý — Mon tự nhận diện.", "Hàng dưới: thư viện (huy hiệu “3 mới”) · nút chụp lớn · micro. “Gõ” nhỏ ở góc trên phải để viết một câu, không phải form."]],
+        ["camera-shots", "Chụp nhiều ảnh", ["Mỗi lần chụp: chớp trắng 4 bước, chồng ảnh +1.", "Bộ đếm “3 ảnh” + nút “Xong” xử lý tất cả trong một lần."]],
+        ["gallery", "Thư viện", ["Ảnh chụp màn hình giống bill được chọn sẵn và gắn nhãn BILL.", "Chọn nhiều; nút ghi hiện số ảnh đang chọn."]],
+        ["typing", "Gõ một câu", ["Lối thoát cho lúc không thể nói — vẫn là ngôn ngữ tự nhiên.", "Chip gợi ý điền nhanh câu mẫu."]],
+      ]],
+      ["3", "Nói — giữ ⊕ hoặc micro", [
+        ["voice", "Đang giữ", ["Chữ hiện từng từ bằng Geist; sóng âm pixel 12 fps.", "Thả = gửi · kéo lên = khoá rảnh tay · kéo trái = huỷ (chữ đỏ khi sắp huỷ). Mỗi cử chỉ cũng chạm được.", "Chip gợi ý: “hôm qua”, “trả hộ Lan”, “ví Momo”."]],
+        ["voice-locked", "Đã khoá", ["Sau khi kéo lên hoặc mở từ micro trong camera: hai nút Huỷ / Gửi rõ ràng."]],
+        ["voice-noisy", "Giọng nói ồn", ["Từ chưa rõ được gạch chân vàng (trên nền đen vàng dùng được như nét).", "Chip sửa nhanh “45k” / “4,5k” — sửa bằng một chạm, không gõ."]],
+      ]],
+      ["4", "AI xử lý", [
+        ["processing", "Mon đang đọc", ["Sprite Mon 16×16 đang nghĩ: mắt nhìn qua lại, ba chấm suy nghĩ.", "“ĐANG NGHĨ…” dùng Geist Pixel Grid — biến thể chỉ dành cho AI đang xử lý (“ĐỌC” thiếu glyph Ọ nên đổi chữ). Có nút Huỷ.", "Thanh 12 ô màu lam (lam = AI đang xử lý), ~1,2 giây."]],
+      ]],
+      ["5", "Xác nhận — 3 mức tin cậy", [
+        ["home-saved", "a · Tin cậy cao", ["Không có thẻ: lưu luôn, quay về trang chủ với toast “Đã ghi 3 khoản · −120.000 ₫” và Hoàn tác 5 giây.", "Đổi sang “Tin cậy cao” trong Demo để thử."]],
+        ["confirm", "b · Tin cậy vừa", ["Mỗi khoản là một mẩu hoá đơn nhiệt, mép răng cưa, in từng dòng (40ms/dòng, theo bậc).", "Chỗ Mon chưa chắc: gạch chân vàng + ô “?” vàng chữ đen.", "× bỏ từng khoản; “Lưu tất cả” → thẻ thu lại thành 1 khối pixel và bay vào danh sách."]],
+        ["low", "c · Tin cậy thấp", ["Mon hỏi đúng một câu kèm 2–3 chip. “Lưu” bị khoá đến khi trả lời.", "Chọn xong → thành thẻ bình thường. “Khác…” mở danh sách đầy đủ."]],
+      ]],
+      ["6", "Sửa không cần bàn phím", [
+        ["sheet-cat", "Chọn danh mục", ["Chạm chip → sheet trượt lên mượt. 3 gợi ý của Mon ở trên dạng ô lớn; bên dưới là danh sách đầy đủ có icon pixel.", "Chọn xong thì dấu ? biến mất."]],
+        ["sheet-wallet", "Chọn ví", ["Tiền mặt · Vietcombank · Momo, xếp theo khả năng Mon đoán."]],
+        ["correct", "Sửa số bằng giọng nói", ["Chạm micro trên thẻ → nói “Không, 55 nghìn” → số tiền cuộn từng chữ số 45.000 → 55.000.", "Micro chuyển nền lam khi đang nghe."]],
+        ["keypad", "Bàn phím số (phụ)", ["Icon máy tính nhỏ, xám — có nhưng không mời gọi."]],
+      ]],
+      ["7", "Kết quả từ ảnh", [
+        ["winmart", "Hoá đơn siêu thị", ["Mặc định một khoản tổng −486.000 ₫ — nhanh nhất cho đa số.", "“Tách theo món” mở ra Thực phẩm / Gia dụng; “Tách thành 2 khoản” thay thẻ bằng hai thẻ.", "Ảnh thu nhỏ 1-bit; chạm để xem ảnh gốc."]],
+        ["bills", "Bill chuyển khoản", ["Tên + số tài khoản bị che: “NGUYEN V*** · ****6789” kèm ghi chú “Đã ẩn thông tin nhạy cảm trước khi gửi AI”.", "Phát hiện trùng: dải vàng “Có vẻ trùng… lúc 12:04” → Gộp / Giữ cả hai."]],
+        ["viewer", "Ảnh gốc", ["Ảnh gốc chỉ lưu trên máy; trong thẻ hiển thị dạng 1-bit."]],
+      ]],
+      ["8", "Mất mạng", [
+        ["offline", "Hàng chờ", ["Sau khi chụp/nói khi mất mạng: không mất dữ liệu, khoản vào hàng “Chờ xử lý”.", "Chấm vàng 6px nhấp nháy theo bậc + “1 khoản đang chờ mạng”. Biểu tượng NGOẠI TUYẾN ở góc trên.", "Bật lại mạng trong Demo → Mon đọc tiếp và hiện thẻ xác nhận."]],
+      ]],
+      ["0", "Lần đầu dùng", [
+        ["first-0", "Quyền · Micro", ["Mỗi quyền một màn: minh hoạ pixel + một câu lợi ích, trước khi hệ thống hỏi.", "“Để sau” luôn có — không chặn người dùng."]],
+        ["first-1", "Quyền · Camera", ["“Chụp hoá đơn, bill” — ảnh gốc chỉ lưu trên máy."]],
+        ["first-2", "Quyền · Ảnh", ["Nói rõ phạm vi: chỉ đọc ảnh chụp màn hình."]],
+        ["first-3", "Quyền · Thông báo ngân hàng", ["Chỉ Android. Bật tính năng tự ghi từ biến động số dư."]],
+        ["first-4", "Đồng ý dữ liệu AI", ["Nói rõ gửi gì, không lưu ghi âm mặc định, tự che thông tin nhạy cảm (luôn bật).", "Hai tuỳ chọn mặc định tắt. “Đồng ý” là nút chính."]],
+        ["first-5", "Ghi thử", ["Mon mời giữ nút và nói “Trà sữa 35k”; chữ hiện theo lúc nói."]],
+        ["first-6", "Thành công", ["Biên lai in từng dòng “GIAO DỊCH #0001” + pháo giấy ô vuông xanh (xanh = thành công)."]],
+      ]],
+      ["9", "Điểm vào ngoài app", [
+        ["ext-lock", "Widget màn hình khoá (iOS)", ["“HÔM NAY ĐƯỢC TIÊU 285k” bằng Geist Pixel + nút micro trắng đặc.", "Chạm micro → mở thẳng màn nghe (đã khoá rảnh tay). Chạm con số → mở Trang chủ."]],
+        ["ext-share", "Share Sheet (iOS)", ["Từ ảnh chụp màn hình app ngân hàng → chọn Monsey (viền lam = đích được đề xuất)."]],
+        ["ext-share-2", "Extension Monsey", ["Thẻ chuyển khoản đã đọc ngay trong sheet, tên/số tài khoản đã che.", "“Lưu” → ghi luôn, về Trang chủ với toast · “Mở Monsey” → thẻ xác nhận trong app."]],
+        ["ext-siri", "Phím tắt Siri", ["“Monsey ghi bánh mì 25 nghìn” → thẻ hệ thống gọn: ✓ “Đã ghi −25.000 ₫ · Ăn uống”.", "“Hoàn tác” ngay trên thẻ (đỏ = không thể đảo ngược sau đó). Chạm thẻ → mở app với khoản đã ghi."]],
+        ["ext-android", "Ô cài đặt nhanh + thông báo (Android)", ["Ô “Ghi Monsey” trắng = đang bật; chạm → camera. Ô thứ hai mở nghe.", "Thông báo tự ghi từ Vietcombank: chấm vàng = chờ xác nhận. “Đúng” → xanh + lưu · “Sửa” → thẻ xác nhận, danh mục có dấu ?."]],
+      ]],
+      ["◐", "Chế độ LED", [
+        ["led-home", "Trang chủ · LED", ["Đen OLED tuyệt đối, xám đảo ngược. Tín hiệu sáng như đèn báo (chấm 6px, phát sáng 4px)."]],
+        ["led-confirm", "Xác nhận · LED", ["Giấy hoá đơn chuyển thành nền đen; vàng #FFD60A dùng được như nét trên nền tối."]],
+      ]],
+    ];
+    const T = [
+      ["Giọng nói · tin cậy cao", "1", "Giữ ⊕ nói → thả. Tự lưu, toast Hoàn tác.", 1],
+      ["Giọng nói · tin cậy vừa", "2", "Giữ ⊕ → Lưu tất cả. (Sửa 1 chỗ “?” thêm 2: chip → lựa chọn — không bắt buộc.)", 2],
+      ["Giọng nói · tin cậy thấp", "3", "Giữ ⊕ → chọn 1 chip trả lời → Lưu.", 3],
+      ["Ảnh hoá đơn · cao", "2", "Chạm ⊕ → chụp. Tự gửi sau 2 giây, tự lưu.", 2],
+      ["Ảnh hoá đơn · vừa", "3", "Chạm ⊕ → chụp (tự gửi 2s) → Lưu tất cả. Trước sửa: 4 (phải bấm Xong).", 3],
+      ["Bill từ trang chủ", "2", "“Ghi luôn” trên thẻ Phát hiện bill → Lưu tất cả.", 2],
+      ["Bill · có khoản trùng", "3", "Ghi luôn → Gộp → Lưu tất cả.", 3],
+      ["Bill từ thư viện trong camera", "4", "Chạm ⊕ → Thư viện → Ghi 3 ảnh → Lưu. Đường phụ; đường chính là thẻ trang chủ (2) hoặc Share Sheet (3).", 4],
+      ["Share Sheet (iOS)", "3", "Chia sẻ ảnh → Monsey → Lưu.", 3],
+      ["Siri", "0", "Nói “Monsey ghi…”. Không cần chạm.", 0],
+      ["Thông báo ngân hàng (Android)", "1", "Đúng. (Không bấm cũng đã ghi sẵn.)", 1],
+      ["Widget màn hình khoá", "2", "Micro trên widget → Gửi (đã khoá rảnh tay).", 2],
+    ];
+    const taps = T.map(([name, n, steps, k]) => (k > 3 ? { name, n, steps, verdict: "> 3 · ĐƯỜNG PHỤ", bg: "#FFC800", ink: "#000", icon: "assets/icons-line/alert.svg" } : { name, n, steps, verdict: "ĐẠT", bg: "#0A7A3D", ink: "#fff", icon: "assets/icons-line/check.svg" }));
+    const fixes = [
+      ["ĐÃ SỬA · LỐI THOÁT", "Thêm Huỷ cho màn AI xử lý; nút đóng cho Share Sheet; “Thu gọn” cho Android; “Vuốt lên để mở” trên màn khoá; chạm nền để đóng Siri; “Để sau” cho thẻ đồng ý AI. Bỏ link chết “Xem tất cả”."],
+      ["ĐÃ SỬA · VÙNG CHẠM", "Mọi nút ≥44×44: × bỏ khoản, nút bàn phím, chip trên thẻ, Gộp/Giữ, Xong, chip gợi ý, chip giọng ồn, chip câu hỏi, Tách thành 2 khoản, link chính sách."],
+      ["ĐÃ SỬA · TƯƠNG PHẢN", "Dấu ✓ trên toast đặt trong ô xanh đặc (LED: xanh trên trắng chỉ 1,7:1). Chấm vàng thông báo Android có viền + nhãn chữ. Viên Demo đậm hơn. Chữ #767676 trên #F5F5F5 → #525252."],
+      ["ĐÃ SỬA · GEIST PIXEL", "Font v1.7.2 thiếu dấu nặng, ơ/ư, dấu hỏi và ký hiệu ₫. ₫ chuyển sang Geist Mono 0,6em; tiêu đề tiếng Việt có ký tự thiếu dùng Geist 600; “GIAO DỊCH” sang Mono + “#0001” pixel; “ĐANG ĐỌC” → “ĐANG NGHĨ”. Icon chữ “m” nhỏ <24px chuyển sang Mono."],
+      ["ĐÃ KIỂM · MÀU KHÔNG ĐƠN ĐỘC", "Thu có “+”, chi có “−”; chưa chắc = gạch vàng + ô “?”; chờ mạng = chấm + chữ; thành công = ✓ + chữ; lỗi giọng = viền + icon + câu hỏi."],
+      ["CÒN LẠI", "Tab Phân tích / Kế hoạch / Tài sản không mở gì (ngoài phạm vi luồng Ghi). Vạch gạch vàng trên nền trắng chỉ là phụ — dấu “?” đen trên vàng mới là tín hiệu chính."],
+    ].map(([k, v]) => ({ k, v }));
+    return {
+      taps, fixes,
+      groups: G.map(([n, title, items], gi) => ({
+        id: "g" + gi, n, title,
+        items: items.map(([state, name, notes], i) => {
+          const th = state.indexOf("led") === 0 ? "&theme=dark" : "";
+          return { id: (gi + 1) + String.fromCharCode(97 + i), name, notes, src: "02-Ghi Prototype.dc.html?embed=1&state=" + state + th };
+        }),
+      })),
+    };
+  }
+}
+</script>
+</body>
+</html>
